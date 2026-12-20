@@ -1,0 +1,463 @@
+<!doctype html>
+<!--
+  ווידג'ט שאלון תשאול עצמאי — להטמעה באתר HTML סטטי (א.מ בניה בישראל)
+  ====================================================================
+  • קובץ אחד, ללא תלות חיצונית. אפשר להטמיע בשתי דרכים:
+    1) להעתיק את כל גוף ה-<div id="twq-root"> + ה-<style> + ה-<script> לתוך העמוד שלך.
+    2) לשים את הקובץ כ-iframe:  <iframe src="שאלון תשאול להטמעה.html" style="width:100%;border:0"></iframe>
+       (הווידג'ט שולח postMessage עם הגובה בכל מעבר מסך, כדי שלא תהיה גלילה כפולה.)
+  • כל ההגדרות נמצאות בבלוק TWQ_CONFIG למטה — זה כל מה שצריך לשנות.
+-->
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+<title>שאלון תשאול — א.מ בניה בישראל</title>
+<style>
+  #twq-root{--tc:#C2410C;--tc2:#1E293B;--bg:#f8fafc;--ink:#0f172a;--line:#dbe4e1;--mut:#475569;--bad:#dc2626;--ok:#059669;
+    all:initial;display:block;font-family:"Assistant","Heebo","Segoe UI",Arial,sans-serif;color:var(--ink);line-height:1.5;direction:rtl;text-align:right}
+  #twq-root *{box-sizing:border-box}
+  #twq-root .wrap{max-width:560px;margin:0 auto;background:var(--bg);border-radius:16px;overflow:hidden}
+  #twq-root header{background:linear-gradient(135deg,var(--tc2) 0%,var(--tc) 100%);color:#fff;padding:18px 20px;text-align:center}
+  #twq-root header h1{margin:0;font-size:18px;font-weight:800}
+  #twq-root header p{margin:5px 0 0;font-size:12.5px;opacity:.93}
+  #twq-root main{padding:18px 16px 28px}
+  #twq-root .step{font-size:13px;color:var(--tc);font-weight:700;margin-bottom:6px}
+  #twq-root .q{font-size:19px;font-weight:700;margin:4px 0 16px;line-height:1.4}
+  #twq-root .opt{display:block;width:100%;text-align:right;background:#fff;border:1.5px solid var(--line);border-radius:14px;padding:14px 16px;margin:0 0 10px;font-size:16px;cursor:pointer;font-family:inherit;color:var(--ink);transition:.12s}
+  #twq-root .opt:hover,#twq-root .opt:focus{border-color:var(--tc);background:#eef6f4;outline:none}
+  #twq-root .gate .opt{display:flex;align-items:center;gap:12px;font-weight:600}
+  #twq-root .gate .emo{font-size:22px}
+  #twq-root .safety{background:#fff4f4;border:1.5px solid #f0b4b4;border-radius:14px;padding:14px;margin-bottom:16px}
+  #twq-root .safety b{color:#b53333}
+  #twq-root .row{display:flex;gap:10px;margin-top:8px}
+  #twq-root .btn{flex:1;border:none;border-radius:12px;padding:13px;font-size:16px;font-weight:700;cursor:pointer;font-family:inherit}
+  #twq-root .btn-p{background:var(--tc);color:#fff}
+  #twq-root .btn-g{background:#e7eeec;color:#333}
+  #twq-root .btn-d{background:#b53333;color:#fff}
+  #twq-root .btn-wa{background:#25d366;color:#fff;display:block;width:100%;text-decoration:none;text-align:center;margin-top:12px}
+  #twq-root .btn:disabled{background:#c3d5cd;cursor:not-allowed}
+  #twq-root textarea{width:100%;min-height:150px;border:1.5px solid var(--line);border-radius:12px;padding:12px;font-size:15px;font-family:inherit;line-height:1.6;resize:vertical}
+  #twq-root .badge{display:inline-block;padding:4px 12px;border-radius:999px;font-size:13px;font-weight:700;color:#fff}
+  #twq-root .u-חירום{background:#b53333}#twq-root .u-גבוהה{background:#d9822b}#twq-root .u-בינונית{background:#2f7fbf}#twq-root .u-נמוכה{background:#3a9d6b}
+  #twq-root .card{background:#fff;border:1.5px solid var(--line);border-radius:16px;padding:16px;margin-bottom:14px}
+  #twq-root .kv{font-size:15px;margin:6px 0}#twq-root .kv b{color:var(--tc)}
+  #twq-root .crumbs{font-size:12px;color:var(--mut);margin-bottom:10px}
+  #twq-root .note{font-size:13px;color:var(--mut);margin-top:8px;line-height:1.5}
+  #twq-root .prog{height:5px;background:#e4ebe9;border-radius:3px;overflow:hidden;margin-bottom:14px}
+  #twq-root .prog i{display:block;height:100%;background:var(--tc);transition:.2s}
+  #twq-root label.f{display:block;margin:0 0 12px}
+  #twq-root label.f .lb{font-size:12.5px;font-weight:700;margin-bottom:5px}
+  #twq-root .req{color:var(--bad)}
+  #twq-root .in{width:100%;padding:12px;border:1.5px solid var(--line);border-radius:10px;font:inherit;font-size:16px;background:#fbfdfc}
+  #twq-root .in:focus{outline:none;border-color:var(--tc)}
+  #twq-root .txtin{width:100%;border:1.5px solid var(--line);border-radius:12px;padding:12px;font-size:16px;font-family:inherit}
+  #twq-root .consent{display:flex;gap:9px;align-items:flex-start;font-size:12.5px;color:#374151;margin:12px 0;cursor:pointer}
+  #twq-root .consent input{width:18px;height:18px;accent-color:var(--tc);margin-top:1px;flex-shrink:0}
+  #twq-root .done{text-align:center;padding:26px 16px}
+  #twq-root .done .ic{font-size:46px}
+  #twq-root .err{background:#fff4f4;border:1px solid #f0b4b4;color:#b53333;border-radius:10px;padding:10px 12px;font-size:13px;margin-top:8px;display:none}
+</style>
+</head>
+<body>
+<div id="twq-root">
+  <div class="wrap">
+    <header id="twq-head"><h1 id="twq-title"></h1><p id="twq-sub"></p></header>
+    <main id="twq-app"></main>
+  </div>
+</div>
+
+<script>
+(function(){
+/* =========================================================================
+   הגדרות — זה כל מה שצריך לשנות
+   ========================================================================= */
+const TWQ_CONFIG = {
+  // --- שמירת הליד ל-TWIN (Supabase) ---
+  saveToSupabase : true,                 // false = לא לשמור ל-TWIN, רק סיכום/וואטסאפ
+  sbUrl          : 'https://klybtifgqntztzinbvbr.supabase.co',
+  sbKey          : 'sb_publishable_gsLYES08gVGadoB1-xOQzw_m9y2kVh2', // מפתח פומבי (בטוח בצד לקוח)
+  token          : '',                   // חובה לקליטה ב-TWIN: להדביק כאן את הטוקן מ-TWIN
+  emailWebhookUrl: '',                   // קישור Edge Function / Webhook מ-TWIN לשליחת דוח PDF למייל הלקוח
+
+  // --- וואטסאפ ---
+  showWhatsappButton : true,
+  whatsappPhone      : '972525155598',   // מספר לקבלת סיכום (קידומת מדינה, בלי + ובלי 0 מוביל)
+
+  // --- מראה / טקסט (בלי מיתוג TWIN) ---
+  brandName : 'א.מ בניה בישראל',
+  showHeader: true,
+  title     : 'אבחון ראשוני — השאירו פרטים',
+  subtitle  : 'עונים על כמה שאלות, מקבלים אבחון ראשוני והמלצה — ונחזור אליכם',
+
+  // --- callback בסיום (אופציונלי) ---
+  // מקבל אובייקט מסודר עם כל נתוני השאלון + פרטי הקשר. לדוגמה: function(d){ console.log(d); }
+  onComplete : null
+};
+
+/* =========================================================================
+   מבנה השאלון (JSON) — ניתן לעריכה חופשית
+   ========================================================================= */
+// מיפוי תחום → קטגוריה ב-TWIN (null = האדמין משייך ידנית)
+const CAT={water:'c18',elec:'c2',hvac:'c3',crack:'c13',reno:'c4',appr:'c12',law:'c11',mort:'c17',other:null};
+
+// תוכנית 360° — צוות בעלי המקצוע לכל תחום. r: plan/do/both
+const PLAN360={
+ water:[{p:"מאתר נזילות",r:"plan",d:"איתור מקור הנזילה בלי הריסה"},{p:"קבלן איטום/שיפוץ",r:"do",d:"תיקון ושיקום"},{p:"שמאי",r:"plan",d:"הערכת נזק לתביעה"},{p:"עו\"ד ביטוח",r:"both",d:"ניהול תביעת הביטוח"}],
+ elec:[{p:"חשמלאי מוסמך",r:"both",d:"אבחון ותיקון"}],
+ elec_dmg:[{p:"שמאי",r:"plan",d:"הערכת נזק"},{p:"עו\"ד ביטוח",r:"both",d:"תביעת ביטוח"}],
+ hvac:[{p:"טכנאי מיזוג",r:"both",d:"טיפול ותיקון"}],
+ crack:[{p:"מהנדס / קונסטרוקטור",r:"plan",d:"חוות דעת הנדסית"},{p:"קבלן שיפוצים",r:"do",d:"תיקון ושיקום"},{p:"שמאי",r:"plan",d:"הערכת נזק"}],
+ reno:[{p:"אדריכל / מעצב פנים",r:"plan",d:"תכנון ועיצוב"},{p:"קבלן שיפוצים",r:"do",d:"ביצוע"}],
+ appr:[{p:"שמאי מקרקעין / רכוש",r:"plan",d:"הערכת נזק ושווי"}],
+ law:[{p:"עורך דין",r:"both",d:"ניהול התביעה"},{p:"שמאי",r:"plan",d:"הערכת נזק"}],
+ mort:[{p:"יועץ משכנתאות",r:"plan",d:"ייעוץ מימון"}],
+ other:[]
+};
+const RTAG360={plan:{l:"תכנון",c:"#2563eb"},do:{l:"ביצוע",c:"#059669"},both:{l:"תכנון + ביצוע",c:"#7c3aed"}};
+const URG={חירום:4,גבוהה:3,בינונית:2,נמוכה:1};
+
+const DOMAINS={
+ water:{title:"נזילה / רטיבות / אינסטלציה",emoji:"💧",
+  safety:"הצפה פעילה · מים ליד נקודת חשמל · תקרה שמתחילה לקרוס",
+  qs:[
+   {q:"איפה רואים את הרטיבות?",o:["תקרה","קיר","רצפה","סביב חלון או דלת"]},
+   {q:"מתי זה מופיע?",o:["רק כשיורד גשם","גם בימים יבשים","כל הזמן"]},
+   {q:"מקור מים סמוך מעבר לקיר/מעל?",o:["צנרת","מטבח","אמבטיה","ניקוז מזגן","לא ידוע"]},
+   {q:"איך זה נראה?",o:["כתם רטוב","טיח מתקלף","עובש שחור","טפטוף"]},
+   {q:"גודל האזור?",o:["כמו כף יד","כמו דף A4","יותר ממטר"]}],
+  rules:[
+   {m:{1:"רק כשיורד גשם"},c:"חדירת מים מבחוץ / איטום גג או קיר חוץ",u:"גבוהה",p:"אוטם / מומחה רטיבות"},
+   {m:{3:"עובש שחור",4:"יותר ממטר"},c:"עובש נרחב — סיכון בריאותי, טיפול ושיקום",u:"גבוהה",p:"מומחה רטיבות"},
+   {m:{1:"גם בימים יבשים"},c:"עיבוי / גשר תרמי או צנרת סמויה — מומלץ מצלמה תרמית ומד לחות",u:"בינונית",p:"אינסטלטור / מומחה רטיבות"}],
+  fb:{c:"רטיבות לבירור מקור",u:"בינונית",p:"אינסטלטור / מומחה רטיבות"},
+  rec:"לתעד בתמונות לפני תיקון."},
+
+ elec:{title:"חשמל",emoji:"⚡",
+  safety:"ריח שרוף · עשן · ניצוצות · חום בשקע או בלוח · מכת חשמל",
+  qs:[
+   {q:"מה הבעיה?",o:["אין חשמל בכל הבית","אין חשמל בחלק","מפסק שקופץ שוב ושוב","אורות מהבהבים","שקע או מתג שלא עובד","עבודה/התקנה חדשה"]},
+   {q:"מתי זה קורה?",o:["כל הזמן","רק עם מכשיר מסוים (מזגן/דוד)","רק בעומס","אקראי"]},
+   {q:"מה קופץ?",o:["מפסק פחת (כפתור T)","מאמ\"ת רגיל","לא יודע"]},
+   {q:"גיל הלוח?",o:["עד 5 שנים","5–20","מעל 20 / פקקים ישנים","לא יודע"]}],
+  rules:[
+   {m:{2:"מפסק פחת (כפתור T)"},c:"דליפת זרם / רטיבות במעגל",u:"גבוהה",p:"חשמלאי מוסמך"},
+   {m:{0:"אורות מהבהבים"},c:"חיבור רופף / נקודת אפס",u:"גבוהה",p:"חשמלאי מוסמך"},
+   {m:{1:"רק עם מכשיר מסוים (מזגן/דוד)"},c:"עומס יתר על מעגל",u:"בינונית",p:"חשמלאי שירות"},
+   {m:{0:"שקע או מתג שלא עובד"},c:"תקלה נקודתית",u:"נמוכה",p:"חשמלאי שירות"},
+   {m:{3:"מעל 20 / פקקים ישנים"},c:"תשתית ישנה — מומלץ שדרוג לוח",u:"בינונית",p:"חשמלאי מוסמך"},
+   {m:{0:"עבודה/התקנה חדשה"},c:"ליקוי התקנה",u:"בינונית",p:"חשמלאי מוסמך"}],
+  fb:{c:"תקלת חשמל לבירור",u:"בינונית",p:"חשמלאי מוסמך"},rec:""},
+
+ hvac:{title:"מיזוג ואוורור",emoji:"❄️",
+  safety:"ריח שרוף / עשן מהיחידה · ניצוצות · מים אל נקודת חשמל",
+  qs:[
+   {q:"סוג המערכת?",o:["עילי (ספליט)","מרכזי","מיני-מרכזי","מולטי","לא יודע"]},
+   {q:"מה הבעיה?",o:["לא מקרר","לא מחמם","לא נדלק","מטפטף מים","רעש או ריח","לא מגיע לטמפרטורה"]},
+   {q:"מתי?",o:["תמיד","רק בקירור","רק בחימום","לסירוגין"]},
+   {q:"תחזוקה/ניקוי אחרון?",o:["פחות משנה","1–3 שנים","מעל 3 שנים","מעולם"]}],
+  rules:[
+   {m:{1:"מטפטף מים"},c:"סתימת ניקוז / שיפוע לקוי",u:"בינונית",p:"טכנאי מיזוג"},
+   {m:{1:"לא נדלק"},c:"תקלת חשמל / כרטיס",u:"בינונית",p:"טכנאי מיזוג"},
+   {m:{1:"רעש או ריח"},c:"מאוורר / מיסבים / התקנה רופפת",u:"נמוכה",p:"טכנאי מיזוג"},
+   {m:{1:"לא מקרר"},c:"חוסר גז / מדחס / מסנן סתום",u:"בינונית",p:"טכנאי קירור מוסמך"},
+   {m:{1:"לא מחמם"},c:"חוסר גז / מדחס / מסנן סתום",u:"בינונית",p:"טכנאי קירור מוסמך"},
+   {m:{1:"לא מגיע לטמפרטורה"},c:"חוסר גז / מסנן סתום",u:"בינונית",p:"טכנאי קירור מוסמך"}],
+  fb:{c:"תקלת מיזוג לבירור",u:"בינונית",p:"טכנאי מיזוג"},rec:""},
+
+ crack:{title:"סדקים ובטיחות מבנה",emoji:"🧱",
+  safety:"סדק נרחב עם דלתות/חלונות נתקעים · נשירת בטון · ברזל זיון חשוף וחלוד · סדק חדש אחרי אירוע",
+  qs:[
+   {q:"איפה הסדק?",o:["קיר פנימי","קיר חוץ","תקרה","עמוד או קורה","רצפה"]},
+   {q:"כיוון הסדק?",o:["אופקי","אנכי","מדורג","אלכסוני"]},
+   {q:"רוחב?",o:["דק כשערה","עד 2 מ\"מ","מעל 2 מ\"מ","נפער / עובר"]},
+   {q:"התפתחות?",o:["יציב מזה זמן","הולך ומתרחב","חדש אחרי אירוע"]},
+   {q:"סימנים נלווים?",o:["נשירת טיח","כתמי חלודה","דלתות נתקעות","אין"]}],
+  rules:[
+   {m:{0:"עמוד או קורה"},c:"סדק ברכיב נושא — נדרשת חוות דעת קונסטרוקטור",u:"גבוהה",p:"מהנדס / קונסטרוקטור"},
+   {m:{4:"כתמי חלודה"},c:"חשד לקורוזיית זיון בבטון",u:"גבוהה",p:"קונסטרוקטור"},
+   {m:{1:"מדורג"},c:"אפשרות שקיעה / תזוזת מבנה",u:"גבוהה",p:"מהנדס מבנים"},
+   {m:{3:"הולך ומתרחב"},c:"סדק פעיל — מעקב וחוות דעת מהנדס",u:"גבוהה",p:"מהנדס מבנים"},
+   {m:{2:"דק כשערה"},c:"סדק אסתטי בטיח",u:"נמוכה",p:"שיפוצניק"}],
+  fb:{c:"סדק לבירור חומרה",u:"בינונית",p:"מהנדס / שיפוצניק לפי חומרה"},rec:""},
+
+ reno:{title:"שיפוצים / חידוש / גמר",emoji:"🛠️",safety:null,
+  qs:[
+   {q:"מה רוצים לעשות?",o:["ריצוף","צבע","גבס / תקרות","נגרות וארונות","אלומיניום וחלונות","מטבח","אמבטיה / שירותים","שיפוץ כללי"]},
+   {q:"היקף?",o:["חדר בודד","כמה חדרים","דירה מלאה"]},
+   {q:"מצב הנכס?",o:["ריק / לפני כניסה","מאוכלס, בזמן מגורים"]},
+   {q:"לוח זמנים?",o:["דחוף","גמיש"]},
+   {q:"תקציב משוער?",o:["ידוע","צריך הערכה"]}],
+  rules:[
+   {m:{0:"ריצוף"},c:"פרויקט ריצוף — נדרש סיור מדידה והצעת מחיר",u:"נמוכה",p:"רצף"},
+   {m:{0:"צבע"},c:"פרויקט צביעה — נדרש סיור והצעת מחיר",u:"נמוכה",p:"צבעי"},
+   {m:{0:"גבס / תקרות"},c:"עבודות גבס — נדרש סיור והצעת מחיר",u:"נמוכה",p:"גבסן"},
+   {m:{0:"נגרות וארונות"},c:"נגרות — נדרשת מדידה והצעת מחיר",u:"נמוכה",p:"נגר"},
+   {m:{0:"אלומיניום וחלונות"},c:"אלומיניום — נדרשת מדידה והצעת מחיר",u:"נמוכה",p:"אלומיניום"},
+   {m:{0:"מטבח"},c:"מטבח — נדרשת מדידה והצעת מחיר",u:"נמוכה",p:"נגר מטבחים"},
+   {m:{0:"אמבטיה / שירותים"},c:"שיפוץ אמבטיה — נדרש סיור והצעת מחיר",u:"נמוכה",p:"שיפוצניק / אינסטלטור"},
+   {m:{0:"שיפוץ כללי"},c:"שיפוץ כללי — נדרש סיור והצעת מחיר מפורטת",u:"נמוכה",p:"קבלן שיפוצים כללי"}],
+  fb:{c:"פרויקט שיפוץ — סיור והצעת מחיר",u:"נמוכה",p:"קבלן שיפוצים"},
+  rec:"השלב הבא: סיור מדידה + הצעת מחיר מפורטת."},
+
+ appr:{title:"שמאות — הערכת נזק ושווי",emoji:"📋",safety:null,
+  qs:[
+   {q:"מטרת השמאות?",o:["הערכת נזק (רטיבות/שריפה/מים)","ליקויי בנייה","הערכת שווי לפני שיפוץ","חוות דעת לתביעה"]},
+   {q:"מקור הנזק?",o:["נזילה / רטיבות","שריפה","נזק מים","ליקוי קבלן","אחר"]},
+   {q:"יש כבר תיעוד/דוח?",o:["כן","לא"]},
+   {q:"מול חברת ביטוח?",o:["כן","לא","לא יודע"]}],
+  rules:[],fb:{c:"נדרשת הערכת שמאי לפי סוג הנזק",u:"בינונית",p:"שמאי מקרקעין / נזקי רכוש"},
+  rec:"לתעד בתמונות ולשמור קבלות לפני תיקון."},
+
+ law:{title:"עריכת דין — נזיקין ותביעות ביטוח",emoji:"⚖️",safety:null,
+  qs:[
+   {q:"סוג העניין?",o:["תביעת ביטוח שנדחתה","נזק מקבלן / בעל מקצוע","נזק משכן או צד ג'","ליקויי בנייה","מחלוקת חוזה שיפוץ"]},
+   {q:"נזק כספי מוערך?",o:["ידוע","לא ידוע"]},
+   {q:"שלב?",o:["לפני פנייה","פנייה נדחתה","באמצע הליך"]},
+   {q:"תיעוד / ראיות?",o:["יש","אין"]}],
+  rules:[],fb:{c:"נדרש ייעוץ משפטי לפי סוג העניין",u:"בינונית",p:"עו\"ד נזיקין / ביטוח / ליקויי בנייה"},
+  rec:"לאסוף ראיות: דוח שמאי, תכתובות, תמונות."},
+
+ mort:{title:"ייעוץ משכנתאות והלוואות",emoji:"🏦",safety:null,
+  qs:[
+   {q:"מטרה?",o:["מימון שיפוץ","הלוואה לשיקום אחרי נזק","משכנתא לרכישה","מיחזור משכנתא"]},
+   {q:"סכום נדרש משוער?",o:["עד 100 אלף","100–300 אלף","מעל 300 אלף","לא יודע"]},
+   {q:"מצב נוכחי?",o:["יש משכנתא קיימת","אין","לא יודע"]},
+   {q:"דחיפות?",o:["מיידי","תכנון עתידי"]}],
+  rules:[
+   {m:{3:"מיידי"},c:"ייעוץ מימון לפי המטרה",u:"בינונית",p:"יועץ משכנתאות / הלוואות"}],
+  fb:{c:"ייעוץ מימון לפי המטרה",u:"נמוכה",p:"יועץ משכנתאות / הלוואות"},
+  rec:"להכין מסמכים מראש לפי סוג המימון."},
+
+ other:{title:"ייעוץ / אחר",emoji:"💬",safety:null,
+  qs:[
+   {q:"נושא הפנייה?",o:["הערכת מצב","חוות דעת","תמחור","בעיה שלא מסווגת"]},
+   {q:"תיאור חופשי של הבעיה:",t:true},
+   {q:"חומר נלווה?",o:["יש תמונות / מסמכים","אין"]}],
+  rules:[],fb:{c:"ניתוב לפי התיאור",u:"נמוכה",p:"בעל המקצוע המתאים לתיאור"},rec:""}
+};
+const CLOSE=[
+ {q:"מיקום הנכס?",o:["דירה פרטית","דירה בבניין משותף","בית פרטי"]},
+ {q:"כמה זמן הבעיה קיימת?",o:["ימים","שבועות","חודשים","מעל שנה"]}];
+
+/* =========================================================================
+   מנוע השאלון
+   ========================================================================= */
+const CFG=TWQ_CONFIG;
+const root=document.getElementById('twq-root');
+const app=document.getElementById('twq-app');
+const head=document.getElementById('twq-head');
+// טוקן: מההגדרות, או מפרמטר ?sup= בכתובת אם לא הוגדר
+const TOKEN=CFG.token || (new URLSearchParams(location.search).get('sup')||'');
+
+// כותרת
+if(!CFG.showHeader){head.style.display='none';}
+else{document.getElementById('twq-title').textContent=CFG.title||'';document.getElementById('twq-sub').textContent=CFG.subtitle||'';}
+
+let state={};
+let RESULT=null;
+function el(h){const d=document.createElement('div');d.innerHTML=h;return d;}
+function esc(s){return (s==null?'':s+'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');}
+function postHeight(){try{window.parent&&window.parent.postMessage({type:'twq:height',height:document.body.scrollHeight},'*');}catch(e){}}
+function render(node){app.innerHTML='';app.appendChild(node);window.scrollTo&&window.scrollTo(0,0);postHeight();}
+
+start();
+function start(){
+ state={};RESULT=null;
+ const keys=Object.keys(DOMAINS);
+ let h='<div class="step">שאלה 1</div><div class="q">במה מדובר?</div><div class="gate">';
+ keys.forEach(k=>h+=`<button type="button" class="opt" data-k="${k}" aria-label="${esc(DOMAINS[k].title)}"><span class="emo" aria-hidden="true">${DOMAINS[k].emoji}</span>${DOMAINS[k].title}</button>`);
+ h+='</div>';
+ render(el(h));
+ app.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{state={dk:b.dataset.k,ans:{},ci:0,safetyAsked:false};flow();});
+}
+function flow(){
+ const d=DOMAINS[state.dk];
+ if(d.safety && !state.safetyAsked)return askSafety(d);
+ if(state.qi===undefined)state.qi=0;
+ if(state.qi<d.qs.length)return askQ(d);
+ if(state.ci<CLOSE.length)return askClose();
+ return report();
+}
+function crumb(){return `<div class="crumbs">${DOMAINS[state.dk].emoji} ${esc(DOMAINS[state.dk].title)}</div>`;}
+function progress(cur,total){const p=Math.round(cur/total*100);return `<div class="prog"><i style="width:${p}%"></i></div>`;}
+function askSafety(d){
+ render(el(`${crumb()}<div class="step">שאלת בטיחות</div>
+  <div class="safety"><b>עצור —</b> האם קיים אחד מאלה כרגע?<br>${esc(d.safety)}</div>
+  <div class="row"><button type="button" class="btn btn-d" id="sy">כן, קיים</button><button type="button" class="btn btn-g" id="sn">לא</button></div>`));
+ document.getElementById('sy').onclick=()=>{state.emergency=true;report();};
+ document.getElementById('sn').onclick=()=>{state.safetyAsked=true;flow();};
+}
+function askQ(d){
+ const total=d.qs.length+CLOSE.length;const cur=state.qi+1;const Q=d.qs[state.qi];
+ let h=`${crumb()}${progress(cur,total)}<div class="step">שאלה ${cur} מתוך ${total}</div><div class="q">${esc(Q.q)}</div>`;
+ if(Q.t){
+   h+=`<input class="txtin" id="tin" aria-label="${esc(Q.q)}" placeholder="כתוב כאן..."><div class="row"><button type="button" class="btn btn-p" id="nx">המשך</button></div>`;
+   render(el(h));
+   document.getElementById('nx').onclick=()=>{state.ans[state.qi]=document.getElementById('tin').value||"(ללא תיאור)";state.qi++;flow();};
+ }else{
+   Q.o.forEach(o=>h+=`<button type="button" class="opt" data-v="${esc(o)}">${esc(o)}</button>`);
+   render(el(h));
+   app.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{state.ans[state.qi]=b.dataset.v;state.qi++;flow();});
+ }
+}
+function askClose(){
+ const d=DOMAINS[state.dk];const total=d.qs.length+CLOSE.length;const cur=d.qs.length+state.ci+1;const C=CLOSE[state.ci];
+ let h=`${crumb()}${progress(cur,total)}<div class="step">שאלה ${cur} מתוך ${total}</div><div class="q">${esc(C.q)}</div>`;
+ C.o.forEach(o=>h+=`<button type="button" class="opt" data-v="${esc(o)}">${esc(o)}</button>`);
+ render(el(h));
+ app.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{state['c'+state.ci]=b.dataset.v;state.ci++;flow();});
+}
+function evalRules(d){
+ for(const r of d.rules){let ok=true;for(const k in r.m){if(state.ans[k]!==r.m[k]){ok=false;break;}}if(ok)return r;}
+ return d.fb;
+}
+function report(){
+ const d=DOMAINS[state.dk];let res,urg,pro,cause;
+ if(state.emergency){urg="חירום";pro="בעל מקצוע חירום בתחום";cause="זוהה מצב בטיחות — הופנה לטיפול חירום מיידי";}
+ else{res=evalRules(d);urg=res.u;pro=res.p;cause=res.c;}
+ const answersObj={תחום:d.title};
+ let lines=[`תחום: ${d.title}`];
+ d.qs.forEach((Q,i)=>{if(state.ans[i]!==undefined){const lbl=Q.q.replace(/\?$/,'').replace(/:$/,'');lines.push(`• ${lbl}: ${state.ans[i]}`);answersObj[lbl]=state.ans[i];}});
+ if(state.c0){lines.push(`• מיקום: ${state.c0}`);answersObj['מיקום']=state.c0;}
+ if(state.c1){lines.push(`• משך: ${state.c1}`);answersObj['משך']=state.c1;}
+ lines.push("");
+ lines.push(`הערכה ראשונית: ${cause}.`);
+ if(!state.emergency&&d.rec)lines.push(d.rec);
+ lines.push(`סוג בעל מקצוע מומלץ: ${pro}.`);
+ const plan=(PLAN360[state.dk]||[]).slice();
+ if(state.dk==='elec'&&state.emergency)Array.prototype.push.apply(plan,(PLAN360.elec_dmg||[]));
+ let planHtml='';
+ if(plan.length){
+  lines.push("");lines.push("צוות בעלי המקצוע שכדאי לפנות אליהם (שירות 360°):");
+  plan.forEach(p=>{const t=RTAG360[p.r];lines.push(`• ${p.p} [${t.l}] — ${p.d}`);});
+  planHtml='<div class="kv" style="margin-top:12px"><b>צוות בעלי המקצוע המומלץ (שירות 360°):</b></div>'
+   +plan.map(p=>{const t=RTAG360[p.r];return '<div style="display:flex;align-items:center;gap:8px;background:#f1f5f9;border:1px solid #e2e8f0;border-radius:10px;padding:8px;margin-top:6px"><div style="flex:1;font-size:12.5px;font-weight:700;color:#0f172a">'+esc(p.p)+'<small style="display:block;font-weight:400;color:#64748b;font-size:11px">'+esc(p.d)+'</small></div><span style="font-size:10px;font-weight:800;padding:2px 8px;border-radius:999px;white-space:nowrap;color:#fff;background:'+t.c+'">'+esc(t.l)+'</span></div>';}).join('');
+ }
+ const txt=lines.join("\n");
+ RESULT={domain:state.dk,domainTitle:d.title,urgency:urg,pro:pro,plan:plan,emergency:!!state.emergency,answers:answersObj};
+ render(el(`${crumb()}<div class="step">אבחון ראשוני</div>
+  <div class="card">
+    <div class="kv"><span class="badge u-${urg}">דחיפות: ${urg}</span></div>
+    <div class="kv"><b>סוג בעל מקצוע:</b> ${esc(pro)}</div>
+    ${planHtml}
+    <div class="kv" style="margin-top:12px"><b>הדוח (ניתן לעריכה):</b></div>
+    <textarea id="rep" aria-label="דוח אבחון ראשוני">${esc(txt)}</textarea>
+  </div>
+  <div class="row">
+    <button type="button" class="btn btn-p" id="ok">אשר והמשך</button>
+    <button type="button" class="btn btn-g" id="again">התחל מחדש</button>
+  </div>
+  <div class="note">אפשר לערוך את הדוח לפני המשך.</div>`));
+ document.getElementById('ok').onclick=()=>{RESULT.report=document.getElementById('rep').value;formContact();};
+ document.getElementById('again').onclick=()=>start();
+}
+function cval(id){const e=document.getElementById(id);return e?(e.value||'').trim():'';}
+function showErr(msg){const e=document.getElementById('err');if(e){e.textContent=msg;e.style.display='block';}postHeight();}
+function formContact(){
+ render(el(`${crumb()}<div class="step">פרטים ליצירת קשר וקבלת הדוח</div>
+  <div class="q">כמעט סיימנו — לאן לשלוח את הדוח ולחזור אליך?</div>
+  <div class="card">
+    <label class="f"><div class="lb">שם מלא <span class="req">*</span></div><input class="in" id="c-name" aria-label="שם מלא" placeholder="השם שלי"></label>
+    <label class="f"><div class="lb">טלפון <span class="req">*</span></div><input class="in" id="c-phone" type="tel" inputmode="tel" aria-label="טלפון" placeholder="050-0000000" style="direction:ltr;text-align:right"></label>
+    <label class="f"><div class="lb">אימייל (לקבלת העתק דוח המסקנות)</div><input class="in" id="c-email" type="email" inputmode="email" aria-label="אימייל לקבלת העתק הדוח" placeholder="name@example.com" style="direction:ltr;text-align:right"></label>
+    <label class="f"><div class="lb">עיר</div><input class="in" id="c-city" aria-label="עיר" placeholder="עיר"></label>
+    <label class="consent"><input type="checkbox" id="cns" aria-label="אישור מסירת פרטים"><span>אני מאשר/ת את מסירת פרטיי ואת רישום הפנייה לצורך קבלת שירות מ${esc(CFG.brandName)}.</span></label>
+  </div>
+  <div class="err" id="err"></div>
+  <div class="row"><button type="button" class="btn btn-p" id="go">שליחה והפקת דוח PDF</button><button type="button" class="btn btn-g" id="bk">חזרה</button></div>`));
+ document.getElementById('bk').onclick=()=>report();
+ document.getElementById('go').onclick=submit;
+}
+async function submit(){
+ const name=cval('c-name'),phone=cval('c-phone'),email=cval('c-email'),city=cval('c-city');
+ if(!name||phone.replace(/[^0-9]/g,'').length<9){showErr('שם וטלפון תקין הם חובה');return;}
+ if(!document.getElementById('cns').checked){showErr('יש לאשר את מסירת הפרטים');return;}
+ const go=document.getElementById('go');go.disabled=true;go.textContent='מפיק דוח ושומר...';
+ RESULT.contact={name,phone,email,city};
+ RESULT.emailSent=false;
+ RESULT.twinSaved=false;
+ // 1. שמירה ל-TWIN (Supabase) אם הוגדר טוקן
+ if(CFG.saveToSupabase&&TOKEN){
+   try{
+     const body={p_token:TOKEN,p_name:name,p_phone:phone,p_email:email||null,p_city:city,p_domain:RESULT.domain,p_category:CAT[RESULT.domain],
+       p_report:RESULT.report,p_answers:RESULT.answers,p_urgency:RESULT.urgency,p_pro_type:RESULT.pro,p_emergency:RESULT.emergency,p_consent:true};
+     const r=await fetch(CFG.sbUrl+'/rest/v1/rpc/lead_funnel_submit_record',{method:'POST',
+       headers:{apikey:CFG.sbKey,Authorization:'Bearer '+CFG.sbKey,'Content-Type':'application/json'},body:JSON.stringify(body)});
+     if(r.ok)RESULT.twinSaved=true;
+   }catch(e){}
+ }
+ // 2. שליחת העתק למייל הלקוח דרך Webhook / Edge Function של TWIN (אם הוגדר)
+ if(CFG.emailWebhookUrl&&email){
+   try{
+     const er=await fetch(CFG.emailWebhookUrl,{method:'POST',headers:{'Content-Type':'application/json'},
+       body:JSON.stringify({name,phone,email,city,domain:RESULT.domainTitle,urgency:RESULT.urgency,pro:RESULT.pro,report:RESULT.report,plan:RESULT.plan})});
+     if(er.ok)RESULT.emailSent=true;
+   }catch(e){}
+ }
+ done();
+}
+function openPdfReport(){
+ const c=RESULT.contact||{};
+ const d=new Date().toLocaleDateString('he-IL');
+ const planRows=(RESULT.plan||[]).map(p=>`<tr><td style="padding:8px;border:1px solid #cbd5e1;font-weight:700">${esc(p.p)}</td><td style="padding:8px;border:1px solid #cbd5e1">${esc(RTAG360[p.r].l)}</td><td style="padding:8px;border:1px solid #cbd5e1">${esc(p.d)}</td></tr>`).join('');
+ const w=window.open('','_blank','width=820,height=920');
+ if(!w)return;
+ w.document.write(`<!doctype html><html lang="he" dir="rtl"><head><meta charset="utf-8"><title>דוח אבחון ומסקנות — ${esc(CFG.brandName)}</title>
+ <style>body{font-family:Arial,Heebo,sans-serif;color:#0f172a;padding:32px;line-height:1.65;max-width:760px;margin:0 auto}
+ .hd{display:flex;justify-content:space-between;align-items:center;border-bottom:3px solid #C2410C;padding-bottom:14px;margin-bottom:20px}
+ .badge{display:inline-block;padding:4px 12px;border-radius:999px;background:#1E293B;color:#fff;font-weight:700;font-size:13px}
+ .box{background:#f8fafc;border:1px solid #cbd5e1;border-radius:10px;padding:16px;margin-bottom:16px}
+ pre{white-space:pre-wrap;font-family:inherit;margin:0;font-size:14.5px}
+ table{width:100%;border-collapse:collapse;margin-top:8px;font-size:13.5px}
+ @media print{.no-print{display:none}}</style></head><body>
+ <div class="hd"><div><h1 style="margin:0;font-size:22px;color:#1E293B">${esc(CFG.brandName)}</h1><div style="font-size:13px;color:#475569">דוח אבחון ראשוני ומסקנות ללקוח</div></div><div style="text-align:left;font-size:13px">תאריך: ${d}<br><span class="badge">דחיפות: ${esc(RESULT.urgency)}</span></div></div>
+ <div class="box"><b>פרטי הפונה:</b> ${esc(c.name||'')} | טלפון: ${esc(c.phone||'')} ${c.email?'| אימייל: '+esc(c.email):''} ${c.city?'| עיר: '+esc(c.city):''}</div>
+ <div class="box"><b>תחום:</b> ${esc(RESULT.domainTitle)}<br><b>גורם מקצועי מומלץ:</b> ${esc(RESULT.pro)}</div>
+ <div class="box"><b>פירוט השאלון ומסקנות:</b><pre>${esc(RESULT.report||'')}</pre></div>
+ ${planRows?`<div class="box"><b>תוכנית פעולה מומלצת (360°):</b><table><thead><tr><th style="padding:8px;border:1px solid #cbd5e1;text-align:right">בעל מקצוע</th><th style="padding:8px;border:1px solid #cbd5e1;text-align:right">תפקיד</th><th style="padding:8px;border:1px solid #cbd5e1;text-align:right">מטרה</th></tr></thead><tbody>${planRows}</tbody></table></div>`:''}
+ <div class="no-print" style="margin-top:20px;text-align:center"><button onclick="window.print()" style="background:#C2410C;color:#fff;border:none;padding:12px 24px;border-radius:8px;font-size:15px;font-weight:700;cursor:pointer">שמירה כ-PDF / הדפסה</button></div>
+ <script>setTimeout(function(){window.print();},350);<\/script></body></html>`);
+ w.document.close();
+}
+function waText(){
+ const c=RESULT.contact||{};
+ let t=`פנייה חדשה מהאתר — ${CFG.brandName}\n`;
+ t+=`שם: ${c.name||''}\nטלפון: ${c.phone||''}\n`;
+ if(c.email)t+=`אימייל: ${c.email}\n`;
+ if(c.city)t+=`עיר: ${c.city}\n`;
+ t+=`\n${RESULT.report||''}`;
+ return t;
+}
+function done(){
+ const data=Object.assign({},RESULT);
+ // callback + postMessage לאתר המארח
+ try{if(typeof CFG.onComplete==='function')CFG.onComplete(data);}catch(e){}
+ try{window.parent&&window.parent.postMessage({type:'twq:complete',data:data},'*');}catch(e){}
+ let waBtn='';
+ if(CFG.showWhatsappButton&&CFG.whatsappPhone){
+   waBtn=`<a class="btn btn-wa" id="wa" href="https://wa.me/${CFG.whatsappPhone}?text=${encodeURIComponent(waText())}" target="_blank" rel="noopener">שליחת הסיכום בוואטסאפ</a>`;
+ }
+ const c=RESULT.contact||{};
+ const mailSub=encodeURIComponent(`דוח אבחון ראשוני — ${CFG.brandName}`);
+ const mailBody=encodeURIComponent(waText());
+ const mailStatus=RESULT.emailSent?'<p style="font-size:12.5px;color:#059669;font-weight:700;margin-top:8px">✅ העתק הדוח נשלח לכתובת המייל שלך!</p>':'';
+ render(el(`<div class="card done"><div class="ic">✅</div>
+   <h2 style="margin:8px 0 6px;font-size:18px">הדוח והמסקנות מוכנים!</h2>
+   <p style="font-size:13px;color:#475569;margin:0">תודה ${esc(c.name||'')}, הנתונים נקלטו. ניתן להוריד את הדוח כ-PDF או לקבל העתק למייל.</p>
+   ${mailStatus}
+   <div class="row" style="margin-top:14px">
+     <button type="button" class="btn btn-p" id="pdfBtn">📄 פתח / הורד דוח PDF</button>
+     <a class="btn btn-g" id="mailBtn" href="mailto:${esc(c.email||'')}?subject=${mailSub}&body=${mailBody}" style="text-decoration:none;text-align:center">✉️ קבל העתק למייל</a>
+   </div>
+   ${waBtn}
+   <div style="margin-top:14px"><button type="button" class="btn btn-g" id="restart" style="max-width:220px;margin:0 auto">פנייה חדשה</button></div>
+ </div>`));
+ document.getElementById('pdfBtn').onclick=openPdfReport;
+ const rs=document.getElementById('restart');if(rs)rs.onclick=()=>start();
+ openPdfReport();
+}
+})();
+</script>
+</body>
+</html>
