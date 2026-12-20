@@ -53,6 +53,71 @@
         closeTwqDrawer();
       }
     });
+    // 10. 3D Coverflow Specialists Carousel
+    (function() {
+      const cards = Array.from(document.querySelectorAll('.spec-card'));
+      const dots = Array.from(document.querySelectorAll('.spec-dot'));
+      const stage = document.getElementById('specStage');
+      if (!cards.length || !stage) return;
+
+      let active = 0;
+      const total = cards.length;
+      const reducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+      function renderCarousel() {
+        const isMob = window.innerWidth < 680;
+        const spread = isMob ? 230 : 320;
+        cards.forEach((card, i) => {
+          let diff = i - active;
+          if (diff > total / 2) diff -= total;
+          if (diff < -total / 2) diff += total;
+
+          const abs = Math.abs(diff);
+          const isCur = diff === 0;
+          const tx = diff * spread;
+          const tz = isCur ? 0 : -140 * abs;
+          const ry = diff * (isMob ? -14 : -22);
+          const sc = isCur ? 1 : Math.max(0.74, 1 - abs * 0.16);
+          const op = abs > 1 ? (isMob ? 0 : 0.45) : (isCur ? 1 : 0.72);
+
+          card.style.transform = `translate3d(calc(-50% + ${tx}px), 0, ${tz}px) rotateY(${ry}deg) scale(${sc})`;
+          card.style.opacity = String(op);
+          card.style.zIndex = String(20 - abs);
+          card.style.pointerEvents = abs > 1 ? 'none' : 'auto';
+          card.classList.toggle('is-active', isCur);
+        });
+        dots.forEach((d, i) => d.classList.toggle('active', i === active));
+      }
+
+      function go(idx) {
+        active = (idx + total) % total;
+        renderCarousel();
+      }
+
+      cards.forEach((c, i) => c.addEventListener('click', (e) => {
+        if (i !== active) { e.preventDefault(); go(i); }
+      }));
+      dots.forEach((d, i) => d.addEventListener('click', () => go(i)));
+      document.getElementById('specPrev').addEventListener('click', () => go(active - 1));
+      document.getElementById('specNext').addEventListener('click', () => go(active + 1));
+
+      let sx = 0;
+      stage.addEventListener('touchstart', (e) => { sx = e.touches[0].clientX; }, { passive: true });
+      stage.addEventListener('touchend', (e) => {
+        const dx = e.changedTouches[0].clientX - sx;
+        if (Math.abs(dx) > 40) go(active + (dx < 0 ? 1 : -1));
+      }, { passive: true });
+
+      window.addEventListener('resize', renderCarousel, { passive: true });
+      renderCarousel();
+
+      if (!reducedMotion) {
+        let timer = setInterval(() => go(active + 1), 5500);
+        const wrap = document.getElementById('specCarousel');
+        wrap.addEventListener('mouseenter', () => clearInterval(timer));
+        wrap.addEventListener('mouseleave', () => { timer = setInterval(() => go(active + 1), 5500); });
+      }
+    })();
   </script>
   <style>
     :root {
@@ -1395,6 +1460,210 @@
       }
     }
 
+    /* 3D Coverflow Specialists Carousel */
+    .spec-carousel-wrap {
+      position: relative;
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 16px 0 46px;
+      perspective: 1400px;
+    }
+
+    .spec-stage {
+      position: relative;
+      height: 515px;
+      transform-style: preserve-3d;
+      touch-action: pan-y;
+    }
+
+    .spec-card {
+      position: absolute;
+      top: 0;
+      left: 50%;
+      width: min(88vw, 430px);
+      background: var(--bg-card);
+      border: 1.5px solid var(--border-color);
+      border-radius: 18px;
+      overflow: hidden;
+      box-shadow: 0 20px 50px rgba(15, 23, 42, 0.16);
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.55s cubic-bezier(.22, 1, .36, 1), opacity 0.45s ease, box-shadow 0.45s ease, border-color 0.3s ease;
+      cursor: pointer;
+    }
+
+    .spec-card.is-active {
+      border-color: var(--accent);
+      box-shadow: 0 28px 65px rgba(15, 23, 42, 0.24), 0 0 0 2px rgba(194, 65, 12, 0.22);
+      cursor: default;
+    }
+
+    .spec-media {
+      position: relative;
+      aspect-ratio: 16 / 9;
+      overflow: hidden;
+    }
+
+    .spec-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .spec-media::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(15, 23, 42, 0.72) 0%, transparent 55%);
+    }
+
+    .spec-badge {
+      position: absolute;
+      bottom: 12px;
+      right: 14px;
+      z-index: 2;
+      background: var(--accent);
+      color: #FFFFFF;
+      font-size: 12px;
+      font-weight: 800;
+      padding: 4px 12px;
+      border-radius: 999px;
+    }
+
+    .spec-body {
+      padding: 20px 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      flex: 1;
+    }
+
+    .spec-company {
+      font-size: 12.5px;
+      font-weight: 800;
+      color: var(--accent);
+    }
+
+    .spec-body h4 {
+      font-size: 21px;
+      font-weight: 800;
+      color: var(--text-main);
+    }
+
+    .spec-body p {
+      font-size: 14px;
+      color: var(--text-muted);
+      line-height: 1.55;
+    }
+
+    .spec-list {
+      list-style: none;
+      display: grid;
+      gap: 4px;
+      font-size: 13px;
+      color: var(--text-main);
+      margin: 2px 0 6px;
+    }
+
+    .spec-list li::before {
+      content: "✓ ";
+      color: #059669;
+      font-weight: 900;
+    }
+
+    .spec-actions {
+      margin-top: auto;
+      padding-top: 12px;
+      border-top: 1px solid var(--border-color);
+      display: flex;
+      gap: 8px;
+    }
+
+    .spec-actions a {
+      flex: 1;
+      text-align: center;
+      text-decoration: none;
+      padding: 10px 10px;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 700;
+      min-height: 40px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .spec-btn-site {
+      background: var(--bg-dark);
+      color: #FFFFFF;
+    }
+
+    .spec-btn-book {
+      background: var(--accent);
+      color: #FFFFFF;
+    }
+
+    .spec-nav {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      margin-top: 18px;
+    }
+
+    .spec-arrow {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background: var(--bg-dark);
+      color: #FFFFFF;
+      border: 2px solid var(--accent);
+      font-size: 20px;
+      font-weight: 800;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform 0.15s ease, background 0.15s ease;
+    }
+
+    .spec-arrow:hover {
+      background: var(--accent);
+      transform: scale(1.06);
+    }
+
+    .spec-dots {
+      display: flex;
+      gap: 8px;
+    }
+
+    .spec-dot {
+      width: 11px;
+      height: 11px;
+      border-radius: 50%;
+      border: none;
+      background: #CBD5E1;
+      cursor: pointer;
+      padding: 0;
+      transition: transform 0.2s ease, background 0.2s ease;
+    }
+
+    .spec-dot.active {
+      background: var(--accent);
+      transform: scale(1.3);
+    }
+
+    @media (max-width: 600px) {
+      .spec-stage {
+        height: 490px;
+      }
+
+      .spec-body {
+        padding: 16px;
+      }
+    }
+
     footer {
       background: var(--bg-dark);
       color: var(--text-on-dark-muted);
@@ -1718,6 +1987,7 @@
         <a href="#diagnosis" onclick="openTwqDrawer(); return false;">תשאול וייעוץ</a>
         <a href="#projects">פרויקטים</a>
         <a href="#partners">השותפים</a>
+        <a href="#specialists">נבחרת המומחים</a>
         <a href="#contact">צור קשר</a>
       </nav>
       <a href="#contact" class="btn btn-primary">קבלת הצעת מחיר ←</a>
@@ -1933,6 +2203,100 @@
             </div>
           </div>
           <div class="curtain-line" id="curtainLine" aria-hidden="true"><div class="curtain-knob">↔</div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3D Coverflow Specialists & Subcontractors Carousel -->
+    <section id="specialists">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="section-kicker">מעטפת מומחים וקבלני משנה 360°</span>
+          <h3>הנבחרת המקצועית שעובדת איתנו</h3>
+          <p>מומחים מובילים באיתור נזילות, בניית ISF, תביעות נזיקין ומימון — לשקט נפשי מלא בפרויקט שלכם.</p>
+        </div>
+
+        <div class="spec-carousel-wrap reveal" id="specCarousel">
+          <div class="spec-stage" id="specStage">
+            <article class="spec-card is-active" data-sidx="0">
+              <div class="spec-media"><img src="assets/spec-kosta.jpg" alt="קוסטה טנסקי — מולטיטאן גרופ הנדסה" loading="lazy" decoding="async" /><span class="spec-badge">איתור נזילות והנדסה</span></div>
+              <div class="spec-body">
+                <div><span class="spec-company">מולטיטאן גרופ הנדסה בע"מ</span><h4>קוסטה טנסקי</h4></div>
+                <p>איתור נזילות מורכבות ללא הרס, הכנת חוות דעת לבית משפט, בדיקות מעבדה ודוחות נזק.</p>
+                <ul class="spec-list">
+                  <li>בדיקות במצלמה תרמית, גז ואקוסטיקה</li>
+                  <li>חוות דעת הנדסיות קבילות לבית משפט</li>
+                  <li>דוחות נזק מפורטים לפני שיקום ואיטום</li>
+                </ul>
+                <div class="spec-actions">
+                  <a href="#contact" class="spec-btn-site">לאתר מולטיטאן גרופ ↗</a>
+                  <a href="#contact" class="spec-btn-book">תיאום בדיקה ←</a>
+                </div>
+              </div>
+            </article>
+
+            <article class="spec-card" data-sidx="1">
+              <div class="spec-media"><img src="assets/spec-michael.jpg" alt="מיכאל פרוס — מומחה בניית ISF" loading="lazy" decoding="async" /><span class="spec-badge">בניית ISF מתקדמת</span></div>
+              <div class="spec-body">
+                <div><span class="spec-company">אחד ממייסדי המוצר בישראל</span><h4>מיכאל פרוס</h4></div>
+                <p>מומחה מוביל לבניית ISF מתקדמת — שלד מבודד, מדויק ועמיד במיוחד ברמה גבוהה.</p>
+                <ul class="spec-list">
+                  <li>תכנון וביצוע שלד ISF מהיר ומדויק</li>
+                  <li>בידוד תרמי ואקוסטי יוצא דופן</li>
+                  <li>ליווי מקצועי מהתוכנית ועד הגמר</li>
+                </ul>
+                <div class="spec-actions">
+                  <a href="#contact" class="spec-btn-site">לאתר מומחה ISF ↗</a>
+                  <a href="#contact" class="spec-btn-book">ייעוץ ISF ←</a>
+                </div>
+              </div>
+            </article>
+
+            <article class="spec-card" data-sidx="2">
+              <div class="spec-media"><img src="assets/spec-eliav.jpg" alt="עו"ד אליאב רוימי — תביעות נזיקין" loading="lazy" decoding="async" /><span class="spec-badge">ליווי משפטי ונזיקין</span></div>
+              <div class="spec-body">
+                <div><span class="spec-company">משרד עורכי דין לתביעות נזיקין</span><h4>עו"ד אליאב רוימי</h4></div>
+                <p>ייצוג משפטי בתביעות נזיקין, נזקי מים, ליקויי בנייה והתנהלות מול חברות ביטוח.</p>
+                <ul class="spec-list">
+                  <li>תביעות נזקי רכוש, צנרת ורטיבות</li>
+                  <li>ליווי צמוד מול שמאים וחברות ביטוח</li>
+                  <li>שילוב ישיר עם דוחות הנזק ההנדסיים</li>
+                </ul>
+                <div class="spec-actions">
+                  <a href="#contact" class="spec-btn-site">לאתר המשרד ↗</a>
+                  <a href="#contact" class="spec-btn-book">תיאום ייעוץ ←</a>
+                </div>
+              </div>
+            </article>
+
+            <article class="spec-card" data-sidx="3">
+              <div class="spec-media"><img src="assets/spec-netanel.jpg" alt="נתנאל משכנתאות — מימון והלוואות" loading="lazy" decoding="async" /><span class="spec-badge">מימון ומשכנתאות</span></div>
+              <div class="spec-body">
+                <div><span class="spec-company">חבר מימון והלוואות לפרויקטים</span><h4>נתנאל משכנתאות</h4></div>
+                <p>ייעוץ משכנתאות ופתרונות מימון והלוואות חכמות לבנייה, שיפוצים והשבחת נכסים.</p>
+                <ul class="spec-list">
+                  <li>משכנתאות לבנייה עצמית ושיפוץ מקיף</li>
+                  <li>השוואת מסלולים מול הבנקים המובילים</li>
+                  <li>ליווי אישי מהאישור העקרוני ועד הביצוע</li>
+                </ul>
+                <div class="spec-actions">
+                  <a href="#contact" class="spec-btn-site">לאתר המימון ↗</a>
+                  <a href="#contact" class="spec-btn-book">בדיקת זכאות ←</a>
+                </div>
+              </div>
+            </article>
+          </div>
+
+          <div class="spec-nav">
+            <button type="button" class="spec-arrow" id="specPrev" aria-label="המומחה הקודם">‹</button>
+            <div class="spec-dots" id="specDots" role="tablist" aria-label="בחירת מומחה">
+              <button type="button" class="spec-dot active" data-sdot="0" aria-label="קוסטה טנסקי"></button>
+              <button type="button" class="spec-dot" data-sdot="1" aria-label="מיכאל פרוס"></button>
+              <button type="button" class="spec-dot" data-sdot="2" aria-label="אליאב רוימי"></button>
+              <button type="button" class="spec-dot" data-sdot="3" aria-label="נתנאל משכנתאות"></button>
+            </div>
+            <button type="button" class="spec-arrow" id="specNext" aria-label="המומחה הבא">›</button>
+          </div>
         </div>
       </div>
     </section>
@@ -2284,6 +2648,71 @@
         closeTwqDrawer();
       }
     });
+    // 10. 3D Coverflow Specialists Carousel
+    (function() {
+      const cards = Array.from(document.querySelectorAll('.spec-card'));
+      const dots = Array.from(document.querySelectorAll('.spec-dot'));
+      const stage = document.getElementById('specStage');
+      if (!cards.length || !stage) return;
+
+      let active = 0;
+      const total = cards.length;
+      const reducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+      function renderCarousel() {
+        const isMob = window.innerWidth < 680;
+        const spread = isMob ? 230 : 320;
+        cards.forEach((card, i) => {
+          let diff = i - active;
+          if (diff > total / 2) diff -= total;
+          if (diff < -total / 2) diff += total;
+
+          const abs = Math.abs(diff);
+          const isCur = diff === 0;
+          const tx = diff * spread;
+          const tz = isCur ? 0 : -140 * abs;
+          const ry = diff * (isMob ? -14 : -22);
+          const sc = isCur ? 1 : Math.max(0.74, 1 - abs * 0.16);
+          const op = abs > 1 ? (isMob ? 0 : 0.45) : (isCur ? 1 : 0.72);
+
+          card.style.transform = `translate3d(calc(-50% + ${tx}px), 0, ${tz}px) rotateY(${ry}deg) scale(${sc})`;
+          card.style.opacity = String(op);
+          card.style.zIndex = String(20 - abs);
+          card.style.pointerEvents = abs > 1 ? 'none' : 'auto';
+          card.classList.toggle('is-active', isCur);
+        });
+        dots.forEach((d, i) => d.classList.toggle('active', i === active));
+      }
+
+      function go(idx) {
+        active = (idx + total) % total;
+        renderCarousel();
+      }
+
+      cards.forEach((c, i) => c.addEventListener('click', (e) => {
+        if (i !== active) { e.preventDefault(); go(i); }
+      }));
+      dots.forEach((d, i) => d.addEventListener('click', () => go(i)));
+      document.getElementById('specPrev').addEventListener('click', () => go(active - 1));
+      document.getElementById('specNext').addEventListener('click', () => go(active + 1));
+
+      let sx = 0;
+      stage.addEventListener('touchstart', (e) => { sx = e.touches[0].clientX; }, { passive: true });
+      stage.addEventListener('touchend', (e) => {
+        const dx = e.changedTouches[0].clientX - sx;
+        if (Math.abs(dx) > 40) go(active + (dx < 0 ? 1 : -1));
+      }, { passive: true });
+
+      window.addEventListener('resize', renderCarousel, { passive: true });
+      renderCarousel();
+
+      if (!reducedMotion) {
+        let timer = setInterval(() => go(active + 1), 5500);
+        const wrap = document.getElementById('specCarousel');
+        wrap.addEventListener('mouseenter', () => clearInterval(timer));
+        wrap.addEventListener('mouseleave', () => { timer = setInterval(() => go(active + 1), 5500); });
+      }
+    })();
   </script>
 </body>
 
