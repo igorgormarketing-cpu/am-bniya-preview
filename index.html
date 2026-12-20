@@ -1025,6 +1025,27 @@
       border: 2px solid var(--border-color);
       box-shadow: 0 20px 50px rgba(15, 23, 42, 0.16);
       background: #0F172A;
+      max-width: 100%;
+      margin: 0 auto;
+      transition: max-width 0.3s ease;
+    }
+
+    .partners-box.is-single {
+      max-width: 780px;
+    }
+
+    .partners-box.is-single .partners-stage {
+      min-height: 250px;
+      max-height: 300px;
+    }
+
+    .partners-box.is-single .partner-photo-col {
+      flex: 0 0 240px;
+    }
+
+    .partners-box.is-single .partner-inner {
+      padding: 20px 22px;
+      gap: 8px;
     }
 
     .partners-switch-bar {
@@ -1707,16 +1728,15 @@
                 <li><strong>התמחות בעשור האחרון:</strong> עבודה עם חברת הנדסה בתחום בדק הבית ואיתור נזילות.</li>
                 <li><strong>האני מאמין:</strong> אהבה אמיתית לעבודות גמר אסתטיות ואיכות ביצוע ללא פשרות.</li>
               </ul>
-            </div>
             <div class="partner-photo-col">
-              <img src="assets/smith-igor.jpg" alt="איגור גור בחולצה כחולה עם סמל א.מ בניה בישראל" />
+              <img src="assets/smith-igor.jpg?v=2" alt="איגור גור בחולצה כחולה עם סמל א.מ בניה בישראל" />
             </div>
           </div>
 
           <!-- Left Side (RTL second): Aviran Photo touching center + Aviran Text on Left -->
           <div class="partner-pane partner-aviran" id="paneAviran">
             <div class="partner-photo-col">
-              <img src="assets/smith-aviran.jpg" alt="אבירן לב בחולצה אדומה וקסדה עם סמל א.מ בניה בישראל" />
+              <img src="assets/smith-aviran.jpg?v=2" alt="אבירן לב בחולצה אדומה וקסדה עם סמל א.מ בניה בישראל" />
             </div>
             <div class="partner-inner">
               <div class="partner-top">
@@ -1735,8 +1755,6 @@
               </ul>
             </div>
           </div>
-        </div>
-      </div>
     </section>
 
     <!-- Contact Section -->
@@ -1943,6 +1961,7 @@
     const paneAviran = document.getElementById('paneAviran');
     const smithDimLeft = document.getElementById('smithDimLeft');
     const smithDimRight = document.getElementById('smithDimRight');
+    const partnersBox = document.querySelector('.partners-box');
     const partnerBtns = document.querySelectorAll('.partner-tab-btn');
 
     function setPartnersSplit(val) {
@@ -1950,24 +1969,21 @@
       partnersRange.value = v;
       // RTL: 100 = Igor (Right, Red) full, 0 = Aviran (Left, Blue) full, 50 = 50/50
       if (v >= 85) {
+        if (partnersBox) partnersBox.classList.add('is-single');
         paneIgor.style.flexBasis = '100%';
         paneIgor.classList.remove('partner-collapsed');
         paneAviran.classList.add('partner-collapsed');
-        if (smithDimLeft) smithDimLeft.style.opacity = '1';
-        if (smithDimRight) smithDimRight.style.opacity = '0';
       } else if (v <= 15) {
+        if (partnersBox) partnersBox.classList.add('is-single');
         paneAviran.style.flexBasis = '100%';
         paneAviran.classList.remove('partner-collapsed');
         paneIgor.classList.add('partner-collapsed');
-        if (smithDimLeft) smithDimLeft.style.opacity = '0';
-        if (smithDimRight) smithDimRight.style.opacity = '1';
       } else {
+        if (partnersBox) partnersBox.classList.remove('is-single');
         paneIgor.classList.remove('partner-collapsed');
         paneAviran.classList.remove('partner-collapsed');
         paneIgor.style.flexBasis = `${v}%`;
         paneAviran.style.flexBasis = `${100 - v}%`;
-        if (smithDimLeft) smithDimLeft.style.opacity = v > 55 ? String((v - 55) / 40) : '0';
-        if (smithDimRight) smithDimRight.style.opacity = v < 45 ? String((45 - v) / 40) : '0';
       }
       partnerBtns.forEach(b => {
         const mode = b.getAttribute('data-partner');
