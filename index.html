@@ -77,8 +77,8 @@
       --text-muted: #475569;
       --text-on-dark: #FFFFFF;
       --text-on-dark-muted: #CBD5E1;
-      --accent: #EA580C;
-      --accent-hover: #C2410C;
+      --accent: #C2410C;
+      --accent-hover: #9A3412;
       --secondary: #EAB308;
       --border-color: #E2E8F0;
       --hero-overlay: rgba(30, 41, 59, 0.86);
@@ -844,6 +844,162 @@
       font-size: 14px;
     }
 
+    .contact-form input::placeholder,
+    .contact-form textarea::placeholder {
+      color: #CBD5E1;
+      opacity: 1;
+    }
+
+    /* Accessibility: Skip Link, Focus Visible, Reduced Motion & Widget */
+    :focus-visible {
+      outline: 3px solid #38BDF8 !important;
+      outline-offset: 3px !important;
+    }
+
+    .skip-link {
+      position: absolute;
+      top: -120px;
+      right: 16px;
+      z-index: 10000;
+      background: #0F172A;
+      color: #FFFFFF;
+      border: 2px solid #38BDF8;
+      padding: 12px 18px;
+      border-radius: 6px;
+      font-weight: 800;
+      text-decoration: none;
+      transition: top 0.15s ease;
+    }
+
+    .skip-link:focus {
+      top: 16px;
+    }
+
+    .a11y-fab {
+      position: fixed;
+      bottom: 18px;
+      left: 18px;
+      z-index: 9999;
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      background: #0F172A;
+      color: #FFFFFF;
+      border: 2px solid #38BDF8;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 22px;
+    }
+
+    .a11y-panel {
+      position: fixed;
+      bottom: 76px;
+      left: 18px;
+      z-index: 9999;
+      width: min(92vw, 310px);
+      background: #0F172A;
+      color: #F8FAFC;
+      border: 2px solid #38BDF8;
+      border-radius: 12px;
+      padding: 16px;
+      box-shadow: 0 18px 42px rgba(0, 0, 0, 0.55);
+      display: none;
+    }
+
+    .a11y-panel.open {
+      display: block;
+    }
+
+    .a11y-panel-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 12px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.16);
+    }
+
+    .a11y-panel-head h3 {
+      font-size: 16px;
+      font-weight: 800;
+    }
+
+    .a11y-close {
+      background: rgba(255, 255, 255, 0.12);
+      color: #FFFFFF;
+      border: none;
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      cursor: pointer;
+      font-weight: 800;
+    }
+
+    .a11y-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .a11y-opt {
+      background: rgba(255, 255, 255, 0.08);
+      color: #F8FAFC;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      border-radius: 8px;
+      padding: 9px 8px;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      text-align: center;
+      min-height: 40px;
+    }
+
+    .a11y-opt[aria-pressed="true"] {
+      background: #0284C7;
+      border-color: #38BDF8;
+      color: #FFFFFF;
+    }
+
+    .a11y-stmt-link {
+      display: block;
+      text-align: center;
+      color: #38BDF8;
+      font-size: 13.5px;
+      font-weight: 700;
+      padding: 6px;
+      text-decoration: underline;
+    }
+
+    html.a11y-font-lg { font-size: 112%; }
+    html.a11y-font-xl { font-size: 124%; }
+    html.a11y-readable-font body { font-family: Arial, Helvetica, sans-serif !important; }
+    html.a11y-links-underline a { text-decoration: underline !important; text-underline-offset: 3px; }
+    html.a11y-high-contrast { filter: contrast(1.22); }
+    html.a11y-stop-motion *,
+    html.a11y-stop-motion *::before,
+    html.a11y-stop-motion *::after {
+      animation-duration: 0.001ms !important;
+      transition-duration: 0.001ms !important;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *,
+      *::before,
+      *::after {
+        animation-duration: 0.001ms !important;
+        transition-duration: 0.001ms !important;
+      }
+      .reveal {
+        opacity: 1;
+        transform: none;
+      }
+    }
+
     footer {
       background: var(--bg-dark);
       color: var(--text-on-dark-muted);
@@ -1050,6 +1206,7 @@
 </head>
 
 <body>
+  <a href="#main-content" class="skip-link">דלג לתוכן המרכזי</a>
 
   <!-- RTL Header -->
   <header>
@@ -1061,7 +1218,7 @@
           <span>בניה • שיקום • שיפוצים • יזמות</span>
         </div>
       </a>
-      <nav>
+      <nav aria-label="תפריט ניווט ראשי">
         <a href="#about">אודות</a>
         <a href="#services">תחומי פעילות</a>
         <a href="#before-after">לפני ואחרי</a>
@@ -1071,6 +1228,8 @@
       <a href="#contact" class="btn btn-primary">קבלת הצעת מחיר ←</a>
     </div>
   </header>
+
+  <main id="main-content">
 
   <!-- Hero Section -->
   <section class="hero" id="top">
@@ -1169,14 +1328,14 @@
         </p>
         <a href="#contact" class="btn btn-primary">בקשת סקר מבנה והצעת מחיר ←</a>
       </div>
-      <div class="ba-container reveal" id="baContainer">
+      <div class="ba-container reveal" id="baContainer" role="slider" tabindex="0" aria-label="סליידר השוואה לפני ואחרי שיפוץ — השתמש בחיצי ימין ושמאל להזזה" aria-valuemin="5" aria-valuemax="95" aria-valuenow="50">
         <div class="ba-layer ba-after">
           <span class="ba-badge">אחרי — חלל בית משופץ ברמת גמר פרימיום</span>
         </div>
         <div class="ba-layer ba-before" id="baBefore">
           <span class="ba-badge">לפני — שלד חשוף ותשתיות בשיפוץ</span>
         </div>
-        <div class="ba-handle" id="baHandle">
+        <div class="ba-handle" id="baHandle" aria-hidden="true">
           <div class="ba-knob">↔</div>
         </div>
       </div>
@@ -1191,12 +1350,12 @@
         <h3>פרויקטים נבחרים ברחבי הארץ</h3>
         <p>סינון מהיר לפי תחום התמחות — בניה, שיקום מבנים ושיפוצי פנים בביצוע הצוות שלנו.</p>
       </div>
-      <div class="filter-bar">
-        <button class="filter-btn active" data-filter="all">הכל</button>
-        <button class="filter-btn" data-filter="בניה">בניה</button>
-        <button class="filter-btn" data-filter="שיקום">שיקום מבנים</button>
-        <button class="filter-btn" data-filter="שיפוצים">שיפוצים</button>
-        <button class="filter-btn" data-filter="יזמות">יזמות</button>
+      <div class="filter-bar" role="group" aria-label="סינון פרויקטים לפי תחום">
+        <button type="button" class="filter-btn active" data-filter="all" aria-pressed="true">הכל</button>
+        <button type="button" class="filter-btn" data-filter="בניה" aria-pressed="false">בניה</button>
+        <button type="button" class="filter-btn" data-filter="שיקום" aria-pressed="false">שיקום מבנים</button>
+        <button type="button" class="filter-btn" data-filter="שיפוצים" aria-pressed="false">שיפוצים</button>
+        <button type="button" class="filter-btn" data-filter="יזמות" aria-pressed="false">יזמות</button>
       </div>
       <div class="projects-grid">
         <div class="project-card reveal" data-cat="שיקום">
@@ -1237,29 +1396,49 @@
           <p style="font-weight:700; color:var(--secondary);">Amat Victoria Curam — א.מ בניה בישראל</p>
         </div>
         <form class="contact-form" id="contactForm">
-          <input type="text" placeholder="שם מלא *" required />
-          <input type="tel" dir="rtl" placeholder="טלפון לחזרה *" required />
-          <select required>
+          <input type="text" aria-label="שם מלא" placeholder="שם מלא *" required />
+          <input type="tel" dir="rtl" aria-label="טלפון לחזרה" placeholder="טלפון לחזרה *" required />
+          <select aria-label="בחירת תחום פרויקט" required>
             <option value="">בחר תחום פרויקט...</option>
             <option>בניה</option>
             <option>שיקום מבנים</option>
             <option>שיפוצים וגמר</option>
             <option>יזמות</option>
           </select>
-          <textarea rows="3" placeholder="ספר לנו בקצרה על הפרויקט והמיקום..."></textarea>
+          <textarea rows="3" aria-label="תיאור הפרויקט והמיקום" placeholder="ספר לנו בקצרה על הפרויקט והמיקום..."></textarea>
           <button type="submit" class="btn btn-primary">שליחת פנייה ←</button>
-          <div class="form-msg" id="formMsg">תודה! הפנייה נקלטה במוקאפ בהצלחה — בשלב הבנייה נחבר אותה ישירות לוואטסאפ
+          <div class="form-msg" id="formMsg" role="status" aria-live="polite">תודה! הפנייה נקלטה במוקאפ בהצלחה — בשלב הבנייה נחבר אותה ישירות לוואטסאפ
             ולמייל שלך.</div>
         </form>
       </div>
     </div>
   </section>
+  </main>
 
   <footer>
     <div class="container">
-      © 2026 א.מ בניה בישראל — בניה • שיקום • שיפוצים • יזמות | Amat Victoria Curam
+      <div style="margin-bottom:8px;">© 2026 א.מ בניה בישראל — בניה • שיקום • שיפוצים • יזמות | Amat Victoria Curam</div>
+      <div><a href="accessibility.html" style="color:#38BDF8; font-weight:700; text-decoration:underline;">הצהרת נגישות (תקן ישראלי 5568 / WCAG 2.1 AA)</a></div>
     </div>
   </footer>
+
+  <button type="button" class="a11y-fab" id="a11yFab" aria-label="פתיחת תפריט נגישות" aria-expanded="false" aria-controls="a11yPanel" title="תפריט נגישות">♿</button>
+  <div class="a11y-panel" id="a11yPanel" role="dialog" aria-label="אפשרויות נגישות">
+    <div class="a11y-panel-head">
+      <h3>תפריט נגישות</h3>
+      <button type="button" class="a11y-close" id="a11yClose" aria-label="סגירת תפריט נגישות">✕</button>
+    </div>
+    <div class="a11y-grid">
+      <button type="button" class="a11y-opt" data-a11y="font-up">הגדלת טקסט +</button>
+      <button type="button" class="a11y-opt" data-a11y="font-down">הקטנת טקסט -</button>
+      <button type="button" class="a11y-opt" data-a11y="contrast" aria-pressed="false">ניגודיות גבוהה</button>
+      <button type="button" class="a11y-opt" data-a11y="links" aria-pressed="false">הדגשת קישורים</button>
+      <button type="button" class="a11y-opt" data-a11y="readable" aria-pressed="false">גופן קריא</button>
+      <button type="button" class="a11y-opt" data-a11y="motion" aria-pressed="false">עצירת אנימציות</button>
+      <button type="button" class="a11y-opt" data-a11y="reset" style="grid-column: span 2;">איפוס הגדרות נגישות</button>
+    </div>
+    <a href="accessibility.html" class="a11y-stmt-link">לצפייה בהצהרת הנגישות המלאה ←</a>
+  </div>
 
   <script>
     // 1. Scroll Reveal Animation
@@ -1303,12 +1482,16 @@
     const baHandle = document.getElementById('baHandle');
     let isDragging = false;
 
+    let currentPct = 50;
+    function setSliderPct(pct) {
+      currentPct = Math.max(5, Math.min(95, Math.round(pct)));
+      baBefore.style.clipPath = `inset(0 0 0 ${currentPct}%)`;
+      baHandle.style.left = `${currentPct}%`;
+      baContainer.setAttribute('aria-valuenow', String(currentPct));
+    }
     function updateSlider(clientX) {
       const rect = baContainer.getBoundingClientRect();
-      let pct = ((clientX - rect.left) / rect.width) * 100;
-      pct = Math.max(5, Math.min(95, pct));
-      baBefore.style.clipPath = `inset(0 0 0 ${pct}%)`;
-      baHandle.style.left = `${pct}%`;
+      setSliderPct(((clientX - rect.left) / rect.width) * 100);
     }
 
     baContainer.addEventListener('mousedown', (e) => { isDragging = true; updateSlider(e.clientX); });
@@ -1317,14 +1500,21 @@
     baContainer.addEventListener('touchstart', (e) => { isDragging = true; updateSlider(e.touches[0].clientX); }, { passive: true });
     window.addEventListener('touchmove', (e) => { if (isDragging) updateSlider(e.touches[0].clientX); }, { passive: true });
     window.addEventListener('touchend', () => { isDragging = false; });
+    baContainer.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowLeft') { e.preventDefault(); setSliderPct(currentPct - 5); }
+      else if (e.key === 'ArrowRight') { e.preventDefault(); setSliderPct(currentPct + 5); }
+      else if (e.key === 'Home') { e.preventDefault(); setSliderPct(5); }
+      else if (e.key === 'End') { e.preventDefault(); setSliderPct(95); }
+    });
 
     // 5. Projects Filter
     const filterBtns = document.querySelectorAll('.filter-btn');
     const projectCards = document.querySelectorAll('.project-card');
     filterBtns.forEach(btn => {
       btn.addEventListener('click', () => {
-        filterBtns.forEach(b => b.classList.remove('active'));
+        filterBtns.forEach(b => { b.classList.remove('active'); b.setAttribute('aria-pressed', 'false'); });
         btn.classList.add('active');
+        btn.setAttribute('aria-pressed', 'true');
         const filter = btn.getAttribute('data-filter');
         projectCards.forEach(card => {
           const cat = card.getAttribute('data-cat');
@@ -1337,6 +1527,53 @@
     document.getElementById('contactForm').addEventListener('submit', (e) => {
       e.preventDefault();
       document.getElementById('formMsg').style.display = 'block';
+    });
+
+    // 7. Accessibility Widget (IS 5568 / WCAG 2.1 AA)
+    const a11yFab = document.getElementById('a11yFab');
+    const a11yPanel = document.getElementById('a11yPanel');
+    const a11yClose = document.getElementById('a11yClose');
+    const rootHtml = document.documentElement;
+    let fontLevel = 0;
+
+    function toggleA11yPanel(open) {
+      const next = typeof open === 'boolean' ? open : !a11yPanel.classList.contains('open');
+      a11yPanel.classList.toggle('open', next);
+      a11yFab.setAttribute('aria-expanded', next ? 'true' : 'false');
+    }
+    a11yFab.addEventListener('click', () => toggleA11yPanel());
+    a11yClose.addEventListener('click', () => { toggleA11yPanel(false); a11yFab.focus(); });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && a11yPanel.classList.contains('open')) {
+        toggleA11yPanel(false);
+        a11yFab.focus();
+      }
+    });
+
+    a11yPanel.querySelectorAll('.a11y-opt').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const act = btn.getAttribute('data-a11y');
+        if (act === 'font-up') fontLevel = Math.min(2, fontLevel + 1);
+        else if (act === 'font-down') fontLevel = Math.max(0, fontLevel - 1);
+        rootHtml.classList.toggle('a11y-font-lg', fontLevel === 1);
+        rootHtml.classList.toggle('a11y-font-xl', fontLevel === 2);
+
+        const toggleMap = {
+          contrast: 'a11y-high-contrast',
+          links: 'a11y-links-underline',
+          readable: 'a11y-readable-font',
+          motion: 'a11y-stop-motion'
+        };
+        if (toggleMap[act]) {
+          const active = rootHtml.classList.toggle(toggleMap[act]);
+          btn.setAttribute('aria-pressed', active ? 'true' : 'false');
+        }
+        if (act === 'reset') {
+          fontLevel = 0;
+          rootHtml.classList.remove('a11y-font-lg', 'a11y-font-xl', 'a11y-high-contrast', 'a11y-links-underline', 'a11y-readable-font', 'a11y-stop-motion');
+          a11yPanel.querySelectorAll('[aria-pressed]').forEach(b => b.setAttribute('aria-pressed', 'false'));
+        }
+      });
     });
   </script>
 </body>

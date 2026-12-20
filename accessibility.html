@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>הצהרת נגישות | א.מ בניה בישראל</title>
+  <meta name="description" content="הצהרת נגישות רשמית של אתר א.מ בניה בישראל בהתאם לתקן ישראלי 5568 (WCAG 2.1 ברמה AA) ותקנות שוויון זכויות לאנשים עם מוגבלות." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #F8FAFC;
+      --card: #FFFFFF;
+      --dark: #1E293B;
+      --text: #0F172A;
+      --muted: #475569;
+      --accent: #C2410C;
+      --border: #E2E8F0;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Heebo', system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.75;
+      direction: rtl;
+    }
+    :focus-visible { outline: 3px solid #0284C7; outline-offset: 3px; }
+    header {
+      background: var(--dark);
+      color: #FFFFFF;
+      padding: 20px 24px;
+    }
+    .wrap { max-width: 900px; margin: 0 auto; }
+    header .wrap { display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+    header a { color: #FFFFFF; text-decoration: none; font-weight: 700; }
+    .back-btn {
+      background: var(--accent);
+      color: #FFFFFF;
+      padding: 10px 18px;
+      border-radius: 6px;
+      font-size: 14px;
+      display: inline-block;
+    }
+    main { padding: 40px 20px 64px; }
+    article {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-top: 5px solid var(--accent);
+      border-radius: 12px;
+      padding: 36px 32px;
+      box-shadow: 0 10px 28px rgba(15, 23, 42, 0.06);
+    }
+    h1 { font-size: 30px; font-weight: 800; margin-bottom: 12px; color: var(--text); }
+    .meta { font-size: 14px; color: var(--muted); margin-bottom: 24px; padding-bottom: 16px; border-bottom: 1px solid var(--border); }
+    h2 { font-size: 20px; font-weight: 800; margin: 26px 0 10px; color: var(--dark); }
+    p, li { font-size: 16px; color: var(--text); margin-bottom: 10px; }
+    ul { padding-right: 22px; margin-bottom: 14px; }
+    .contact-box {
+      background: #F1F5F9;
+      border-right: 4px solid var(--accent);
+      padding: 18px 20px;
+      border-radius: 8px;
+      margin-top: 16px;
+    }
+    footer {
+      text-align: center;
+      padding: 24px;
+      font-size: 14px;
+      color: var(--muted);
+    }
+    @media (max-width: 600px) {
+      article { padding: 24px 18px; }
+      h1 { font-size: 24px; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap">
+      <a href="index.html">א.מ בניה בישראל</a>
+      <a href="index.html" class="back-btn">חזרה לאתר הראשי ←</a>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <article>
+      <h1>הצהרת נגישות — א.מ בניה בישראל</h1>
+      <p class="meta">עודכן לאחרונה: 20 בדצמבר 2026 | בהתאם לתקן ישראלי 5568 (WCAG 2.1 ברמה AA)</p>
+
+      <p>
+        אנו ב<strong>א.מ בניה בישראל</strong> רואים חשיבות עליונה במתן שירות שוויוני, מכבד ונגיש לכלל הגולשים והלקוחות, ובכלל זה אנשים עם מוגבלויות, בהתאם לחוק שוויון זכויות לאנשים עם מוגבלות, התשנ"ח-1998, ותקנות שוויון זכויות לאנשים עם מוגבלות (התאמות נגישות לשירות), התשע"ג-2013 (סימן ג': שירותי אינטרנט).
+      </p>
+
+      <h2>רמת הנגישות והתקנים באתר</h2>
+      <p>
+        אתר זה הותאם לדרישות <strong>תקן ישראלי 5568</strong> לנגישות תכנים באינטרנט ברמה <strong>AA</strong>, המבוסס על הנחיות הארגון הבינלאומי W3C (<strong>WCAG 2.1 Level AA</strong>).
+      </p>
+
+      <h2>התאמות הנגישות שבוצעו באתר</h2>
+      <ul>
+        <li><strong>מבנה סמנטי ותמיכה בקוראי מסך:</strong> שימוש תקין בתגיות כותרת היררכיות (<code>h1</code>–<code>h4</code>), אזורי ציון דרך (<code>header</code>, <code>nav</code>, <code>main</code>, <code>footer</code>), ותגיות ARIA מתאימות.</li>
+        <li><strong>ניווט מלא באמצעות מקלדת:</strong> אפשרות מעבר בין כלל הקישורים, הכפתורים, טופס יצירת הקשר ורכיב ההשוואה לפני/אחרי באמצעות מקשי <code>Tab</code>, <code>Shift+Tab</code>, <code>Enter</code>, <code>Space</code> וחיצי המקלדת.</li>
+        <li><strong>קישור דילוג לתוכן המרכזי:</strong> זמין בראש העמוד עבור משתמשי מקלדת וקוראי מסך.</li>
+        <li><strong>תיאורים חלופיים (Alt Text):</strong> לתמונות הלוגו והתוכן המרכזי הוגדרו תיאורים טקסטואליים ברורים.</li>
+        <li><strong>ניגודיות צבעים תקנית:</strong> התאמת צבעי הטקסט והכפתורים ליחס ניגודיות של לפחות 4.5:1 בהתאם לתקן AA.</li>
+        <li><strong>טופס יצירת קשר נגיש:</strong> שיוך תיאורי <code>aria-label</code> לכל שדה והכרזת סטטוס שליחה לקוראי מסך (<code>aria-live="polite"</code>).</li>
+        <li><strong>עצירת תנועה ואנימציות:</strong> תמיכה בהעדפת המשתמש במערכת ההפעלה (<code>prefers-reduced-motion</code>) וכן דרך תפריט הנגישות באתר.</li>
+        <li><strong>תפריט נגישות ייעודי:</strong> מאפשר הגדלת/הקטנת גופן, מצב ניגודיות גבוהה, הדגשת קישורים, גופן קריא ועצירת אנימציות.</li>
+      </ul>
+
+      <h2>סייגים ודגשים</h2>
+      <p>
+        אנו ממשיכים לבדוק ולשפר את נגישות האתר באופן שוטף כחלק ממחויבותנו לאפשר גלישה נוחה ושוויונית לכל אדם. במידה שנתקלתם ברכיב שאינו נגיש או בתקלה כלשהי, נשמח לעדכן ולטפל בכך בהקדם.
+      </p>
+
+      <h2>פניות ורכז נגישות / איש קשר לנושא נגישות</h2>
+      <div class="contact-box">
+        <p><strong>אחראי פניות נגישות:</strong> צוות א.מ בניה בישראל</p>
+        <p><strong>פנייה מקוונת:</strong> דרך <a href="index.html#contact">טופס יצירת הקשר באתר</a></p>
+        <p>אנו מתחייבים לטפל בכל פנייה בנושא נגישות במהירות המרבית ולספק מענה חלופי ונגיש בעת הצורך.</p>
+      </div>
+    </article>
+  </main>
+
+  <footer>
+    © 2026 א.מ בניה בישראל — כל הזכויות שמורות
+  </footer>
+</body>
+</html>
