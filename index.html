@@ -1,0 +1,1197 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl" data-theme="walsh-clean">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>א.מ בניה בישראל | בניה • שיקום • שיפוצים • יזמות</title>
+  <meta name="description"
+    content="א.מ בניה בישראל — קבלנות בניה, שיקום מבנים, שיפוצים מתקדמים ויזמות בסטנדרט הנדסי. Amat Victoria Curam." />
+  <meta property="og:title" content="א.מ בניה בישראל | בניה • שיקום • שיפוצים • יזמות" />
+  <meta property="og:description"
+    content="בניה חדשה, שיקום מבנים מורכב, שיפוצים ברמת גמר גבוהה ויזמות נדל&quot;ן בישראל." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;700;800;900&family=Rubik:wght@600;700;800&display=swap"
+    rel="stylesheet" />
+  <style>
+    :root {
+      /* Default: Theme 1 - Industrial Luxury */
+      --bg-main: #FFFFFF;
+      --bg-alt: #F8F9FA;
+      --bg-dark: #1A1F24;
+      --bg-card: #FFFFFF;
+      --text-main: #1A1F24;
+      --text-muted: #5A626C;
+      --text-on-dark: #FFFFFF;
+      --text-on-dark-muted: #CBD5E1;
+      --accent: #FF6200;
+      --accent-hover: #E05500;
+      --secondary: #F59E0B;
+      --border-color: #E2E8F0;
+      --hero-overlay: rgba(26, 31, 36, 0.84);
+      --shadow: 0 12px 32px rgba(26, 31, 36, 0.08);
+    }
+
+    [data-theme="warm-concrete"] {
+      --bg-main: #F4F2EE;
+      --bg-alt: #EAE6DF;
+      --bg-dark: #23272B;
+      --bg-card: #FFFFFF;
+      --text-main: #23272B;
+      --text-muted: #5F5B54;
+      --text-on-dark: #FFFFFF;
+      --text-on-dark-muted: #D6D3CD;
+      --accent: #E65100;
+      --accent-hover: #C84600;
+      --secondary: #D97706;
+      --border-color: #DDD7CD;
+      --hero-overlay: rgba(35, 39, 43, 0.85);
+      --shadow: 0 12px 32px rgba(35, 39, 43, 0.09);
+    }
+
+    [data-theme="dark-power"] {
+      --bg-main: #111418;
+      --bg-alt: #181C22;
+      --bg-dark: #0B0D10;
+      --bg-card: #1B2026;
+      --text-main: #F8FAFC;
+      --text-muted: #9CA3AF;
+      --text-on-dark: #FFFFFF;
+      --text-on-dark-muted: #9CA3AF;
+      --accent: #FBBF24;
+      --accent-hover: #F59E0B;
+      --secondary: #FF6200;
+      --border-color: #2A313B;
+      --hero-overlay: rgba(11, 13, 16, 0.88);
+      --shadow: 0 14px 36px rgba(0, 0, 0, 0.35);
+    }
+
+    [data-theme="walsh-clean"] {
+      --bg-main: #FFFFFF;
+      --bg-alt: #F1F5F9;
+      --bg-dark: #1E293B;
+      --bg-card: #FFFFFF;
+      --text-main: #0F172A;
+      --text-muted: #475569;
+      --text-on-dark: #FFFFFF;
+      --text-on-dark-muted: #CBD5E1;
+      --accent: #EA580C;
+      --accent-hover: #C2410C;
+      --secondary: #EAB308;
+      --border-color: #E2E8F0;
+      --hero-overlay: rgba(30, 41, 59, 0.86);
+      --shadow: 0 12px 30px rgba(15, 23, 42, 0.07);
+    }
+
+    [data-theme="modern-bridge"] {
+      --bg-main: #FAF8F5;
+      --bg-alt: #F1EDE6;
+      --bg-dark: #16202A;
+      --bg-card: #FFFFFF;
+      --text-main: #16202A;
+      --text-muted: #52606D;
+      --text-on-dark: #FFFFFF;
+      --text-on-dark-muted: #CBD2D9;
+      --accent: #FF6200;
+      --accent-hover: #DF5600;
+      --secondary: #F59E0B;
+      --border-color: #E5DFD5;
+      --hero-overlay: rgba(22, 32, 42, 0.86);
+      --shadow: 0 12px 32px rgba(22, 32, 42, 0.08);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Heebo', 'Segoe UI', Arial, sans-serif;
+      background-color: var(--bg-main);
+      color: var(--text-main);
+      line-height: 1.6;
+      transition: background-color 0.35s ease, color 0.35s ease;
+      overflow-x: hidden;
+    }
+
+    /* Mockup Theme Switcher Bar */
+    .mockup-bar {
+      position: sticky;
+      top: 0;
+      z-index: 9999;
+      background: #0F172A;
+      color: #F8FAFC;
+      padding: 10px 20px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      border-bottom: 3px solid var(--accent);
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.25);
+    }
+
+    .mockup-bar.hidden {
+      display: none;
+    }
+
+    .mockup-bar-title {
+      font-size: 14px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .mockup-swatches {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .swatch-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 7px 14px;
+      border-radius: 6px;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      background: rgba(255, 255, 255, 0.08);
+      color: #FFFFFF;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .swatch-btn:hover {
+      background: rgba(255, 255, 255, 0.18);
+      transform: translateY(-1px);
+    }
+
+    .swatch-btn.active {
+      border-color: var(--secondary);
+      background: rgba(255, 255, 255, 0.22);
+      box-shadow: 0 0 0 2px var(--accent);
+    }
+
+    .swatch-dots {
+      display: inline-flex;
+      gap: 3px;
+    }
+
+    .dot {
+      width: 11px;
+      height: 11px;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 255, 255, 0.5);
+    }
+
+    .hide-bar-btn {
+      background: transparent;
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      color: #CBD5E1;
+      padding: 5px 10px;
+      border-radius: 5px;
+      cursor: pointer;
+      font-family: inherit;
+      font-size: 12px;
+    }
+
+    .show-bar-fab {
+      position: fixed;
+      bottom: 20px;
+      left: 20px;
+      z-index: 9998;
+      background: #0F172A;
+      color: #FFF;
+      border: 2px solid var(--accent);
+      padding: 10px 16px;
+      border-radius: 999px;
+      font-family: inherit;
+      font-weight: 700;
+      font-size: 13px;
+      cursor: pointer;
+      display: none;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.3);
+    }
+
+    /* RTL Header (Flipped from Walsh Group) */
+    header {
+      background: var(--bg-dark);
+      color: var(--text-on-dark);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      transition: background-color 0.35s ease;
+    }
+
+    .container {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    .nav-wrap {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 86px;
+      gap: 24px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      text-decoration: none;
+      color: var(--text-on-dark);
+    }
+
+    .brand-icon {
+      width: 56px;
+      height: 56px;
+      border-radius: 8px;
+      object-fit: cover;
+      background: #FFFFFF;
+      padding: 3px;
+      border: 2px solid var(--accent);
+    }
+
+    .brand-text h1 {
+      font-family: 'Rubik', 'Heebo', sans-serif;
+      font-size: 20px;
+      font-weight: 800;
+      line-height: 1.15;
+    }
+
+    .brand-text span {
+      font-size: 12px;
+      color: var(--secondary);
+      font-weight: 600;
+      letter-spacing: 0.3px;
+    }
+
+    nav {
+      display: flex;
+      align-items: center;
+      gap: 28px;
+    }
+
+    nav a {
+      color: var(--text-on-dark-muted);
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 15px;
+      position: relative;
+      padding: 6px 0;
+      transition: color 0.2s ease;
+    }
+
+    nav a::after {
+      content: "";
+      position: absolute;
+      bottom: 0;
+      right: 0;
+      width: 0%;
+      height: 3px;
+      background: var(--accent);
+      transition: width 0.25s ease;
+    }
+
+    nav a:hover {
+      color: var(--text-on-dark);
+    }
+
+    nav a:hover::after {
+      width: 100%;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 12px 24px;
+      border-radius: 6px;
+      font-family: inherit;
+      font-weight: 700;
+      font-size: 15px;
+      text-decoration: none;
+      cursor: pointer;
+      border: none;
+      transition: all 0.25s ease;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #111418;
+    }
+
+    [data-theme="industrial-luxury"] .btn-primary,
+    [data-theme="warm-concrete"] .btn-primary,
+    [data-theme="walsh-clean"] .btn-primary,
+    [data-theme="modern-bridge"] .btn-primary {
+      color: #FFFFFF;
+    }
+
+    .btn-primary:hover {
+      background: var(--accent-hover);
+      transform: translateY(-2px);
+      box-shadow: 0 8px 20px rgba(255, 98, 0, 0.28);
+    }
+
+    .btn-outline {
+      background: transparent;
+      color: var(--text-on-dark);
+      border: 2px solid var(--secondary);
+    }
+
+    .btn-outline:hover {
+      background: var(--secondary);
+      color: #111418;
+    }
+
+    /* Hero Section */
+    .hero {
+      position: relative;
+      background: var(--bg-dark);
+      color: var(--text-on-dark);
+      padding: 96px 0 110px;
+      overflow: hidden;
+    }
+
+    .hero-grid-bg {
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(to left, rgba(255, 255, 255, 0.04) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
+      background-size: 48px 48px;
+      pointer-events: none;
+    }
+
+    .hero-glow {
+      position: absolute;
+      top: -120px;
+      left: -120px;
+      width: 480px;
+      height: 480px;
+      background: radial-gradient(circle, var(--accent) 0%, transparent 70%);
+      opacity: 0.16;
+      pointer-events: none;
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      display: grid;
+      grid-template-columns: 1.25fr 0.75fr;
+      gap: 48px;
+      align-items: center;
+    }
+
+    .motto-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 6px 14px;
+      border-radius: 4px;
+      background: rgba(255, 255, 255, 0.08);
+      border-right: 4px solid var(--secondary);
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--secondary);
+      margin-bottom: 20px;
+      letter-spacing: 0.5px;
+    }
+
+    .hero h2 {
+      font-family: 'Rubik', 'Heebo', sans-serif;
+      font-size: clamp(34px, 4.6vw, 56px);
+      font-weight: 800;
+      line-height: 1.15;
+      margin-bottom: 20px;
+    }
+
+    .hero h2 span {
+      color: var(--accent);
+    }
+
+    .hero p {
+      font-size: 18px;
+      color: var(--text-on-dark-muted);
+      max-width: 600px;
+      margin-bottom: 32px;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+    }
+
+    .hero-card {
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-top: 4px solid var(--accent);
+      border-radius: 12px;
+      padding: 0;
+      overflow: hidden;
+      backdrop-filter: blur(8px);
+      text-align: center;
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.38);
+    }
+
+    .hero-card img {
+      width: 100%;
+      height: auto;
+      display: block;
+      background: #FFFFFF;
+      padding: 10px 8px 14px;
+      margin: 0;
+    }
+
+    .hero-card-meta {
+      padding: 18px 22px 22px;
+      font-size: 14px;
+      color: var(--text-on-dark-muted);
+    }
+
+    .hero-card-meta strong {
+      display: block;
+      color: var(--secondary);
+      font-size: 16px;
+      margin-bottom: 4px;
+    }
+
+    /* Stats Strip */
+    .stats-strip {
+      background: var(--bg-card);
+      border-bottom: 1px solid var(--border-color);
+      padding: 36px 0;
+      box-shadow: var(--shadow);
+      position: relative;
+      z-index: 3;
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 24px;
+      text-align: center;
+    }
+
+    .stat-item {
+      border-left: 1px solid var(--border-color);
+      padding: 8px 16px;
+    }
+
+    .stat-item:last-child {
+      border-left: none;
+    }
+
+    .stat-num {
+      font-family: 'Rubik', sans-serif;
+      font-size: 38px;
+      font-weight: 800;
+      color: var(--accent);
+      line-height: 1.1;
+    }
+
+    .stat-label {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--text-muted);
+      margin-top: 6px;
+    }
+
+    /* Sections */
+    section {
+      padding: 84px 0;
+    }
+
+    .section-alt {
+      background: var(--bg-alt);
+    }
+
+    .section-head {
+      margin-bottom: 46px;
+      max-width: 680px;
+    }
+
+    .section-kicker {
+      display: inline-block;
+      color: var(--accent);
+      font-weight: 800;
+      font-size: 13px;
+      letter-spacing: 0.6px;
+      margin-bottom: 8px;
+      border-right: 3px solid var(--secondary);
+      padding-right: 10px;
+    }
+
+    .section-head h3 {
+      font-family: 'Rubik', 'Heebo', sans-serif;
+      font-size: clamp(26px, 3.2vw, 38px);
+      font-weight: 800;
+      margin-bottom: 12px;
+    }
+
+    .section-head p {
+      color: var(--text-muted);
+      font-size: 17px;
+    }
+
+    /* 4 Pillars (Walsh Markets/Services Style) */
+    .pillars-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 22px;
+    }
+
+    .pillar-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-top: 4px solid var(--accent);
+      border-radius: 10px;
+      padding: 28px 24px;
+      box-shadow: var(--shadow);
+      transition: transform 0.3s ease, border-color 0.3s ease;
+    }
+
+    .pillar-card:hover {
+      transform: translateY(-6px);
+      border-top-color: var(--secondary);
+    }
+
+    .pillar-num {
+      font-family: 'Rubik', sans-serif;
+      font-size: 13px;
+      font-weight: 800;
+      color: var(--secondary);
+      margin-bottom: 12px;
+      display: block;
+    }
+
+    .pillar-card h4 {
+      font-size: 21px;
+      font-weight: 800;
+      margin-bottom: 10px;
+    }
+
+    .pillar-card p {
+      font-size: 14.5px;
+      color: var(--text-muted);
+      margin-bottom: 16px;
+    }
+
+    .pillar-link {
+      color: var(--accent);
+      font-weight: 700;
+      font-size: 14px;
+      text-decoration: none;
+    }
+
+    /* Before & After Interactive Slider */
+    .ba-wrapper {
+      display: grid;
+      grid-template-columns: 1fr 1.15fr;
+      gap: 44px;
+      align-items: center;
+    }
+
+    .ba-container {
+      position: relative;
+      width: 100%;
+      height: 360px;
+      border-radius: 12px;
+      overflow: hidden;
+      border: 2px solid var(--border-color);
+      box-shadow: var(--shadow);
+      user-select: none;
+      cursor: ew-resize;
+    }
+
+    .ba-layer {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      padding: 24px;
+    }
+
+    .ba-after {
+      background: url('assets/ba-after-home.jpg') center/cover no-repeat;
+      color: #FFFFFF;
+    }
+
+    .ba-after::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(15, 23, 42, 0.72) 0%, transparent 42%);
+      pointer-events: none;
+    }
+
+    .ba-before {
+      background: url('assets/ba-before-home.jpg?v=2') center/cover no-repeat;
+      color: #F1F5F9;
+      clip-path: inset(0 0 0 50%);
+    }
+
+    .ba-before::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(15, 23, 42, 0.72) 0%, transparent 42%);
+      pointer-events: none;
+    }
+
+    .ba-badge {
+      position: relative;
+      z-index: 2;
+      display: inline-block;
+      padding: 6px 14px;
+      border-radius: 4px;
+      font-weight: 800;
+      font-size: 13px;
+      width: fit-content;
+    }
+
+    .ba-after .ba-badge {
+      background: var(--accent);
+      color: #FFF;
+    }
+
+    .ba-before .ba-badge {
+      background: #1E293B;
+      color: #FFF;
+    }
+
+    .ba-handle {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: 50%;
+      width: 4px;
+      background: var(--secondary);
+      z-index: 5;
+      transform: translateX(-50%);
+    }
+
+    .ba-knob {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      background: var(--accent);
+      color: #FFF;
+      border: 3px solid #FFF;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 900;
+      font-size: 16px;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.35);
+    }
+
+    /* Projects Filter Grid (Walsh Style) */
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 28px;
+    }
+
+    .filter-btn {
+      padding: 9px 18px;
+      border-radius: 6px;
+      border: 1px solid var(--border-color);
+      background: var(--bg-card);
+      color: var(--text-main);
+      font-family: inherit;
+      font-weight: 700;
+      font-size: 14px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .filter-btn.active,
+    .filter-btn:hover {
+      background: var(--accent);
+      color: #FFFFFF;
+      border-color: var(--accent);
+    }
+
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+
+    .project-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: 10px;
+      overflow: hidden;
+      box-shadow: var(--shadow);
+      transition: transform 0.25s ease;
+    }
+
+    .project-card:hover {
+      transform: translateY(-4px);
+    }
+
+    .project-thumb {
+      height: 215px;
+      background: linear-gradient(135deg, var(--bg-dark) 0%, #334155 100%);
+      background-size: cover;
+      background-position: center 22%;
+      position: relative;
+      padding: 16px;
+      display: flex;
+      align-items: flex-end;
+    }
+
+    .project-thumb::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(15, 23, 42, 0.72) 0%, transparent 50%);
+      pointer-events: none;
+    }
+
+    .project-tag {
+      position: relative;
+      z-index: 2;
+      background: var(--secondary);
+      color: #111418;
+      font-size: 12px;
+      font-weight: 800;
+      padding: 4px 10px;
+      border-radius: 4px;
+    }
+
+    .project-body {
+      padding: 20px;
+    }
+
+    .project-body h4 {
+      font-size: 18px;
+      font-weight: 800;
+      margin-bottom: 6px;
+    }
+
+    .project-body p {
+      font-size: 14px;
+      color: var(--text-muted);
+    }
+
+    /* Contact / CTA */
+    .contact-box {
+      background: var(--bg-dark);
+      color: var(--text-on-dark);
+      border-radius: 14px;
+      padding: 48px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 40px;
+      border-top: 5px solid var(--accent);
+    }
+
+    .contact-form {
+      display: grid;
+      gap: 14px;
+    }
+
+    .contact-form input,
+    .contact-form select,
+    .contact-form textarea {
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: 6px;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      background: rgba(255, 255, 255, 0.08);
+      color: #FFFFFF;
+      font-family: inherit;
+      font-size: 14px;
+    }
+
+    .contact-form select option {
+      color: #111418;
+    }
+
+    .form-msg {
+      display: none;
+      padding: 12px;
+      border-radius: 6px;
+      background: rgba(245, 158, 11, 0.18);
+      border: 1px solid var(--secondary);
+      color: var(--secondary);
+      font-weight: 700;
+      font-size: 14px;
+    }
+
+    footer {
+      background: var(--bg-dark);
+      color: var(--text-on-dark-muted);
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+      padding: 32px 0;
+      font-size: 14px;
+      text-align: center;
+    }
+
+    /* Scroll Reveal */
+    .reveal {
+      opacity: 0;
+      transform: translateX(28px);
+      transition: opacity 0.6s ease, transform 0.6s ease;
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateX(0);
+    }
+
+    @media (max-width: 960px) {
+
+      .hero-content,
+      .ba-wrapper,
+      .contact-box {
+        grid-template-columns: 1fr;
+      }
+
+      .pillars-grid,
+      .stats-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .projects-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      nav {
+        display: none;
+      }
+    }
+
+    @media (max-width: 600px) {
+
+      .pillars-grid,
+      .stats-grid,
+      .projects-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .stat-item {
+        border-left: none;
+        border-bottom: 1px solid var(--border-color);
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- RTL Header -->
+  <header>
+    <div class="container nav-wrap">
+      <a href="#top" class="brand">
+        <img src="assets/logo-icon.jpg" alt="לוגו א.מ בניה בישראל" class="brand-icon" />
+        <div class="brand-text">
+          <h1>א.מ בניה בישראל</h1>
+          <span>בניה • שיקום • שיפוצים • יזמות</span>
+        </div>
+      </a>
+      <nav>
+        <a href="#about">אודות</a>
+        <a href="#services">תחומי פעילות</a>
+        <a href="#before-after">לפני ואחרי</a>
+        <a href="#projects">פרויקטים</a>
+        <a href="#contact">צור קשר</a>
+      </nav>
+      <a href="#contact" class="btn btn-primary">קבלת הצעת מחיר ←</a>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="hero" id="top">
+    <div class="hero-grid-bg"></div>
+    <div class="hero-glow"></div>
+    <div class="container hero-content">
+      <div>
+        <div class="motto-pill">AMAT VICTORIA CURAM • מצוינות בביצוע</div>
+        <h2>בונים, משקמים ויזמים <span>בסטנדרט הנדסי</span> ללא פשרות</h2>
+        <p>
+          א.מ בניה בישראל מובילה פרויקטים של בניה חדשה, שיקום מבנים מורכב, שיפוצים ברמת גמר גבוהה ויזמות נדל"ן — עם
+          דיוק, בטיחות ועמידה מוחלטת בלוחות זמנים.
+        </p>
+        <div class="hero-actions">
+          <a href="#contact" class="btn btn-primary">תיאום פגישה באתר ←</a>
+          <a href="#projects" class="btn btn-outline">צפייה בפרויקטים</a>
+        </div>
+      </div>
+      <div class="hero-card">
+        <img src="assets/logo-full.png" alt="א.מ בניה בישראל - לוגו רשמי" />
+        <div class="hero-card-meta">
+          <strong>בניה • שיקום • שיפוצים • יזמות</strong>
+          שקיפות מלאה, ליווי הנדסי צמוד וביצוע בשטח ברמה הגבוהה ביותר.
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Animated Stats Strip -->
+  <div class="stats-strip" id="about">
+    <div class="container stats-grid">
+      <div class="stat-item">
+        <div class="stat-num" data-target="15">0+</div>
+        <div class="stat-label">שנות ניסיון בשטח</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-num" data-target="120">0+</div>
+        <div class="stat-label">פרויקטים שהושלמו</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-num" data-target="45000">0</div>
+        <div class="stat-label">מ"ר בניה ושיקום</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-num" data-target="100">0%</div>
+        <div class="stat-label">עמידה בתקני בטיחות</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 4 Core Pillars -->
+  <section id="services">
+    <div class="container">
+      <div class="section-head reveal">
+        <span class="section-kicker">תחומי הפעילות שלנו</span>
+        <h3>ארבעה עמודי תווך תחת קורת גג אחת</h3>
+        <p>מבנה ברור ומסודר בסגנון חברות הביצוע המובילות — כל תחום עם צוות ייעודי, פיקוח ותכנון מוקדם.</p>
+      </div>
+      <div class="pillars-grid">
+        <div class="pillar-card reveal">
+          <span class="pillar-num">01 / CONSTRUCTION</span>
+          <h4>בניה</h4>
+          <p>בניית שלד וגמר למגורים, מבני ציבור ומסחר עם ניהול אתר קפדני ואיכות חומרים גבוהה.</p>
+          <a href="#contact" class="pillar-link">לפרטים וייעוץ ←</a>
+        </div>
+        <div class="pillar-card reveal">
+          <span class="pillar-num">02 / RESTORATION</span>
+          <h4>שיקום מבנים</h4>
+          <p>טיפול במבנים מסוכנים, שיקום בטון וברזל, חיזוקים מבניים, איטום וחידוש חזיתות.</p>
+          <a href="#contact" class="pillar-link">לפרטים וייעוץ ←</a>
+        </div>
+        <div class="pillar-card reveal">
+          <span class="pillar-num">03 / RENOVATION</span>
+          <h4>שיפוצים וגמר</h4>
+          <p>שיפוצים מקיפים לדירות, משרדים וחללים מסחריים עד מפתח, ברמת גימור מוקפדת.</p>
+          <a href="#contact" class="pillar-link">לפרטים וייעוץ ←</a>
+        </div>
+        <div class="pillar-card reveal">
+          <span class="pillar-num">04 / DEVELOPMENT</span>
+          <h4>יזמות</h4>
+          <p>ייזום, תכנון והשבחת נכסים ופרויקטים משלב הרעיון והרישוי ועד למסירה.</p>
+          <a href="#contact" class="pillar-link">לפרטים וייעוץ ←</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Interactive Before & After Section -->
+  <section class="section-alt" id="before-after">
+    <div class="container ba-wrapper">
+      <div class="reveal">
+        <span class="section-kicker">הוכחה ויזואלית בשטח</span>
+        <h3>גרור וראה את ההבדל: לפני ואחרי שיקום</h3>
+        <p style="color:var(--text-muted); margin-bottom:20px;">
+          רכיב אינטראקטיבי שהופך את תיק העבודות של שיקום המבנים והשיפוצים להוכחה מיידית בעיניים של הלקוח.
+        </p>
+        <a href="#contact" class="btn btn-primary">בקשת סקר מבנה והצעת מחיר ←</a>
+      </div>
+      <div class="ba-container reveal" id="baContainer">
+        <div class="ba-layer ba-after">
+          <span class="ba-badge">אחרי — חלל בית משופץ ברמת גמר פרימיום</span>
+        </div>
+        <div class="ba-layer ba-before" id="baBefore">
+          <span class="ba-badge">לפני — שלד חשוף ותשתיות בשיפוץ</span>
+        </div>
+        <div class="ba-handle" id="baHandle">
+          <div class="ba-knob">↔</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Filterable Projects Section (Walsh Style) -->
+  <section id="projects">
+    <div class="container">
+      <div class="section-head reveal">
+        <span class="section-kicker">תיק פרויקטים מהשטח</span>
+        <h3>פרויקטים נבחרים ברחבי הארץ</h3>
+        <p>סינון מהיר לפי תחום התמחות — בניה, שיקום מבנים ושיפוצי פנים בביצוע הצוות שלנו.</p>
+      </div>
+      <div class="filter-bar">
+        <button class="filter-btn active" data-filter="all">הכל</button>
+        <button class="filter-btn" data-filter="בניה">בניה</button>
+        <button class="filter-btn" data-filter="שיקום">שיקום מבנים</button>
+        <button class="filter-btn" data-filter="שיפוצים">שיפוצים</button>
+        <button class="filter-btn" data-filter="יזמות">יזמות</button>
+      </div>
+      <div class="projects-grid">
+        <div class="project-card reveal" data-cat="שיקום">
+          <div class="project-thumb" style="background-image: url('assets/project-team-shikum.jpg');"><span class="project-tag">שיקום מבנים</span></div>
+          <div class="project-body">
+            <h4>שיקום חזיתות וחיזוק בטון — מרכז הארץ</h4>
+            <p>הסרת צו מבנה מסוכן, שיקום עמודים ואיטום מעטפת מלא.</p>
+          </div>
+        </div>
+        <div class="project-card reveal" data-cat="בניה">
+          <div class="project-thumb" style="background-image: url('assets/project-team-bniya.jpg');"><span class="project-tag">בניה</span></div>
+          <div class="project-body">
+            <h4>בניית מבנה מגורים מרובה קומות</h4>
+            <p>ביצוע שלד, מערכות וגמר מלא בעמידה מלאה בלוחות זמנים.</p>
+          </div>
+        </div>
+        <div class="project-card reveal" data-cat="שיפוצים">
+          <div class="project-thumb" style="background-image: url('assets/project-team-shiputzim.jpg');"><span class="project-tag">שיפוצים</span></div>
+          <div class="project-body">
+            <h4>שיפוץ מקיף ועבודות גמר — מתחם מגורים</h4>
+            <p>תכנון מחדש, תשתיות, גבס, תאורת לד נסתרת וחיפויים ברמת פרימיום.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact Section -->
+  <section id="contact">
+    <div class="container">
+      <div class="contact-box reveal">
+        <div>
+          <span class="section-kicker" style="color:var(--secondary)">יוצאים לדרך</span>
+          <h3 style="font-size:32px; margin-bottom:14px;">מתכננים בניה, שיפוץ או שיקום מבנה?</h3>
+          <p style="color:var(--text-on-dark-muted); margin-bottom:24px;">
+            השאירו פרטים ונחזור אליכם לתיאום סיור מקצועי בשטח והצעת מחיר מסודרת.
+          </p>
+          <p style="font-weight:700; color:var(--secondary);">Amat Victoria Curam — א.מ בניה בישראל</p>
+        </div>
+        <form class="contact-form" id="contactForm">
+          <input type="text" placeholder="שם מלא *" required />
+          <input type="tel" dir="rtl" placeholder="טלפון לחזרה *" required />
+          <select required>
+            <option value="">בחר תחום פרויקט...</option>
+            <option>בניה</option>
+            <option>שיקום מבנים</option>
+            <option>שיפוצים וגמר</option>
+            <option>יזמות</option>
+          </select>
+          <textarea rows="3" placeholder="ספר לנו בקצרה על הפרויקט והמיקום..."></textarea>
+          <button type="submit" class="btn btn-primary">שליחת פנייה ←</button>
+          <div class="form-msg" id="formMsg">תודה! הפנייה נקלטה במוקאפ בהצלחה — בשלב הבנייה נחבר אותה ישירות לוואטסאפ
+            ולמייל שלך.</div>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="container">
+      © 2026 א.מ בניה בישראל — בניה • שיקום • שיפוצים • יזמות | Amat Victoria Curam
+    </div>
+  </footer>
+
+  <script>
+    // 1. Scroll Reveal Animation
+    const reveals = document.querySelectorAll('.reveal');
+    const revealObs = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+        }
+      });
+    }, { threshold: 0.02 });
+    reveals.forEach(el => revealObs.observe(el));
+
+    // 3. Animated Counters
+    const statNums = document.querySelectorAll('.stat-num');
+    const statsObs = new IntersectionObserver((entries, obs) => {
+      entries.forEach(entry => {
+        if (!entry.isIntersecting) return;
+        const el = entry.target;
+        const target = parseInt(el.getAttribute('data-target'), 10);
+        const suffix = el.textContent.replace(/[0-9]/g, '');
+        let current = 0;
+        const step = Math.max(1, Math.ceil(target / 40));
+        const timer = setInterval(() => {
+          current += step;
+          if (current >= target) {
+            el.textContent = target.toLocaleString('he-IL') + suffix;
+            clearInterval(timer);
+          } else {
+            el.textContent = current.toLocaleString('he-IL') + suffix;
+          }
+        }, 25);
+        obs.unobserve(el);
+      });
+    }, { threshold: 0.5 });
+    statNums.forEach(s => statsObs.observe(s));
+
+    // 4. Before & After Drag Slider
+    const baContainer = document.getElementById('baContainer');
+    const baBefore = document.getElementById('baBefore');
+    const baHandle = document.getElementById('baHandle');
+    let isDragging = false;
+
+    function updateSlider(clientX) {
+      const rect = baContainer.getBoundingClientRect();
+      let pct = ((clientX - rect.left) / rect.width) * 100;
+      pct = Math.max(5, Math.min(95, pct));
+      baBefore.style.clipPath = `inset(0 0 0 ${pct}%)`;
+      baHandle.style.left = `${pct}%`;
+    }
+
+    baContainer.addEventListener('mousedown', (e) => { isDragging = true; updateSlider(e.clientX); });
+    window.addEventListener('mousemove', (e) => { if (isDragging) updateSlider(e.clientX); });
+    window.addEventListener('mouseup', () => { isDragging = false; });
+    baContainer.addEventListener('touchstart', (e) => { isDragging = true; updateSlider(e.touches[0].clientX); }, { passive: true });
+    window.addEventListener('touchmove', (e) => { if (isDragging) updateSlider(e.touches[0].clientX); }, { passive: true });
+    window.addEventListener('touchend', () => { isDragging = false; });
+
+    // 5. Projects Filter
+    const filterBtns = document.querySelectorAll('.filter-btn');
+    const projectCards = document.querySelectorAll('.project-card');
+    filterBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        filterBtns.forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        const filter = btn.getAttribute('data-filter');
+        projectCards.forEach(card => {
+          const cat = card.getAttribute('data-cat');
+          card.style.display = (filter === 'all' || cat === filter) ? 'block' : 'none';
+        });
+      });
+    });
+
+    // 6. Demo Contact Form
+    document.getElementById('contactForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      document.getElementById('formMsg').style.display = 'block';
+    });
+  </script>
+</body>
+
+</html>
