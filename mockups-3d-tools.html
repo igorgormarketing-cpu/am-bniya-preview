@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>מוקאפים 3D — כלי בניה מסתובבים | א.מ בניה בישראל</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;600;700;800;900&display=swap" rel="stylesheet" />
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: 'Heebo', system-ui, sans-serif; background: #1E293B; color: #fff; direction: rtl; min-height: 100vh; }
+    .switcher-bar {
+      position: sticky; top: 0; z-index: 1000; background: #0F172A;
+      padding: 14px 20px; display: flex; align-items: center; justify-content: center; gap: 10px; flex-wrap: wrap;
+      border-bottom: 3px solid #C2410C;
+    }
+    .switcher-bar h1 { font-size: 15px; font-weight: 800; color: #FBBF24; margin-left: 10px; }
+    .mode-btn {
+      background: rgba(255,255,255,0.1); color: #E2E8F0; border: 1.5px solid rgba(255,255,255,0.22);
+      padding: 8px 16px; border-radius: 999px; font: inherit; font-size: 13.5px; font-weight: 700; cursor: pointer;
+    }
+    .mode-btn.active { background: #C2410C; border-color: #FBBF24; color: #fff; }
+    .stage {
+      max-width: 1100px; margin: 36px auto; padding: 0 24px;
+      display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: center;
+    }
+    .copy h2 { font-size: clamp(28px, 4vw, 42px); font-weight: 900; line-height: 1.18; margin-bottom: 14px; }
+    .copy h2 span { color: #F97316; }
+    .copy p { color: #CBD5E1; font-size: 16.5px; line-height: 1.65; margin-bottom: 14px; }
+    .badge { display: inline-block; background: rgba(251,191,36,0.18); border: 1px solid #FBBF24; color: #FDE047; padding: 6px 14px; border-radius: 999px; font-size: 13px; font-weight: 700; }
+    .card-3d {
+      position: relative; height: 370px; border-radius: 20px; overflow: hidden;
+      background: radial-gradient(circle at 50% 45%, rgba(234,88,12,0.22), #0B1120 75%);
+      border: 2px solid rgba(251,191,36,0.45);
+      box-shadow: 0 24px 60px rgba(0,0,0,0.5);
+      cursor: grab;
+    }
+    .card-3d:active { cursor: grabbing; }
+    .card-3d canvas { width: 100%; height: 100%; display: block; }
+    .card-footer {
+      position: absolute; bottom: 0; inset-inline: 0; padding: 12px 16px;
+      background: linear-gradient(to top, rgba(15,23,42,0.92), transparent);
+      display: flex; align-items: center; justify-content: space-between; font-size: 13px; color: #E2E8F0;
+      pointer-events: none;
+    }
+    @media (max-width: 820px) { .stage { grid-template-columns: 1fr; } .card-3d { height: 320px; } }
+  </style>
+</head>
+<body>
+
+  <div class="switcher-bar">
+    <h1>בחר כלי בניה 3D מסתובב:</h1>
+    <button type="button" class="mode-btn active" onclick="setVehicle('excavator', this)">1. מחפרון חמוד (באגר)</button>
+    <button type="button" class="mode-btn" onclick="setVehicle('crane', this)">2. מנוף צריח מסתובב</button>
+    <button type="button" class="mode-btn" onclick="setVehicle('tractor', this)">3. טרקטור / שופל</button>
+    <button type="button" class="mode-btn" onclick="setVehicle('mixer', this)">4. מערבל בטון חמוד</button>
+  </div>
+
+  <div class="stage">
+    <div class="copy">
+      <h2>בונים, משקמים ויזמים <span>בסטנדרט מקצועי</span> ללא פשרות</h2>
+      <p id="vDesc">1. מחפרון צהוב-כתום חמוד בתלת-ממד עם זרוע נעה וקבינה — מסתובב אוטומטית ומגיב לגרירה בעכבר/אצבע.</p>
+      <span class="badge">אפשר לגרור עם העכבר / האצבע כדי לסובב ידנית!</span>
+    </div>
+
+    <div class="card-3d" id="box3d">
+      <div class="card-footer">
+        <strong style="color:#FBBF24;" id="vLabel">מחפרון א.מ בניה 3D</strong>
+        <span>בניה • שיקום • שיפוצים</span>
+      </div>
+    </div>
+  </div>
+
+  <script type="module">
+    import * as THREE from 'https://unpkg.com/three@0.160.0/build/three.module.js';
+
+    const box = document.getElementById('box3d');
+    const scene = new THREE.Scene();
+    const camera = new THREE.PerspectiveCamera(40, box.clientWidth / box.clientHeight, 0.1, 100);
+    camera.position.set(0, 2.3, 6.4);
+    camera.lookAt(0, 0.4, 0);
+
+    const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+    renderer.setSize(box.clientWidth, box.clientHeight);
+    box.prepend(renderer.domElement);
+
+    scene.add(new THREE.AmbientLight(0xffffff, 1.3));
+    const dir = new THREE.DirectionalLight(0xffeedd, 2.2);
+    dir.position.set(4, 7, 5);
+    scene.add(dir);
+    const rim = new THREE.DirectionalLight(0x38bdf8, 1.1);
+    rim.position.set(-5, 3, -4);
+    scene.add(rim);
+
+    // Pedestal ring
+    const baseMat = new THREE.MeshStandardMaterial({ color: 0x1e293b, metalness: 0.5, roughness: 0.4 });
+    const ringMat = new THREE.MeshStandardMaterial({ color: 0xf59e0b, emissive: 0x78350f, metalness: 0.7, roughness: 0.25 });
+    const base = new THREE.Mesh(new THREE.CylinderGeometry(1.9, 2.05, 0.18, 36), baseMat);
+    base.position.y = -0.65;
+    scene.add(base);
+    const ring = new THREE.Mesh(new THREE.TorusGeometry(1.95, 0.045, 12, 48), ringMat);
+    ring.rotation.x = Math.PI / 2;
+    ring.position.y = -0.56;
+    scene.add(ring);
+
+    const matYellow = new THREE.MeshStandardMaterial({ color: 0xf59e0b, roughness: 0.35, metalness: 0.2 });
+    const matOrange = new THREE.MeshStandardMaterial({ color: 0xea580c, roughness: 0.35, metalness: 0.2 });
+    const matDark = new THREE.MeshStandardMaterial({ color: 0x1e293b, roughness: 0.6, metalness: 0.3 });
+    const matGlass = new THREE.MeshStandardMaterial({ color: 0x7dd3fc, roughness: 0.1, metalness: 0.6 });
+    const matSteel = new THREE.MeshStandardMaterial({ color: 0xcbd5e1, roughness: 0.25, metalness: 0.8 });
+    const matRed = new THREE.MeshStandardMaterial({ color: 0xdc2626, roughness: 0.35, metalness: 0.2 });
+
+    function makeBox(w, h, d, mat, x=0, y=0, z=0) {
+      const m = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), mat);
+      m.position.set(x, y, z);
+      return m;
+    }
+
+    let currentGroup = new THREE.Group();
+    let animPart = null;
+    scene.add(currentGroup);
+
+    function buildExcavator() {
+      const g = new THREE.Group();
+      // Tracks
+      g.add(makeBox(1.9, 0.42, 0.45, matDark, 0, -0.35, 0.65));
+      g.add(makeBox(1.9, 0.42, 0.45, matDark, 0, -0.35, -0.65));
+      g.add(makeBox(1.3, 0.25, 1.1, matDark, 0, -0.25, 0));
+      // Body & Cab
+      g.add(makeBox(1.5, 0.6, 1.25, matYellow, -0.15, 0.15, 0));
+      g.add(makeBox(0.85, 0.78, 1.0, matGlass, 0.15, 0.8, 0));
+      g.add(makeBox(0.92, 0.12, 1.08, matOrange, 0.15, 1.22, 0));
+      // Arm
+      const arm = new THREE.Group();
+      arm.position.set(0.55, 0.35, 0);
+      arm.add(makeBox(0.22, 1.15, 0.22, matOrange, 0.25, 0.55, 0));
+      const stick = makeBox(0.9, 0.2, 0.2, matYellow, 0.65, 1.0, 0);
+      stick.rotation.z = -0.5;
+      arm.add(stick);
+      const bucket = makeBox(0.45, 0.38, 0.5, matDark, 1.05, 0.55, 0);
+      arm.add(bucket);
+      g.add(arm);
+      animPart = { type: 'arm', obj: arm };
+      return g;
+    }
+
+    function buildCrane() {
+      const g = new THREE.Group();
+      // Tower
+      g.add(makeBox(0.42, 2.3, 0.42, matRed, -0.4, 0.55, 0));
+      g.add(makeBox(0.55, 0.25, 0.55, matDark, -0.4, -0.45, 0));
+      // Jib
+      const jib = new THREE.Group();
+      jib.position.set(-0.4, 1.65, 0);
+      jib.add(makeBox(2.8, 0.22, 0.28, matYellow, 0.55, 0, 0));
+      jib.add(makeBox(0.55, 0.38, 0.45, matDark, -0.75, 0.05, 0)); // counterweight
+      jib.add(makeBox(0.4, 0.45, 0.35, matGlass, 0.1, -0.25, 0)); // cab
+      // Hook cable
+      const hook = new THREE.Group();
+      hook.position.set(1.4, -0.1, 0);
+      hook.add(makeBox(0.05, 0.85, 0.05, matSteel, 0, -0.42, 0));
+      hook.add(makeBox(0.32, 0.24, 0.32, matOrange, 0, -0.9, 0));
+      jib.add(hook);
+      g.add(jib);
+      animPart = { type: 'crane', obj: jib, hook };
+      return g;
+    }
+
+    function buildTractor() {
+      const g = new THREE.Group();
+      // Wheels
+      [[-0.65, 0.72], [-0.65, -0.72], [0.65, 0.72], [0.65, -0.72]].forEach(([x, z]) => {
+        const w = new THREE.Mesh(new THREE.CylinderGeometry(0.38, 0.38, 0.28, 24), matDark);
+        w.rotation.x = Math.PI / 2;
+        w.position.set(x, -0.18, z);
+        g.add(w);
+        const hub = new THREE.Mesh(new THREE.CylinderGeometry(0.18, 0.18, 0.3, 16), matYellow);
+        hub.rotation.x = Math.PI / 2;
+        hub.position.set(x, -0.18, z);
+        g.add(hub);
+      });
+      // Body & Cab
+      g.add(makeBox(1.55, 0.55, 1.1, matOrange, -0.1, 0.15, 0));
+      g.add(makeBox(0.8, 0.7, 0.95, matGlass, -0.25, 0.75, 0));
+      g.add(makeBox(0.88, 0.12, 1.02, matYellow, -0.25, 1.12, 0));
+      // Front Loader Bucket
+      const loader = new THREE.Group();
+      loader.position.set(0.45, 0.1, 0);
+      loader.add(makeBox(0.75, 0.16, 0.14, matYellow, 0.35, 0.1, 0.55));
+      loader.add(makeBox(0.75, 0.16, 0.14, matYellow, 0.35, 0.1, -0.55));
+      loader.add(makeBox(0.42, 0.48, 1.35, matDark, 0.85, 0.02, 0));
+      g.add(loader);
+      animPart = { type: 'loader', obj: loader };
+      return g;
+    }
+
+    function buildMixer() {
+      const g = new THREE.Group();
+      // Chassis + Wheels
+      g.add(makeBox(2.2, 0.24, 1.0, matDark, 0, -0.12, 0));
+      [[-0.75, 0.58], [-0.75, -0.58], [0.75, 0.58], [0.75, -0.58]].forEach(([x, z]) => {
+        const w = new THREE.Mesh(new THREE.CylinderGeometry(0.32, 0.32, 0.24, 24), matDark);
+        w.rotation.x = Math.PI / 2;
+        w.position.set(x, -0.25, z);
+        g.add(w);
+      });
+      // Cab
+      g.add(makeBox(0.75, 0.78, 0.98, matOrange, 0.72, 0.38, 0));
+      g.add(makeBox(0.18, 0.36, 0.86, matGlass, 1.03, 0.52, 0));
+      // Mixing Drum
+      const drum = new THREE.Group();
+      drum.position.set(-0.35, 0.45, 0);
+      drum.rotation.z = 0.22;
+      const cyl = new THREE.Mesh(new THREE.CylinderGeometry(0.42, 0.52, 1.35, 24), matYellow);
+      cyl.rotation.z = Math.PI / 2;
+      drum.add(cyl);
+      const stripe = new THREE.Mesh(new THREE.CylinderGeometry(0.47, 0.47, 0.25, 24), matSteel);
+      stripe.rotation.z = Math.PI / 2;
+      drum.add(stripe);
+      g.add(drum);
+      animPart = { type: 'mixer', obj: drum };
+      return g;
+    }
+
+    const meta = {
+      excavator: ['מחפרון א.מ בניה 3D', '1. מחפרון צהוב-כתום חמוד בתלת-ממד עם זרוע נעה וקבינה — מסתובב אוטומטית ומגיב לגרירה.'],
+      crane: ['מנוף צריח א.מ בניה 3D', '2. מנוף צריח מסתובב 360° עם זרוע, משקולת נגד וכבל הרמה.'],
+      tractor: ['טרקטור שופל א.מ בניה 3D', '3. טרקטור / שופל קדמי חמוד עם גלגלים גדולים וכף מתרוממת.'],
+      mixer: ['מערבל בטון א.מ בניה 3D', '4. משאית מערבל בטון חמודה עם תוף שמסתובב בלייב תוך כדי סיבוב.']
+    };
+
+    window.setVehicle = function(type, btn) {
+      document.querySelectorAll('.mode-btn').forEach(b => b.classList.remove('active'));
+      if (btn) btn.classList.add('active');
+      scene.remove(currentGroup);
+      if (type === 'crane') currentGroup = buildCrane();
+      else if (type === 'tractor') currentGroup = buildTractor();
+      else if (type === 'mixer') currentGroup = buildMixer();
+      else currentGroup = buildExcavator();
+      scene.add(currentGroup);
+      document.getElementById('vLabel').textContent = meta[type][0];
+      document.getElementById('vDesc').textContent = meta[type][1];
+    };
+
+    setVehicle('excavator');
+
+    let dragging = false, prevX = 0, manualVel = 0;
+    box.addEventListener('pointerdown', e => { dragging = true; prevX = e.clientX; });
+    window.addEventListener('pointermove', e => {
+      if (!dragging) return;
+      const dx = e.clientX - prevX;
+      prevX = e.clientX;
+      currentGroup.rotation.y += dx * 0.012;
+      manualVel = dx * 0.004;
+    });
+    window.addEventListener('pointerup', () => dragging = false);
+
+    function animate(t) {
+      requestAnimationFrame(animate);
+      if (!dragging) {
+        currentGroup.rotation.y += 0.008 + manualVel;
+        manualVel *= 0.92;
+      }
+      if (animPart) {
+        const s = Math.sin(t * 0.0025);
+        if (animPart.type === 'arm') animPart.obj.rotation.z = s * 0.14;
+        else if (animPart.type === 'loader') animPart.obj.rotation.z = s * 0.18 + 0.1;
+        else if (animPart.type === 'crane') {
+          animPart.obj.rotation.y = s * 0.45;
+          animPart.hook.position.y = -0.1 + Math.cos(t * 0.002) * 0.15;
+        } else if (animPart.type === 'mixer') {
+          animPart.obj.rotation.x += 0.03;
+        }
+      }
+      renderer.render(scene, camera);
+    }
+    animate(0);
+
+    window.addEventListener('resize', () => {
+      camera.aspect = box.clientWidth / box.clientHeight;
+      camera.updateProjectionMatrix();
+      renderer.setSize(box.clientWidth, box.clientHeight);
+    });
+  </script>
+</body>
+</html>
