@@ -6,7 +6,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>א.מ בניה בישראל | בניה • שיקום • שיפוצים • יזמות</title>
   <meta name="description"
-    content="א.מ בניה בישראל — קבלנות בניה, שיקום מבנים, שיפוצים מתקדמים ויזמות בסטנדרט הנדסי. Amat Victoria Curam." />
+    content="א.מ בניה בישראל — קבלנות בניה, שיקום מבנים, שיפוצים מתקדמים ויזמות בסטנדרט מקצועי. Amat Victoria Curam." />
   <meta property="og:title" content="א.מ בניה בישראל | בניה • שיקום • שיפוצים • יזמות" />
   <meta property="og:description"
     content="בניה חדשה, שיקום מבנים מורכב, שיפוצים ברמת גמר גבוהה ויזמות נדל&quot;ן בישראל." />
@@ -616,6 +616,7 @@
       border: 2px solid var(--border-color);
       box-shadow: var(--shadow);
       user-select: none;
+      touch-action: none;
       cursor: ew-resize;
     }
 
@@ -887,16 +888,162 @@
     }
 
     @media (max-width: 600px) {
+      html,
+      body {
+        overflow-x: hidden;
+      }
+
+      .container {
+        padding: 0 16px;
+      }
+
+      .nav-wrap {
+        height: 70px;
+        gap: 10px;
+      }
+
+      .brand {
+        gap: 10px;
+        min-width: 0;
+      }
+
+      .brand-icon {
+        width: 42px;
+        height: 42px;
+        flex-shrink: 0;
+      }
+
+      .brand-text h1 {
+        font-size: 16px;
+      }
+
+      .brand-text span {
+        font-size: 10.5px;
+        display: block;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        max-width: 155px;
+      }
+
+      header .btn-primary {
+        padding: 9px 13px;
+        font-size: 12.5px;
+        white-space: nowrap;
+        flex-shrink: 0;
+      }
+
+      .hero {
+        padding: 40px 0 48px;
+      }
+
+      .hero-content {
+        gap: 28px;
+      }
+
+      .motto-pill {
+        font-size: 11px;
+        padding: 5px 10px;
+        margin-bottom: 14px;
+      }
+
+      .hero h2 {
+        font-size: 28px;
+        line-height: 1.2;
+        margin-bottom: 14px;
+      }
+
+      .hero p {
+        font-size: 15.5px;
+        line-height: 1.6;
+        margin-bottom: 22px;
+      }
+
+      .hero-actions {
+        gap: 10px;
+      }
+
+      .hero-actions .btn {
+        width: 100%;
+        min-height: 46px;
+        padding: 12px 18px;
+      }
+
+      .hero-card img {
+        max-height: 240px;
+        width: 100%;
+        object-fit: contain;
+      }
+
+      section {
+        padding: 52px 0;
+      }
+
+      .section-head {
+        margin-bottom: 28px;
+      }
+
+      .section-head h3 {
+        font-size: 24px;
+      }
 
       .pillars-grid,
-      .stats-grid,
       .projects-grid {
         grid-template-columns: 1fr;
       }
 
+      .stats-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
       .stat-item {
-        border-left: none;
+        padding: 18px 10px;
+        border-left: 1px solid var(--border-color);
         border-bottom: 1px solid var(--border-color);
+      }
+
+      .stat-item:nth-child(2n) {
+        border-left: none;
+      }
+
+      .stat-num {
+        font-size: 28px;
+      }
+
+      .ba-wrapper {
+        gap: 24px;
+      }
+
+      .ba-container {
+        height: auto;
+        aspect-ratio: 16 / 10;
+        min-height: 215px;
+      }
+
+      .ba-layer {
+        padding: 12px;
+      }
+
+      .ba-badge {
+        font-size: 11px;
+        padding: 4px 10px;
+      }
+
+      .project-thumb {
+        height: auto;
+        aspect-ratio: 16 / 9;
+      }
+
+      .contact-box {
+        padding: 24px 18px;
+        gap: 24px;
+      }
+
+      .contact-form input,
+      .contact-form select,
+      .contact-form textarea {
+        font-size: 16px;
+        min-height: 44px;
       }
     }
   </style>
@@ -932,7 +1079,7 @@
     <div class="container hero-content">
       <div>
         <div class="motto-pill">AMAT VICTORIA CURAM • מצוינות בביצוע</div>
-        <h2>בונים, משקמים ויזמים <span>בסטנדרט הנדסי</span> ללא פשרות</h2>
+        <h2>בונים, משקמים ויזמים <span>בסטנדרט מקצועי</span> ללא פשרות</h2>
         <p>
           א.מ בניה בישראל מובילה פרויקטים של בניה חדשה, שיקום מבנים מורכב, שיפוצים ברמת גמר גבוהה ויזמות נדל"ן — עם
           דיוק, בטיחות ועמידה מוחלטת בלוחות זמנים.
@@ -946,7 +1093,7 @@
         <img src="assets/logo-full.png" alt="א.מ בניה בישראל - לוגו רשמי" />
         <div class="hero-card-meta">
           <strong>בניה • שיקום • שיפוצים • יזמות</strong>
-          שקיפות מלאה, ליווי הנדסי צמוד וביצוע בשטח ברמה הגבוהה ביותר.
+          שקיפות מלאה, עבודה מסודרת לפי תוכניות ופיקוח צמוד בשטח.
         </div>
       </div>
     </div>
