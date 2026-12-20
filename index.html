@@ -1115,77 +1115,60 @@
     .partners-stage {
       display: flex;
       width: 100%;
-      min-height: 290px;
+      min-height: 360px;
       direction: rtl;
-    }
-
-    .partners-smith-banner {
-      position: relative;
-      width: 100%;
-      aspect-ratio: 16 / 9;
-      max-height: 440px;
-      overflow: hidden;
-      background: #0F172A;
-      border-bottom: 2px solid rgba(255, 255, 255, 0.2);
-    }
-
-    .partners-smith-banner img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      object-position: center 20%;
-      display: block;
-    }
-
-    .smith-dim-left,
-    .smith-dim-right {
-      position: absolute;
-      top: 0;
-      bottom: 0;
-      width: 50%;
-      pointer-events: none;
-      transition: opacity 0.28s ease;
-      opacity: 0;
-    }
-
-    .smith-dim-left {
-      left: 0;
-      background: rgba(10, 15, 30, 0.68);
-    }
-
-    .smith-dim-right {
-      right: 0;
-      background: rgba(10, 15, 30, 0.68);
     }
 
     .partner-pane {
       overflow: hidden;
-      transition: flex-basis 0.28s ease, opacity 0.25s ease, padding 0.28s ease;
+      transition: flex-basis 0.3s ease, opacity 0.25s ease;
       display: flex;
-      align-items: center;
-      justify-content: center;
+      align-items: stretch;
       color: #FFFFFF;
       position: relative;
     }
 
     .partner-igor {
       flex: 0 0 50%;
-      background: linear-gradient(145deg, #7F1D1D 0%, #B91C1C 55%, #450A0A 100%);
-      border-left: 2px solid rgba(255, 255, 255, 0.2);
+      background: #6B1218;
+      border-left: 2px solid rgba(255, 255, 255, 0.25);
     }
 
     .partner-aviran {
       flex: 0 0 50%;
-      background: linear-gradient(145deg, #1E3A8A 0%, #1D4ED8 55%, #0F172A 100%);
+      background: #132B52;
     }
 
     .partner-inner {
-      width: 100%;
-      max-width: 520px;
-      padding: 34px 28px;
+      flex: 1 1 56%;
+      padding: 28px 24px;
       display: flex;
       flex-direction: column;
-      gap: 14px;
+      justify-content: center;
+      gap: 12px;
+      min-width: 0;
+    }
+
+    .partner-photo-col {
+      flex: 0 0 44%;
+      min-width: 180px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .partner-photo-col img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .partner-igor .partner-photo-col img {
+      object-position: left 18%;
+    }
+
+    .partner-aviran .partner-photo-col img {
+      object-position: right 18%;
     }
 
     .partner-top {
@@ -1252,7 +1235,7 @@
       border: none !important;
     }
 
-    @media (max-width: 780px) {
+    @media (max-width: 900px) {
       .partners-switch-bar {
         padding: 14px 16px;
         gap: 10px;
@@ -1272,8 +1255,16 @@
       .partner-aviran {
         flex: 1 1 auto !important;
         width: 100%;
+        flex-direction: column;
         border-left: none;
         border-bottom: 2px solid rgba(255, 255, 255, 0.2);
+      }
+
+      .partner-photo-col {
+        flex: 0 0 auto;
+        width: 100%;
+        height: 280px;
+        order: -1;
       }
 
       .partner-collapsed {
@@ -1281,12 +1272,7 @@
       }
 
       .partner-inner {
-        padding: 24px 18px;
-      }
-
-      .partner-avatar {
-        width: 78px;
-        height: 78px;
+        padding: 20px 18px;
       }
     }
 
@@ -1680,33 +1666,31 @@
       </div>
     </section>
 
-  <!-- Interactive Partners Section (Igor Red vs Aviran Blue) -->
-  <section class="section-alt" id="partners">
-    <div class="container">
-      <div class="section-head reveal">
-        <span class="section-kicker">האנשים מאחורי הביצוע</span>
-        <h3>הכירו את השותפים — איגור ואבירן</h3>
-        <p>הזיזו את המתג מימין לשמאל כדי לעבור בין הצד האדום של איגור לצד הכחול של אבירן, או להציג את שנינו יחד.</p>
-      </div>
+    <!-- Interactive Partners Section (Igor Red vs Aviran Blue) -->
+    <section class="section-alt" id="partners">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="section-kicker">האנשים מאחורי הביצוע</span>
+          <h3>הכירו את השותפים — איגור ואבירן</h3>
+          <p>הזיזו את המתג מימין לשמאל כדי לעבור בין הצד האדום של איגור לצד הכחול של אבירן, או להציג את שנינו יחד.</p>
+        </div>
 
-      <div class="partners-box reveal">
-        <div class="partners-switch-bar">
-          <button type="button" class="partner-tab-btn is-igor" data-partner="igor" aria-pressed="false">איגור (אדום)</button>
-          <div class="partners-range-wrap">
-            <input type="range" id="partnersRange" class="partners-range" min="0" max="100" value="50" aria-label="מתג מעבר בין איגור לאבירן" />
+        <div class="partners-box reveal">
+          <div class="partners-switch-bar">
+            <button type="button" class="partner-tab-btn is-igor" data-partner="igor" aria-pressed="false">איגור
+              (אדום)</button>
+            <div class="partners-range-wrap">
+              <input type="range" id="partnersRange" class="partners-range" min="0" max="100" value="50"
+                aria-label="מתג מעבר בין איגור לאבירן" />
+            </div>
+            <button type="button" class="partner-tab-btn is-both active" data-partner="both" aria-pressed="true">50 /
+              50</button>
+            <button type="button" class="partner-tab-btn is-aviran" data-partner="aviran" aria-pressed="false">אבירן
+              (כחול)</button>
           </div>
-          <button type="button" class="partner-tab-btn is-both active" data-partner="both" aria-pressed="true">50 / 50</button>
-          <button type="button" class="partner-tab-btn is-aviran" data-partner="aviran" aria-pressed="false">אבירן (כחול)</button>
-        </div>
-
-        <div class="partners-smith-banner">
-          <img src="assets/partners-smith.jpg" alt="איגור גורלקין ואבירן לב — עומדים גב אל גב בסגנון משפחת סמית" />
-          <div class="smith-dim-left" id="smithDimLeft"></div>
-          <div class="smith-dim-right" id="smithDimRight"></div>
-        </div>
 
         <div class="partners-stage" id="partnersStage">
-          <!-- Right Side (RTL first): Igor - Red -->
+          <!-- Right Side (RTL first): Igor Text on Right + Igor Photo touching center -->
           <div class="partner-pane partner-igor" id="paneIgor">
             <div class="partner-inner">
               <div class="partner-top">
@@ -1715,19 +1699,25 @@
                   <h4>איגור גורלקין</h4>
                 </div>
               </div>
-              <p style="font-size:15px; color:rgba(255,255,255,0.92);">
+              <p style="font-size:14.5px; color:rgba(255,255,255,0.92);">
                 מוביל את הצד העסקי, תכנון העבודה, השקיפות מול הלקוח והמערכות הדיגיטליות של א.מ בניה בישראל.
               </p>
               <ul class="partner-cv">
-                <li><strong>ניסיון:</strong> מעל 17 שנה בניהול, שיווק דיגיטלי, אוטומציה ומערכות CRM מתקדמות.</li>
-                <li><strong>תפקיד בפרויקט:</strong> בניית הצעות מחיר מסודרות, לוחות זמנים, בקרת איכות וליווי לקוח.</li>
-                <li><strong>הבטחה אישית:</strong> אפס הפתעות, תקשורת ישירה ושקיפות מלאה מהפגישה הראשונה ועד המסירה.</li>
+                <li><strong>ניסיון:</strong> 17+ שנה בניהול, שיווק דיגיטלי, אוטומציה ומערכות CRM.</li>
+                <li><strong>תפקיד בפרויקט:</strong> הצעות מחיר מסודרות, לוחות זמנים ובקרת איכות.</li>
+                <li><strong>הבטחה אישית:</strong> אפס הפתעות, תקשורת ישירה ושקיפות מלאה.</li>
               </ul>
+            </div>
+            <div class="partner-photo-col">
+              <img src="assets/smith-igor.jpg" alt="איגור גורלקין בחולצה כחולה עם סמל א.מ בניה בישראל" />
             </div>
           </div>
 
-          <!-- Left Side (RTL second): Aviran - Blue -->
+          <!-- Left Side (RTL second): Aviran Photo touching center + Aviran Text on Left -->
           <div class="partner-pane partner-aviran" id="paneAviran">
+            <div class="partner-photo-col">
+              <img src="assets/smith-aviran.jpg" alt="אבירן לב בחולצה אדומה וקסדה עם סמל א.מ בניה בישראל" />
+            </div>
             <div class="partner-inner">
               <div class="partner-top">
                 <div>
@@ -1735,7 +1725,7 @@
                   <h4>אבירן לב</h4>
                 </div>
               </div>
-              <p style="font-size:15px; color:rgba(255,255,255,0.92);">
+              <p style="font-size:14.5px; color:rgba(255,255,255,0.92);">
                 מוביל את עבודות השטח, השיקום והשיפוצים בפועל — עם ידיים מקצועיות, דיוק ופתרון כל אתגר באתר.
               </p>
               <ul class="partner-cv">
@@ -1747,8 +1737,7 @@
           </div>
         </div>
       </div>
-    </div>
-  </section>
+    </section>
 
     <!-- Contact Section -->
     <section id="contact">
