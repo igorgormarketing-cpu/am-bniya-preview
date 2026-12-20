@@ -35,11 +35,22 @@
       { "@type": "Person", "name": "אבירן לב" }
     ]
   }
-    // 9. Auto-resize TWIN Questionnaire iframe
-    window.addEventListener('message', (e) => {
-      if (e.data && e.data.type === 'twq:height' && e.data.h) {
-        const frame = document.getElementById('twqFrame');
-        if (frame) frame.style.height = Math.max(480, Number(e.data.h) + 12) + 'px';
+    // 9. Option 3 Side Dock & Slide-Out Consultation Drawer
+    function openTwqDrawer() {
+      const frame = document.getElementById('twqFrame');
+      if (frame && !frame.getAttribute('src')) {
+        frame.setAttribute('src', frame.getAttribute('data-src'));
+      }
+      document.getElementById('twqDrawer').classList.add('open');
+      document.getElementById('twqBackdrop').classList.add('open');
+    }
+    function closeTwqDrawer() {
+      document.getElementById('twqDrawer').classList.remove('open');
+      document.getElementById('twqBackdrop').classList.remove('open');
+    }
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && document.getElementById('twqDrawer').classList.contains('open')) {
+        closeTwqDrawer();
       }
     });
   </script>
@@ -1325,6 +1336,166 @@
       }
     }
 
+    /* Option 3: Fixed Partners Dock + Slide-Out Consultation Drawer */
+    .twq-dock-3 {
+      position: fixed;
+      right: 18px;
+      top: 50%;
+      transform: translateY(-50%);
+      z-index: 8500;
+      background: linear-gradient(160deg, #6B1218 0%, #1E293B 50%, #132B52 100%);
+      color: #FFFFFF;
+      border: 2px solid #FBBF24;
+      border-radius: 16px;
+      padding: 13px 14px;
+      width: 158px;
+      text-align: center;
+      cursor: pointer;
+      box-shadow: 0 14px 32px rgba(0, 0, 0, 0.36);
+      font-family: inherit;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .twq-dock-3:hover {
+      transform: translateY(-52%) scale(1.03);
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.45);
+    }
+
+    .twq-dock-avatars {
+      display: flex;
+      justify-content: center;
+      gap: 6px;
+      margin-bottom: 8px;
+    }
+
+    .twq-dock-avatars span {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 11px;
+      border: 2px solid #FFFFFF;
+      color: #FFFFFF;
+    }
+
+    .twq-dock-3 strong {
+      display: block;
+      font-size: 13.5px;
+      margin-bottom: 3px;
+    }
+
+    .twq-dock-3 small {
+      display: block;
+      font-size: 11px;
+      color: #FDE047;
+      font-weight: 700;
+    }
+
+    .twq-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.58);
+      z-index: 9500;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s ease;
+    }
+
+    .twq-backdrop.open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .twq-drawer {
+      position: fixed;
+      top: 0;
+      bottom: 0;
+      right: 0;
+      z-index: 9501;
+      width: min(94vw, 460px);
+      background: #F8FAFC;
+      box-shadow: -12px 0 42px rgba(0, 0, 0, 0.38);
+      transform: translateX(105%);
+      transition: transform 0.3s cubic-bezier(.22, 1, .36, 1);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .twq-drawer.open {
+      transform: translateX(0);
+    }
+
+    .twq-drawer-head {
+      background: linear-gradient(110deg, #132B52 0%, #132B52 48%, #6B1218 52%, #6B1218 100%);
+      color: #FFFFFF;
+      padding: 16px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 3px solid #FBBF24;
+    }
+
+    .twq-drawer-close {
+      background: rgba(255, 255, 255, 0.16);
+      color: #FFFFFF;
+      border: none;
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      font-size: 16px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .twq-drawer-body {
+      flex: 1;
+      overflow-y: auto;
+    }
+
+    .twq-drawer-body iframe {
+      width: 100%;
+      height: 100%;
+      min-height: 540px;
+      border: 0;
+      display: block;
+    }
+
+    @media (max-width: 600px) {
+      .twq-dock-3 {
+        top: auto;
+        bottom: 16px;
+        right: 14px;
+        transform: none;
+        width: auto;
+        padding: 10px 14px;
+        border-radius: 999px;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+      }
+
+      .twq-dock-3:hover {
+        transform: scale(1.03);
+      }
+
+      .twq-dock-avatars {
+        margin-bottom: 0;
+      }
+
+      .twq-dock-avatars span {
+        width: 26px;
+        height: 26px;
+        font-size: 9.5px;
+      }
+
+      .twq-dock-3 small {
+        display: none;
+      }
+    }
+
     footer {
       background: var(--bg-dark);
       color: var(--text-on-dark-muted);
@@ -1645,7 +1816,7 @@
         <a href="#about">אודות</a>
         <a href="#services">תחומי פעילות</a>
         <a href="#before-after">לפני ואחרי</a>
-        <a href="#diagnosis">אבחון אונליין</a>
+        <a href="#diagnosis" onclick="openTwqDrawer(); return false;">תשאול וייעוץ</a>
         <a href="#projects">פרויקטים</a>
         <a href="#partners">השותפים</a>
         <a href="#contact">צור קשר</a>
@@ -1868,14 +2039,14 @@
                 <li><strong>האני מאמין:</strong> אהבה אמיתית לעבודות גמר אסתטיות ואיכות ביצוע ללא פשרות.</li>
               </ul>
             <div class="partner-photo-col">
-              <img src="assets/smith-igor.jpg?v=2" alt="איגור גור בחולצה כחולה עם סמל א.מ בניה בישראל" loading="lazy" decoding="async" />
+              <img src="assets/smith-igor.jpg?v=3" alt="איגור גור בחולצה כחולה עם סמל א.מ בניה בישראל" loading="lazy" decoding="async" />
             </div>
           </div>
 
           <!-- Left Side (RTL second): Aviran Photo touching center + Aviran Text on Left -->
           <div class="partner-pane partner-aviran" id="paneAviran">
             <div class="partner-photo-col">
-              <img src="assets/smith-aviran.jpg?v=2" alt="אבירן לב בחולצה אדומה וקסדה עם סמל א.מ בניה בישראל" loading="lazy" decoding="async" />
+              <img src="assets/smith-aviran.jpg?v=3" alt="אבירן לב בחולצה אדומה וקסדה עם סמל א.מ בניה בישראל" loading="lazy" decoding="async" />
             </div>
             <div class="partner-inner">
               <div class="partner-top">
@@ -1961,20 +2132,6 @@
       </div>
     </section>
 
-    <!-- Interactive TWIN Diagnostic & PDF Report Section -->
-    <section id="diagnosis">
-      <div class="container">
-        <div class="section-head reveal">
-          <span class="section-kicker">אבחון מהיר חכם • 60 שניות</span>
-          <h3>מלאו שאלון תשאול וקבלו דוח מסקנות PDF מיידי</h3>
-          <p>ענו על מספר שאלות קצרות, קבלו הערכת דחיפות ותוכנית פעולה מסודרת ל־PDF ולמייל — ופתחו קריאה ישירה אצלנו.</p>
-        </div>
-        <div class="reveal" style="max-width:620px; margin:0 auto; border-radius:18px; overflow:hidden; box-shadow:var(--shadow); border:1px solid var(--border-color); background:#f8fafc;">
-          <iframe id="twqFrame" src="twq-widget.html" title="שאלון תשאול ואבחון פרויקט — א.מ בניה בישראל" loading="lazy" style="width:100%; min-height:540px; border:0; display:block;"></iframe>
-        </div>
-      </div>
-    </section>
-
     <!-- Contact Section -->
     <section id="contact">
       <div class="container">
@@ -2021,6 +2178,31 @@
           (תקן ישראלי 5568 / WCAG 2.1 AA)</a></div>
     </div>
   </footer>
+
+  <button type="button" class="twq-dock-3" id="twqDock" onclick="openTwqDrawer()" aria-label="פתיחת מגש תשאול וייעוץ אישי">
+    <div class="twq-dock-avatars" aria-hidden="true">
+      <span style="background:#B91C1C;">איגור</span>
+      <span style="background:#1D4ED8;">אבירן</span>
+    </div>
+    <div>
+      <strong>תשאול וייעוץ אישי</strong>
+      <small>פתיחת מגש אבחון + PDF ←</small>
+    </div>
+  </button>
+
+  <div class="twq-backdrop" id="twqBackdrop" onclick="closeTwqDrawer()"></div>
+  <aside class="twq-drawer" id="twqDrawer" role="dialog" aria-modal="true" aria-label="מגש תשאול וייעוץ — א.מ בניה בישראל">
+    <div class="twq-drawer-head">
+      <div>
+        <strong style="font-size:16px;">א.מ בניה בישראל — תשאול וייעוץ</strong>
+        <div style="font-size:12px; opacity:0.88;">אבחון מהיר + הפקת דוח PDF</div>
+      </div>
+      <button type="button" class="twq-drawer-close" onclick="closeTwqDrawer()" aria-label="סגור מגש תשאול">✕</button>
+    </div>
+    <div class="twq-drawer-body">
+      <iframe id="twqFrame" data-src="twq-widget.html" title="שאלון תשאול ואבחון פרויקט — א.מ בניה בישראל"></iframe>
+    </div>
+  </aside>
 
   <button type="button" class="a11y-fab" id="a11yFab" aria-label="פתיחת תפריט נגישות" aria-expanded="false"
     aria-controls="a11yPanel" title="תפריט נגישות">♿</button>
@@ -2233,11 +2415,22 @@
         });
       });
     }
-    // 9. Auto-resize TWIN Questionnaire iframe
-    window.addEventListener('message', (e) => {
-      if (e.data && e.data.type === 'twq:height' && e.data.h) {
-        const frame = document.getElementById('twqFrame');
-        if (frame) frame.style.height = Math.max(480, Number(e.data.h) + 12) + 'px';
+    // 9. Option 3 Side Dock & Slide-Out Consultation Drawer
+    function openTwqDrawer() {
+      const frame = document.getElementById('twqFrame');
+      if (frame && !frame.getAttribute('src')) {
+        frame.setAttribute('src', frame.getAttribute('data-src'));
+      }
+      document.getElementById('twqDrawer').classList.add('open');
+      document.getElementById('twqBackdrop').classList.add('open');
+    }
+    function closeTwqDrawer() {
+      document.getElementById('twqDrawer').classList.remove('open');
+      document.getElementById('twqBackdrop').classList.remove('open');
+    }
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && document.getElementById('twqDrawer').classList.contains('open')) {
+        closeTwqDrawer();
       }
     });
   </script>

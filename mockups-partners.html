@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>בחירת מוקאפ — קוביית השותפים | א.מ בניה בישראל</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;600;700;800;900&display=swap" rel="stylesheet" />
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: 'Heebo', system-ui, sans-serif; background: #F1F5F9; color: #0F172A; direction: rtl; padding-bottom: 60px; }
+    .switcher-bar {
+      position: sticky; top: 0; z-index: 1000; background: #0F172A; color: #fff;
+      padding: 14px 20px; display: flex; align-items: center; justify-content: center; gap: 10px; flex-wrap: wrap;
+      border-bottom: 3px solid #C2410C; box-shadow: 0 8px 24px rgba(0,0,0,0.2);
+    }
+    .switcher-bar h1 { font-size: 15px; font-weight: 800; margin-left: 10px; color: #FBBF24; }
+    .mode-btn {
+      background: rgba(255,255,255,0.1); color: #E2E8F0; border: 1.5px solid rgba(255,255,255,0.22);
+      padding: 8px 16px; border-radius: 999px; font: inherit; font-size: 13.5px; font-weight: 700; cursor: pointer;
+    }
+    .mode-btn.active { background: #C2410C; border-color: #FBBF24; color: #fff; }
+    .wrap { max-width: 1100px; margin: 36px auto; padding: 0 20px; }
+    .hidden { display: none !important; }
+    h2.title { text-align: center; font-size: 26px; font-weight: 900; margin-bottom: 8px; }
+    p.sub { text-align: center; color: #475569; margin-bottom: 24px; }
+
+    /* OPTION A: 3D Flip Cards */
+    .flip-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+    .flip-card { perspective: 1200px; height: 420px; cursor: pointer; }
+    .flip-inner {
+      position: relative; width: 100%; height: 100%; transform-style: preserve-3d;
+      transition: transform 0.65s cubic-bezier(.22,1,.36,1);
+    }
+    .flip-card.flipped .flip-inner { transform: rotateY(180deg); }
+    .flip-face {
+      position: absolute; inset: 0; backface-visibility: hidden; border-radius: 18px; overflow: hidden;
+      box-shadow: 0 18px 40px rgba(15,23,42,0.18); display: flex; flex-direction: column;
+    }
+    .flip-front img { width: 100%; height: 310px; object-fit: cover; object-position: center top; display: block; }
+    .flip-cap { padding: 16px 20px; color: #fff; flex: 1; display: flex; align-items: center; justify-content: space-between; }
+    .flip-red { background: #6B1218; }
+    .flip-blue { background: #132B52; }
+    .flip-back { transform: rotateY(180deg); color: #fff; padding: 32px 28px; justify-content: center; gap: 14px; }
+    .flip-back ul { padding-right: 18px; display: grid; gap: 10px; font-size: 15px; line-height: 1.55; }
+
+    /* OPTION B: Curtain Reveal */
+    .curtain-box {
+      position: relative; height: 440px; border-radius: 18px; overflow: hidden;
+      box-shadow: 0 18px 44px rgba(15,23,42,0.22); user-select: none; cursor: ew-resize;
+    }
+    .curtain-pane {
+      position: absolute; inset: 0; display: grid; grid-template-columns: 1fr 1fr; align-items: center; color: #fff;
+    }
+    .curtain-pane img { width: 100%; height: 100%; object-fit: cover; object-position: center 15%; }
+    .curtain-pane .txt { padding: 36px; }
+    .curtain-igor { background: #6B1218; }
+    .curtain-aviran { background: #132B52; clip-path: inset(0 50% 0 0); }
+    .curtain-line {
+      position: absolute; top: 0; bottom: 0; left: 50%; width: 4px; background: #FBBF24; z-index: 10; pointer-events: none;
+    }
+    .curtain-knob {
+      position: absolute; top: 50%; left: 50%; transform: translate(-50%,-50%);
+      width: 46px; height: 46px; border-radius: 50%; background: #FBBF24; color: #0F172A;
+      font-weight: 900; display: flex; align-items: center; justify-content: center; box-shadow: 0 6px 20px rgba(0,0,0,0.4);
+    }
+
+    /* OPTION C: Executive Dual Tabs + Skill Bars */
+    .exec-box {
+      background: #0F172A; color: #fff; border-radius: 18px; overflow: hidden;
+      box-shadow: 0 20px 50px rgba(15,23,42,0.24);
+    }
+    .exec-tabs { display: grid; grid-template-columns: 1fr 1fr; }
+    .exec-tab {
+      padding: 16px; border: none; font: inherit; font-size: 16px; font-weight: 800; color: #CBD5E1;
+      background: #1E293B; cursor: pointer; border-bottom: 4px solid transparent;
+    }
+    .exec-tab.igor.active { background: #6B1218; color: #fff; border-bottom-color: #FBBF24; }
+    .exec-tab.aviran.active { background: #132B52; color: #fff; border-bottom-color: #38BDF8; }
+    .exec-body { display: grid; grid-template-columns: 320px 1fr; gap: 28px; padding: 28px; align-items: center; }
+    .exec-body img { width: 100%; height: 320px; object-fit: cover; object-position: center top; border-radius: 14px; border: 3px solid rgba(255,255,255,0.25); }
+    .skill-row { margin-top: 12px; }
+    .skill-row label { display: flex; justify-content: space-between; font-size: 13px; font-weight: 700; margin-bottom: 4px; }
+    .bar { height: 8px; background: rgba(255,255,255,0.14); border-radius: 999px; overflow: hidden; }
+    .bar i { display: block; height: 100%; background: #FBBF24; }
+
+    /* OPTION D: Spotlight Banner + Floating Badges */
+    .spot-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+    .spot-card {
+      border-radius: 18px; padding: 26px; color: #fff; display: flex; gap: 18px; align-items: center;
+      box-shadow: 0 16px 36px rgba(15,23,42,0.18); transition: transform 0.2s;
+    }
+    .spot-card:hover { transform: translateY(-4px); }
+    .spot-card img { width: 120px; height: 150px; object-fit: cover; object-position: center top; border-radius: 12px; border: 2px solid rgba(255,255,255,0.4); flex-shrink: 0; }
+    .spot-badges { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+    .spot-badges span { background: rgba(255,255,255,0.16); padding: 4px 10px; border-radius: 999px; font-size: 12px; font-weight: 700; }
+
+    @media (max-width: 780px) {
+      .flip-grid, .exec-body, .spot-grid, .curtain-pane { grid-template-columns: 1fr; }
+      .exec-body img { height: 240px; }
+      .curtain-box { height: 520px; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="switcher-bar">
+    <h1>בחר סגנון לקוביית השותפים:</h1>
+    <button type="button" class="mode-btn active" onclick="showOpt('A', this)">מוקאפ A: כרטיסים מתהפכים 3D</button>
+    <button type="button" class="mode-btn" onclick="showOpt('B', this)">מוקאפ B: וילון חשיפה נגרר</button>
+    <button type="button" class="mode-btn" onclick="showOpt('C', this)">מוקאפ C: טאבים + מדדי ניסיון</button>
+    <button type="button" class="mode-btn" onclick="showOpt('D', this)">מוקאפ D: צמד כרטיסי פרופיל מהירים</button>
+  </div>
+
+  <div class="wrap">
+    <!-- OPTION A -->
+    <div id="optA">
+      <h2 class="title">מוקאפ A — כרטיסים מתהפכים בתלת-ממד (3D Flip)</h2>
+      <p class="sub">לחץ על כל כרטיס כדי להפוך אותו ולחשוף את קורות החיים</p>
+      <div class="flip-grid">
+        <div class="flip-card" onclick="this.classList.toggle('flipped')">
+          <div class="flip-inner">
+            <div class="flip-face flip-front flip-red">
+              <img src="assets/smith-igor.jpg?v=3" alt="איגור גור" />
+              <div class="flip-cap"><div><strong>איגור גור</strong><br><small>22+ שנות ניסיון • גמר ושיקום</small></div><span>לחץ לפרטים ↻</span></div>
+            </div>
+            <div class="flip-face flip-back flip-red">
+              <h3>איגור גור — שותף מייסד</h3>
+              <ul>
+                <li>מעל 22 שנה בעולמות השיפוצים, השיקום והגמר.</li>
+                <li>בעשור האחרון — עבודה עם חברת הנדסה לבדק בית ואיתור נזילות.</li>
+                <li>אהבה לעבודות גמר אסתטיות ואיכות ביצוע ללא פשרות.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+        <div class="flip-card" onclick="this.classList.toggle('flipped')">
+          <div class="flip-inner">
+            <div class="flip-face flip-front flip-blue">
+              <img src="assets/smith-aviran.jpg?v=3" alt="אבירן לב" />
+              <div class="flip-cap"><div><strong>אבירן לב</strong><br><small>ניהול ביצוע בשטח ושיקום</small></div><span>לחץ לפרטים ↻</span></div>
+            </div>
+            <div class="flip-face flip-back flip-blue">
+              <h3>אבירן לב — שותף ומנהל ביצוע</h3>
+              <ul>
+                <li>מומחה בשיקום מבנים, שיפוצי פנים, גבס ותשתיות.</li>
+                <li>פיקוח צמוד בשטח, ניהול צוותים ובטיחות מלאה.</li>
+                <li>עבודה נקייה, מדויקת ואחריות מלאה עד המסירה.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- OPTION B -->
+    <div id="optB" class="hidden">
+      <h2 class="title">מוקאפ B — וילון חשיפה מלא בין אדום לכחול</h2>
+      <p class="sub">גרור את הידית הצהובה שמאלה וימינה כדי לחשוף את הכרטיס של איגור או אבירן</p>
+      <div class="curtain-box" id="curtainBox">
+        <div class="curtain-pane curtain-igor">
+          <div class="txt">
+            <h3>איגור גור</h3>
+            <p style="margin-top:8px">22+ שנות ניסיון בשיפוצים וגמרים • התמחות בעבודה עם חברת הנדסה לבדק בית ואיתור נזילות • גמר אסתטי.</p>
+          </div>
+          <img src="assets/smith-igor.jpg?v=3" alt="איגור גור" />
+        </div>
+        <div class="curtain-pane curtain-aviran" id="curtainAviran">
+          <img src="assets/smith-aviran.jpg?v=3" alt="אבירן לב" />
+          <div class="txt">
+            <h3>אבירן לב</h3>
+            <p style="margin-top:8px">שותף ומנהל ביצוע בשטח • שיקום מבנים, שיפוצי פנים, תשתיות ופיקוח צמוד עד הפרט האחרון.</p>
+          </div>
+        </div>
+        <div class="curtain-line" id="curtainLine"><div class="curtain-knob">↔</div></div>
+      </div>
+    </div>
+
+    <!-- OPTION C -->
+    <div id="optC" class="hidden">
+      <h2 class="title">מוקאפ C — טאבים מונפשים + מדדי התמחות</h2>
+      <p class="sub">בחירה בין איגור (אדום) לאבירן (כחול) עם מדדי חוזקה ויזואליים</p>
+      <div class="exec-box">
+        <div class="exec-tabs">
+          <button type="button" class="exec-tab igor active" onclick="setExec('igor', this)">איגור גור — אדום</button>
+          <button type="button" class="exec-tab aviran" onclick="setExec('aviran', this)">אבירן לב — כחול</button>
+        </div>
+        <div class="exec-body" id="execIgor" style="background:#6B1218;">
+          <img src="assets/smith-igor.jpg?v=3" alt="איגור גור" />
+          <div>
+            <h3 style="font-size:26px;margin-bottom:8px;">איגור גור — שותף מייסד</h3>
+            <p style="opacity:0.92;margin-bottom:14px;">22+ שנות ניסיון בשיפוצים וגמר אסתטי, עם עשור של עבודה מול חברת הנדסה לבדק בית ואיתור נזילות.</p>
+            <div class="skill-row"><label><span>גמרים אסתטיים ודיוק</span><span>100%</span></label><div class="bar"><i style="width:100%"></i></div></div>
+            <div class="skill-row"><label><span>בדק בית, נזילות ושיקום</span><span>98%</span></label><div class="bar"><i style="width:98%"></i></div></div>
+            <div class="skill-row"><label><span>ניהול לקוח ושקיפות</span><span>100%</span></label><div class="bar"><i style="width:100%"></i></div></div>
+          </div>
+        </div>
+        <div class="exec-body hidden" id="execAviran" style="background:#132B52;">
+          <img src="assets/smith-aviran.jpg?v=3" alt="אבירן לב" />
+          <div>
+            <h3 style="font-size:26px;margin-bottom:8px;">אבירן לב — שותף ומנהל ביצוע</h3>
+            <p style="opacity:0.92;margin-bottom:14px;">מוביל ביצוע בשטח, שיקום מבנים, גבס, אינסטלציה, חשמל ובניית בריכות ו-ISF/ICF.</p>
+            <div class="skill-row"><label><span>ביצוע ופיקוח בשטח</span><span>100%</span></label><div class="bar"><i style="width:100%"></i></div></div>
+            <div class="skill-row"><label><span>שיקום בטון ותשתיות</span><span>97%</span></label><div class="bar"><i style="width:97%"></i></div></div>
+            <div class="skill-row"><label><span>בטיחות וסדר באתר</span><span>100%</span></label><div class="bar"><i style="width:100%"></i></div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- OPTION D -->
+    <div id="optD" class="hidden">
+      <h2 class="title">מוקאפ D — צמד כרטיסי פרופיל נקיים עם תגיות</h2>
+      <p class="sub">פשוט, מהיר לקריאה וברור במבט ראשון גם במובייל</p>
+      <div class="spot-grid">
+        <div class="spot-card" style="background:linear-gradient(135deg,#7F1D1D,#450A0A);">
+          <img src="assets/smith-igor.jpg?v=3" alt="איגור גור" />
+          <div>
+            <h3 style="font-size:22px;">איגור גור</h3>
+            <p style="font-size:13.5px;opacity:0.9;margin-top:4px;">22+ שנה בשיפוצים וגמרים • עשור בעבודה עם חברת הנדסה לבדק ואיתור נזילות.</p>
+            <div class="spot-badges"><span>גמר אסתטי</span><span>איתור נזילות</span><span>שיקום</span></div>
+          </div>
+        </div>
+        <div class="spot-card" style="background:linear-gradient(135deg,#1E3A8A,#0F172A);">
+          <img src="assets/smith-aviran.jpg?v=3" alt="אבירן לב" />
+          <div>
+            <h3 style="font-size:22px;">אבירן לב</h3>
+            <p style="font-size:13.5px;opacity:0.9;margin-top:4px;">מנהל ביצוע בשטח • שיקום מבנים, הנדימן מתקדם, תשתיות וגמר.</p>
+            <div class="spot-badges"><span>שיקום מבנים</span><span>ביצוע בשטח</span><span>בטיחות</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    function showOpt(k, btn) {
+      document.querySelectorAll('.mode-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      ['A','B','C','D'].forEach(x => document.getElementById('opt' + x).classList.toggle('hidden', x !== k));
+    }
+    function setExec(who, btn) {
+      document.querySelectorAll('.exec-tab').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      document.getElementById('execIgor').classList.toggle('hidden', who !== 'igor');
+      document.getElementById('execAviran').classList.toggle('hidden', who !== 'aviran');
+    }
+    const cBox = document.getElementById('curtainBox');
+    const cAv = document.getElementById('curtainAviran');
+    const cLn = document.getElementById('curtainLine');
+    let drag = false;
+    function moveC(x) {
+      const r = cBox.getBoundingClientRect();
+      const p = Math.max(8, Math.min(92, ((x - r.left) / r.width) * 100));
+      cAv.style.clipPath = `inset(0 ${100 - p}% 0 0)`;
+      cLn.style.left = p + '%';
+    }
+    cBox.addEventListener('mousedown', e => { drag = true; moveC(e.clientX); });
+    window.addEventListener('mousemove', e => { if (drag) moveC(e.clientX); });
+    window.addEventListener('mouseup', () => drag = false);
+    cBox.addEventListener('touchstart', e => { drag = true; moveC(e.touches[0].clientX); }, { passive: true });
+    window.addEventListener('touchmove', e => { if (drag) moveC(e.touches[0].clientX); }, { passive: true });
+    window.addEventListener('touchend', () => drag = false);
+  </script>
+</body>
+</html>
