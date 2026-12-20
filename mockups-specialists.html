@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>מוקאפים — מעטפת מומחים וקבלני משנה | א.מ בניה בישראל</title>
+  <title>מוקאפים עשירים — נבחרת המומחים וקבלני המשנה | א.מ בניה בישראל</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;600;700;800;900&display=swap" rel="stylesheet" />
@@ -21,127 +21,175 @@
       padding: 8px 16px; border-radius: 999px; font: inherit; font-size: 13.5px; font-weight: 700; cursor: pointer;
     }
     .mode-btn.active { background: #C2410C; border-color: #FBBF24; color: #fff; }
-    .wrap { max-width: 1180px; margin: 36px auto; padding: 0 20px; }
+    .wrap { max-width: 1200px; margin: 36px auto; padding: 0 20px; }
     .hidden { display: none !important; }
-    h2.title { text-align: center; font-size: 26px; font-weight: 900; margin-bottom: 6px; }
+    h2.title { text-align: center; font-size: 28px; font-weight: 900; margin-bottom: 6px; }
     p.sub { text-align: center; color: #475569; margin-bottom: 28px; }
 
-    /* MOCKUP 1: 4-Column Architectural Grid */
-    .g1 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; }
-    .c1 {
-      background: #fff; border: 1px solid #E2E8F0; border-top: 4px solid #C2410C;
-      border-radius: 12px; padding: 22px 18px; box-shadow: 0 10px 26px rgba(15,23,42,0.06);
-      display: flex; flex-direction: column; justify-content: space-between; gap: 12px;
+    /* RICH 2x2 MAGAZINE CARDS */
+    .rich-grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 24px; }
+    .rich-card {
+      background: #fff; border: 1px solid #E2E8F0; border-radius: 16px; overflow: hidden;
+      box-shadow: 0 14px 34px rgba(15,23,42,0.08); display: flex; flex-direction: column;
+      transition: transform 0.2s ease;
     }
-    .c1 .ico { font-size: 28px; }
-    .c1 .role { font-size: 11.5px; font-weight: 800; color: #C2410C; }
-    .c1 h3 { font-size: 18px; font-weight: 800; margin: 4px 0 6px; }
-    .c1 p { font-size: 13.5px; color: #475569; line-height: 1.55; }
-    .c1 .tag { display: inline-block; background: #F1F5F9; padding: 4px 10px; border-radius: 6px; font-size: 12px; font-weight: 700; color: #1E293B; }
+    .rich-card:hover { transform: translateY(-4px); }
+    .rich-media { position: relative; aspect-ratio: 16 / 9; overflow: hidden; }
+    .rich-media img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .rich-media::after {
+      content: ""; position: absolute; inset: 0;
+      background: linear-gradient(to top, rgba(15,23,42,0.75) 0%, transparent 55%);
+    }
+    .rich-badge {
+      position: absolute; bottom: 14px; right: 16px; z-index: 2;
+      background: #C2410C; color: #fff; font-size: 12px; font-weight: 800;
+      padding: 5px 12px; border-radius: 999px;
+    }
+    .rich-body { padding: 22px 24px; display: flex; flex-direction: column; gap: 10px; flex: 1; }
+    .rich-body h3 { font-size: 22px; font-weight: 800; color: #0F172A; }
+    .rich-company { font-size: 13.5px; font-weight: 700; color: #C2410C; }
+    .rich-body p { font-size: 14.5px; color: #475569; line-height: 1.6; }
+    .rich-list { list-style: none; display: grid; gap: 6px; font-size: 13.5px; color: #1E293B; margin: 4px 0 8px; }
+    .rich-list li::before { content: "✓ "; color: #059669; font-weight: 900; }
+    .rich-actions {
+      margin-top: auto; padding-top: 14px; border-top: 1px solid #E2E8F0;
+      display: flex; gap: 10px; flex-wrap: wrap;
+    }
+    .btn-site {
+      flex: 1; text-align: center; text-decoration: none; padding: 10px 14px; border-radius: 8px;
+      background: #1E293B; color: #fff; font-size: 13.5px; font-weight: 700;
+    }
+    .btn-book {
+      flex: 1; text-align: center; text-decoration: none; padding: 10px 14px; border-radius: 8px;
+      background: #C2410C; color: #fff; font-size: 13.5px; font-weight: 700;
+    }
 
-    /* MOCKUP 2: 360° Step Badges (2x2) */
-    .g2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; }
-    .c2 {
-      background: #fff; border: 1.5px solid #E2E8F0; border-radius: 14px; padding: 24px;
-      display: flex; gap: 16px; align-items: flex-start; box-shadow: 0 10px 26px rgba(15,23,42,0.06);
+    /* DARK 4-COLUMN RICH CARDS */
+    .dark-bg { background: #1E293B; border-radius: 20px; padding: 34px 24px; color: #fff; }
+    .rich-grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; }
+    .dark-card {
+      background: rgba(15,23,42,0.88); border: 1px solid rgba(255,255,255,0.16);
+      border-radius: 14px; overflow: hidden; display: flex; flex-direction: column;
     }
-    .c2-badge {
-      flex-shrink: 0; width: 52px; height: 52px; border-radius: 12px; background: #1E293B; color: #FBBF24;
-      display: flex; align-items: center; justify-content: center; font-size: 24px; font-weight: 800;
+    .dark-card img { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; display: block; }
+    .dark-card-body { padding: 18px 16px; display: flex; flex-direction: column; gap: 8px; flex: 1; }
+    .dark-card-body .pill { font-size: 11px; font-weight: 800; color: #FBBF24; }
+    .dark-card-body h3 { font-size: 18px; font-weight: 800; }
+    .dark-card-body p { font-size: 13px; color: #CBD5E1; line-height: 1.55; flex: 1; }
+    .dark-link {
+      display: block; text-align: center; text-decoration: none; padding: 9px; border-radius: 8px;
+      background: rgba(255,255,255,0.1); border: 1px solid rgba(251,191,36,0.45);
+      color: #FDE047; font-size: 13px; font-weight: 700; margin-top: 8px;
     }
-    .c2-step { font-size: 11.5px; font-weight: 800; background: #FEF3C7; color: #92400E; padding: 3px 10px; border-radius: 999px; display: inline-block; margin-bottom: 6px; }
-    .c2 h3 { font-size: 19px; font-weight: 800; margin-bottom: 4px; }
-    .c2 p { font-size: 14px; color: #475569; line-height: 1.55; }
 
-    /* MOCKUP 3: Dark Glass VIP Strip */
-    .dark-wrap { background: #1E293B; border-radius: 18px; padding: 32px 24px; color: #fff; }
-    .g3 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
-    .c3 {
-      background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.16);
-      border-radius: 14px; padding: 22px 18px; backdrop-filter: blur(8px);
-    }
-    .c3 .pill { display: inline-block; font-size: 11px; font-weight: 800; padding: 3px 10px; border-radius: 999px; background: rgba(245,158,11,0.2); color: #FBBF24; margin-bottom: 10px; }
-    .c3 h3 { font-size: 18px; font-weight: 800; margin-bottom: 4px; }
-    .c3 .subname { font-size: 12.5px; color: #93C5FD; font-weight: 700; margin-bottom: 8px; display: block; }
-    .c3 p { font-size: 13.5px; color: #CBD5E1; line-height: 1.55; }
-
-    /* MOCKUP 4: Compact Directory List */
-    .g4 { max-width: 860px; margin: 0 auto; display: grid; gap: 12px; }
-    .c4 {
-      background: #fff; border: 1px solid #E2E8F0; border-right: 5px solid #1E293B;
-      border-radius: 10px; padding: 16px 20px; display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap;
-    }
-    .c4 h3 { font-size: 17px; font-weight: 800; }
-    .c4 p { font-size: 13.5px; color: #475569; margin-top: 2px; }
-    .c4 .chip { background: #1E293B; color: #fff; font-size: 12px; font-weight: 700; padding: 6px 12px; border-radius: 999px; white-space: nowrap; }
-
-    @media (max-width: 960px) { .g1, .g3 { grid-template-columns: repeat(2, 1fr); } }
-    @media (max-width: 600px) { .g1, .g2, .g3 { grid-template-columns: 1fr; } }
+    @media (max-width: 960px) { .rich-grid-4 { grid-template-columns: repeat(2, 1fr); } }
+    @media (max-width: 720px) { .rich-grid-2, .rich-grid-4 { grid-template-columns: 1fr; } }
   </style>
 </head>
 <body>
 
   <div class="switcher-bar">
-    <h1>בחר מוקאפ לכרטיסיות המומחים:</h1>
-    <button type="button" class="mode-btn active" onclick="showS(1, this)">מוקאפ 1: 4 עמודות אדריכלי</button>
-    <button type="button" class="mode-btn" onclick="showS(2, this)">מוקאפ 2: מעטפת 360° (2x2)</button>
-    <button type="button" class="mode-btn" onclick="showS(3, this)">מוקאפ 3: רצועת זכוכית כהה</button>
-    <button type="button" class="mode-btn" onclick="showS(4, this)">מוקאפ 4: אינדקס קומפקטי</button>
+    <h1>בחר מוקאפ עשיר לנבחרת המומחים:</h1>
+    <button type="button" class="mode-btn active" onclick="showR(1, this)">מוקאפ 1: כרטיסי מגזין 2x2 עם תמונות וקישורים</button>
+    <button type="button" class="mode-btn" onclick="showR(2, this)">מוקאפ 2: רצועה כהה 4 עמודות עם תמונות וקישורים</button>
   </div>
 
   <div class="wrap">
-    <div id="s1">
-      <h2 class="title">מוקאפ 1 — רשת 4 עמודות נקייה</h2>
-      <p class="sub">זהה לסגנון הכרטיסים של האתר — מציג את כל 4 השותפים בשורה אחת</p>
-      <div class="g1">
-        <div class="c1"><div><div class="ico">💧</div><div class="role">איתור נזילות והנדסה</div><h3>קוסטה טנסקי</h3><p><strong>מולטיטאן גרופ הנדסה בע"מ</strong> — איתור נזילות, חוות דעת לבית משפט, בדיקות מעבדה ודוחות נזק.</p></div><span class="tag">חוות דעת ומעבדה</span></div>
-        <div class="c1"><div><div class="ico">🧱</div><div class="role">מומחה בניית ISF</div><h3>מיכאל פרוס</h3><p>מומחה לבניית ISF מתקדמת — אחד ממייסדי המוצר והשיטה בישראל.</p></div><span class="tag">ממייסדי ISF בישראל</span></div>
-        <div class="c1"><div><div class="ico">⚖️</div><div class="role">משרד עורכי דין</div><h3>אליאב רוימי</h3><p>משרד עורך דין המתמחה בתביעות נזיקין, ליקויי בנייה וייצוג מול חברות ביטוח.</p></div><span class="tag">תביעות נזיקין</span></div>
-        <div class="c1"><div><div class="ico">🏦</div><div class="role">מימון והלוואות</div><h3>נתנאל משכנתאות</h3><p>ייעוץ משכנתאות, חבר מימון והלוואות מותאמות לפרויקטי בנייה ושיפוץ.</p></div><span class="tag">פתרונות מימון</span></div>
+    <!-- RICH 2x2 -->
+    <div id="r1">
+      <h2 class="title">נבחרת המומחים וקבלני המשנה שלנו (מעטפת 360°)</h2>
+      <p class="sub">אנשי המקצוע המובילים שעובדים איתנו יד ביד — מהאיתור וההנדסה ועד המימון והייצוג המשפטי</p>
+      <div class="rich-grid-2">
+        <article class="rich-card">
+          <div class="rich-media"><img src="assets/spec-kosta.jpg" alt="קוסטה טנסקי — איתור נזילות" /><span class="rich-badge">איתור נזילות והנדסה</span></div>
+          <div class="rich-body">
+            <div><span class="rich-company">מולטיטאן גרופ הנדסה בע"מ</span><h3>קוסטה טנסקי</h3></div>
+            <p>מומחה לאיתור נזילות מורכבות ללא הרס, הכנת חוות דעת הנדסיות קבילות לבית משפט, בדיקות מעבדה ודוחות נזק מפורטים.</p>
+            <ul class="rich-list">
+              <li>איתור מדויק במצלמה תרמית, גז ואקוסטיקה</li>
+              <li>חוות דעת מומחה לבית משפט ודוחות נזק לחברות ביטוח</li>
+              <li>ליווי הנדסי מלא לפני שיקום ואיטום המבנה</li>
+            </ul>
+            <div class="rich-actions">
+              <a href="index.html#contact" class="btn-site">לאתר מולטיטאן גרופ ↗</a>
+              <a href="index.html#contact" class="btn-book">תיאום בדיקה בשטח ←</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="rich-card">
+          <div class="rich-media"><img src="assets/spec-michael.jpg" alt="מיכאל פרוס — מומחה בניית ISF" /><span class="rich-badge">בניית ISF מתקדמת</span></div>
+          <div class="rich-body">
+            <div><span class="rich-company">אחד ממייסדי שיטת ה-ISF בישראל</span><h3>מיכאל פרוס</h3></div>
+            <p>מומחה מוביל לבנייה מתקדמת בשיטת ISF — הקמת שלד מבודד, מדויק ועמיד במיוחד עם בידוד תרמי ואקוסטי ברמה הגבוהה ביותר.</p>
+            <ul class="rich-list">
+              <li>תכנון וביצוע שלד ISF מדויק ומהיר</li>
+              <li>בידוד תרמי ואקוסטי מעולה וחיסכון באנרגיה</li>
+              <li>ליווי מקצועי מהתוכנית ועד סגירת המעטפת</li>
+            </ul>
+            <div class="rich-actions">
+              <a href="index.html#contact" class="btn-site">לאתר מומחה ISF ↗</a>
+              <a href="index.html#contact" class="btn-book">ייעוץ לבניית ISF ←</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="rich-card">
+          <div class="rich-media"><img src="assets/spec-eliav.jpg" alt="אליאב רוימי — משרד עורך דין" /><span class="rich-badge">ליווי משפטי ונזיקין</span></div>
+          <div class="rich-body">
+            <div><span class="rich-company">משרד עורכי דין לתביעות נזיקין</span><h3>עו"ד אליאב רוימי</h3></div>
+            <p>ייצוג משפטי מקצועי בתביעות נזיקין, נזקי מים, ליקויי בנייה והתנהלות מול חברות ביטוח וגופים מעורבים עד למיצוי הזכויות.</p>
+            <ul class="rich-list">
+              <li>תביעות נזקי רכוש, צנרת, רטיבות וליקויי בנייה</li>
+              <li>ליווי צמוד מול שמאים וחברות ביטוח</li>
+              <li>שילוב מלא עם דוחות הנזק של צוות ההנדסה</li>
+            </ul>
+            <div class="rich-actions">
+              <a href="index.html#contact" class="btn-site">לאתר המשרד ↗</a>
+              <a href="index.html#contact" class="btn-book">תיאום ייעוץ משפטי ←</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="rich-card">
+          <div class="rich-media"><img src="assets/spec-netanel.jpg" alt="נתנאל משכנתאות — מימון והלוואות" /><span class="rich-badge">מימון ומשכנתאות</span></div>
+          <div class="rich-body">
+            <div><span class="rich-company">חבר מימון והלוואות לפרויקטים</span><h3>נתנאל משכנתאות</h3></div>
+            <p>בניית פתרונות מימון, משכנתאות והלוואות חכמות לבנייה, שיפוצים מקיפים והרחבות — בהתאמה אישית לתזרים וליכולת ההחזר.</p>
+            <ul class="rich-list">
+              <li>משכנתאות לבנייה עצמית, שיפוץ והשבחת נכסים</li>
+              <li>השוואת מסלולים מול כל הבנקים והגופים המממנים</li>
+              <li>ליווי מהאישור העקרוני ועד העברת הכספים</li>
+            </ul>
+            <div class="rich-actions">
+              <a href="index.html#contact" class="btn-site">לאתר נתנאל משכנתאות ↗</a>
+              <a href="index.html#contact" class="btn-book">בדיקת זכאות ומימון ←</a>
+            </div>
+          </div>
+        </article>
       </div>
     </div>
 
-    <div id="s2" class="hidden">
-      <h2 class="title">מוקאפ 2 — מעטפת מומחים 360° לפי תפקיד</h2>
-      <p class="sub">מציג ללקוח איך כל מומחה משתלב בתהליך (אבחון → ביצוע → משפטי → מימון)</p>
-      <div class="g2">
-        <div class="c2"><div class="c2-badge">💧</div><div><span class="c2-step">איתור והנדסה</span><h3>קוסטה טנסקי • מולטיטאן גרופ הנדסה בע"מ</h3><p>איתור נזילות מתקדם, בדיקות מעבדה, דוחות נזק וחוות דעת קבילות לבית משפט.</p></div></div>
-        <div class="c2"><div class="c2-badge">🧱</div><div><span class="c2-step">טכנולוגיית בנייה</span><h3>מיכאל פרוס • מומחה בניית ISF</h3><p>אחד ממייסדי המוצר בישראל — ליווי וביצוע שלד ISF מתקדם ומבודד.</p></div></div>
-        <div class="c2"><div class="c2-badge">⚖️</div><div><span class="c2-step">ליווי משפטי</span><h3>אליאב רוימי • משרד עורך דין</h3><p>טיפול בתביעות נזיקין, נזקי מים וליקויי בנייה למימוש מלא של זכויות הלקוח.</p></div></div>
-        <div class="c2"><div class="c2-badge">🏦</div><div><span class="c2-step">מימון ומשכנתאות</span><h3>נתנאל משכנתאות</h3><p>חבר מימון והלוואות לבנייה, שיפוצים והשבחת נכסים בתנאים מותאמים.</p></div></div>
-      </div>
-    </div>
-
-    <div id="s3" class="hidden">
-      <h2 class="title">מוקאפ 3 — רצועת זכוכית כהה (VIP)</h2>
-      <p class="sub">רקע כהה יוקרתי שמבליט את נבחרת קבלני המשנה והיועצים</p>
-      <div class="dark-wrap">
-        <div class="g3">
-          <div class="c3"><span class="pill">איתור נזילות</span><h3>קוסטה טנסקי</h3><span class="subname">מולטיטאן גרופ הנדסה בע"מ</span><p>איתור נזילות, חוות דעת לבית משפט, בדיקות מעבדה ודוחות נזק.</p></div>
-          <div class="c3"><span class="pill">בניית ISF</span><h3>מיכאל פרוס</h3><span class="subname">אחד ממייסדי המוצר בישראל</span><p>מומחה לבניית ISF מתקדמת, בידוד תרמי ואקוסטי ברמה גבוהה.</p></div>
-          <div class="c3"><span class="pill">תביעות נזיקין</span><h3>אליאב רוימי</h3><span class="subname">משרד עורך דין</span><p>ייצוג ותביעות נזיקין בתחום הבנייה, הרטיבות והביטוח.</p></div>
-          <div class="c3"><span class="pill">מימון והלוואות</span><h3>נתנאל משכנתאות</h3><span class="subname">חבר מימון והלוואות</span><p>ליווי פיננסי, משכנתאות והלוואות לפרויקטים ושיפוצים.</p></div>
+    <!-- DARK 4-COL -->
+    <div id="r2" class="hidden">
+      <div class="dark-bg">
+        <h2 class="title" style="color:#fff;">מעטפת המומחים שלנו — תחת קורת גג אחת</h2>
+        <p class="sub" style="color:#CBD5E1;">בחר מומחה לקבלת מידע מלא או מעבר לאתר השותף</p>
+        <div class="rich-grid-4">
+          <div class="dark-card"><img src="assets/spec-kosta.jpg" alt="קוסטה טנסקי" /><div class="dark-card-body"><span class="pill">איתור נזילות והנדסה</span><h3>קוסטה טנסקי</h3><p>מולטיטאן גרופ הנדסה בע"מ — איתור נזילות, חוות דעת לבית משפט, בדיקות מעבדה ודוחות נזק.</p><a href="index.html#contact" class="dark-link">לאתר מולטיטאן גרופ ↗</a></div></div>
+          <div class="dark-card"><img src="assets/spec-michael.jpg" alt="מיכאל פרוס" /><div class="dark-card-body"><span class="pill">מומחה בניית ISF</span><h3>מיכאל פרוס</h3><p>אחד ממייסדי שיטת ה-ISF בישראל — שלד מבודד, מדויק ועמיד במיוחד.</p><a href="index.html#contact" class="dark-link">לאתר מומחה ISF ↗</a></div></div>
+          <div class="dark-card"><img src="assets/spec-eliav.jpg" alt="אליאב רוימי" /><div class="dark-card-body"><span class="pill">משרד עורך דין</span><h3>עו"ד אליאב רוימי</h3><p>תביעות נזיקין, נזקי מים וליקויי בנייה מול חברות ביטוח וצדדים שלישיים.</p><a href="index.html#contact" class="dark-link">לאתר המשרד ↗</a></div></div>
+          <div class="dark-card"><img src="assets/spec-netanel.jpg" alt="נתנאל משכנתאות" /><div class="dark-card-body"><span class="pill">מימון והלוואות</span><h3>נתנאל משכנתאות</h3><p>ייעוץ משכנתאות, חבר מימון והלוואות מותאמות לבנייה ושיפוצים.</p><a href="index.html#contact" class="dark-link">לאתר המימון ↗</a></div></div>
         </div>
-      </div>
-    </div>
-
-    <div id="s4" class="hidden">
-      <h2 class="title">מוקאפ 4 — אינדקס קומפקטי ונקי</h2>
-      <p class="sub">חוסך מקום בגלילה, מסודר וברור מאוד במובייל</p>
-      <div class="g4">
-        <div class="c4"><div><h3>קוסטה טנסקי — מולטיטאן גרופ הנדסה בע"מ</h3><p>איתור נזילות, חוות דעת לבית משפט, בדיקות מעבדה ודוחות נזק</p></div><span class="chip">💧 איתור והנדסה</span></div>
-        <div class="c4"><div><h3>מיכאל פרוס — מומחה לבניית ISF</h3><p>אחד ממייסדי המוצר בישראל</p></div><span class="chip">🧱 בניית ISF</span></div>
-        <div class="c4"><div><h3>אליאב רוימי — משרד עורך דין</h3><p>תביעות נזיקין וליקויי בנייה</p></div><span class="chip">⚖️ משפטי ונזיקין</span></div>
-        <div class="c4"><div><h3>נתנאל משכנתאות</h3><p>חבר מימון והלוואות לפרויקטים ושיפוצים</p></div><span class="chip">🏦 מימון והלוואות</span></div>
       </div>
     </div>
   </div>
 
   <script>
-    function showS(n, btn) {
+    function showR(n, btn) {
       document.querySelectorAll('.mode-btn').forEach(b => b.classList.remove('active'));
       btn.classList.add('active');
-      [1,2,3,4].forEach(i => document.getElementById('s' + i).classList.toggle('hidden', i !== n));
+      [1,2].forEach(i => document.getElementById('r' + i).classList.toggle('hidden', i !== n));
     }
   </script>
 </body>
