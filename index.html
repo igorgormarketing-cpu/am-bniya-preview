@@ -10,11 +10,32 @@
   <meta property="og:title" content="א.מ בניה בישראל | בניה • שיקום • שיפוצים • יזמות" />
   <meta property="og:description"
     content="בניה חדשה, שיקום מבנים מורכב, שיפוצים ברמת גמר גבוהה ויזמות נדל&quot;ן בישראל." />
+  <meta name="robots" content="index, follow, max-image-preview:large" />
+  <link rel="icon" type="image/jpeg" href="assets/logo-icon.jpg" />
+  <link rel="apple-touch-icon" href="assets/logo-icon.jpg" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
     href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;700;800;900&family=Rubik:wght@600;700;800&display=swap"
-    rel="stylesheet" />
+    rel="stylesheet" media="print" onload="this.media='all'" />
+  <noscript>
+    <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;700;800;900&family=Rubik:wght@600;700;800&display=swap" rel="stylesheet" />
+  </noscript>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "HomeAndConstructionBusiness",
+    "name": "א.מ בניה בישראל",
+    "description": "קבלנות בניה, שיקום מבנים, שיפוצים מתקדמים ועבודות גמר אסתטיות בישראל. בהובלת איגור גור ואבירן לב.",
+    "telephone": "+972-52-515-5598",
+    "email": "gmarketingsupp@gmail.com",
+    "areaServed": "IL",
+    "founder": [
+      { "@type": "Person", "name": "איגור גור" },
+      { "@type": "Person", "name": "אבירן לב" }
+    ]
+  }
+  </script>
   <style>
     :root {
       /* Default: Theme 1 - Industrial Luxury */
@@ -1318,7 +1339,103 @@
       transform: translateX(0);
     }
 
+    /* 4-Step Process & Accessible FAQ */
+    .process-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 18px;
+    }
+
+    .process-step {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-right: 4px solid var(--accent);
+      border-radius: 10px;
+      padding: 22px 18px;
+      box-shadow: var(--shadow);
+    }
+
+    .process-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 34px;
+      height: 34px;
+      border-radius: 8px;
+      background: var(--accent);
+      color: #FFFFFF;
+      font-weight: 800;
+      font-size: 15px;
+      margin-bottom: 12px;
+    }
+
+    .process-step h4 {
+      font-size: 18px;
+      font-weight: 800;
+      margin-bottom: 8px;
+    }
+
+    .process-step p {
+      font-size: 14px;
+      color: var(--text-muted);
+    }
+
+    .faq-list {
+      max-width: 880px;
+      margin: 0 auto;
+      display: grid;
+      gap: 12px;
+    }
+
+    .faq-item {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: 10px;
+      overflow: hidden;
+      box-shadow: var(--shadow);
+    }
+
+    .faq-item summary {
+      padding: 18px 20px;
+      font-weight: 800;
+      font-size: 16.5px;
+      cursor: pointer;
+      list-style: none;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .faq-item summary::-webkit-details-marker {
+      display: none;
+    }
+
+    .faq-item summary::after {
+      content: "+";
+      font-size: 20px;
+      color: var(--accent);
+      font-weight: 800;
+      flex-shrink: 0;
+    }
+
+    .faq-item[open] summary::after {
+      content: "−";
+    }
+
+    .faq-ans {
+      padding: 0 20px 18px;
+      font-size: 15px;
+      color: var(--text-muted);
+      line-height: 1.65;
+      border-top: 1px solid var(--border-color);
+      padding-top: 12px;
+    }
+
     @media (max-width: 960px) {
+      .process-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
 
       .hero-content,
       .ba-wrapper,
@@ -1442,7 +1559,8 @@
       }
 
       .pillars-grid,
-      .projects-grid {
+      .projects-grid,
+      .process-grid {
         grid-template-columns: 1fr;
       }
 
@@ -1510,7 +1628,7 @@
   <header>
     <div class="container nav-wrap">
       <a href="#top" class="brand">
-        <img src="assets/logo-icon.jpg" alt="לוגו א.מ בניה בישראל" class="brand-icon" />
+        <img src="assets/logo-icon.jpg" alt="לוגו א.מ בניה בישראל" class="brand-icon" width="56" height="56" decoding="async" />
         <div class="brand-text">
           <h1>א.מ בניה בישראל</h1>
           <span>בניה • שיקום • שיפוצים • יזמות</span>
@@ -1548,7 +1666,7 @@
           </div>
         </div>
         <div class="hero-card">
-          <img src="assets/logo-full.png" alt="א.מ בניה בישראל - לוגו רשמי" />
+          <img src="assets/logo-full.png" alt="א.מ בניה בישראל - לוגו רשמי" fetchpriority="high" decoding="async" />
           <div class="hero-card-meta">
             <strong>בניה • שיקום • שיפוצים • יזמות</strong>
             שקיפות מלאה, עבודה מסודרת לפי תוכניות ופיקוח צמוד בשטח.
@@ -1729,14 +1847,14 @@
                 <li><strong>האני מאמין:</strong> אהבה אמיתית לעבודות גמר אסתטיות ואיכות ביצוע ללא פשרות.</li>
               </ul>
             <div class="partner-photo-col">
-              <img src="assets/smith-igor.jpg?v=2" alt="איגור גור בחולצה כחולה עם סמל א.מ בניה בישראל" />
+              <img src="assets/smith-igor.jpg?v=2" alt="איגור גור בחולצה כחולה עם סמל א.מ בניה בישראל" loading="lazy" decoding="async" />
             </div>
           </div>
 
           <!-- Left Side (RTL second): Aviran Photo touching center + Aviran Text on Left -->
           <div class="partner-pane partner-aviran" id="paneAviran">
             <div class="partner-photo-col">
-              <img src="assets/smith-aviran.jpg?v=2" alt="אבירן לב בחולצה אדומה וקסדה עם סמל א.מ בניה בישראל" />
+              <img src="assets/smith-aviran.jpg?v=2" alt="אבירן לב בחולצה אדומה וקסדה עם סמל א.מ בניה בישראל" loading="lazy" decoding="async" />
             </div>
             <div class="partner-inner">
               <div class="partner-top">
@@ -1757,6 +1875,67 @@
           </div>
     </section>
 
+    <!-- 4-Step Work Process -->
+    <section id="process">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="section-kicker">איך אנחנו עובדים</span>
+          <h3>תהליך עבודה מסודר ב־4 שלבים</h3>
+          <p>מהשיחה הראשונה ועד קבלת המפתח — שקיפות מלאה, לוחות זמנים ברורים ופיקוח צמוד בשטח.</p>
+        </div>
+        <div class="process-grid">
+          <div class="process-step reveal">
+            <span class="process-badge">01</span>
+            <h4>סיור וסקר בשטח</h4>
+            <p>הגעה לאתר, בחינת המצב הקיים, מדידות והבנת הדרישות והתקציב שלכם.</p>
+          </div>
+          <div class="process-step reveal">
+            <span class="process-badge">02</span>
+            <h4>הצעה שקופה ותוכנית</h4>
+            <p>פירוט כתב כמויות ברור, חומרים, לוח זמנים מדויק ואפס אותיות קטנות.</p>
+          </div>
+          <div class="process-step reveal">
+            <span class="process-badge">03</span>
+            <h4>ביצוע ופיקוח צמוד</h4>
+            <p>עבודה מסודרת לפי תוכניות עם צוות קבוע, ניקיון באתר ובקרת איכות יומית.</p>
+          </div>
+          <div class="process-step reveal">
+            <span class="process-badge">04</span>
+            <h4>גמר, מסירה ואחריות</h4>
+            <p>בדיקת איכות סופית יחד אתכם, מסירה נקייה וליווי מלא גם לאחר סיום העבודה.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Accessible FAQ Section -->
+    <section class="section-alt" id="faq">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="section-kicker">שאלות נפוצות</span>
+          <h3>כל מה שחשוב לדעת לפני שמתחילים</h3>
+        </div>
+        <div class="faq-list">
+          <details class="faq-item reveal">
+            <summary>באילו אזורים בארץ אתם מבצעים עבודות?</summary>
+            <div class="faq-ans">אנו פועלים בפריסה ארצית, עם דגש על אזור המרכז, השרון, השפלה והסביבה — הן לדירות פרטיות והן למבנים משותפים ומסחריים.</div>
+          </details>
+          <details class="faq-item reveal">
+            <summary>האם הצעת המחיר כוללת פירוט מלא של חומרים ולוחות זמנים?</summary>
+            <div class="faq-ans">כן. לאחר סיור בשטח תקבלו הצעת מחיר מסודרת הכוללת חלוקה ברורה לשלבי ביצוע, מפרט חומרים ולוח זמנים מוגדר מראש.</div>
+          </details>
+          <details class="faq-item reveal">
+            <summary>האם אתם מטפלים גם באיתור נזילות, איטום ושיקום לפני הגמר?</summary>
+            <div class="faq-ans">בהחלט. הניסיון שלנו משלב גם עבודה צמודה בתחום בדק הבית ואיתור הנזילות, כך שאנחנו פותרים את שורש הבעיה לפני שסוגרים קירות או מרצפים.</div>
+          </details>
+          <details class="faq-item reveal">
+            <summary>איך מתאמים פגישה או סקר מבנה בשטח?</summary>
+            <div class="faq-ans">משאירים פרטים בטופס למטה או שולחים הודעה ישירה ב־WhatsApp, ואנו חוזרים אליכם לתיאום מועד נוח לביקור באתר.</div>
+          </details>
+        </div>
+      </div>
+    </section>
+
     <!-- Contact Section -->
     <section id="contact">
       <div class="container">
@@ -1767,24 +1946,26 @@
             <p style="color:var(--text-on-dark-muted); margin-bottom:24px;">
               השאירו פרטים ונחזור אליכם לתיאום סיור מקצועי בשטח והצעת מחיר מסודרת.
             </p>
-            <p style="font-weight:700; color:var(--secondary);">Amat Victoria Curam — א.מ בניה בישראל</p>
+            <p style="font-weight:700; color:var(--secondary); margin-bottom:18px;">Amat Victoria Curam — א.מ בניה בישראל</p>
+            <div style="display:flex; gap:12px; flex-wrap:wrap;">
+              <a href="tel:0525155598" class="btn btn-outline" dir="ltr">052-515-5598 📞</a>
+              <a href="https://wa.me/972525155598?text=%D7%94%D7%99%D7%99%2C%20%D7%94%D7%92%D7%A2%D7%AA%D7%99%20%D7%9E%D7%90%D7%AA%D7%A8%20%D7%90.%D7%9E%20%D7%91%D7%A0%D7%99%D7%94%20%D7%91%D7%99%D7%A9%D7%A8%D7%90%D7%9C%20%D7%95%D7%90%D7%A9%D7%9E%D7%97%20%D7%9C%D7%A9%D7%95%D7%97%D7%97" target="_blank" rel="noopener noreferrer" class="btn btn-primary" style="background:#10B981; color:#031D14;">שליחת הודעה ב-WhatsApp 💬</a>
+            </div>
           </div>
           <form class="contact-form" id="contactForm">
-            <input type="text" aria-label="שם מלא" placeholder="שם מלא *" required />
-            <input type="tel" dir="rtl" aria-label="טלפון לחזרה" placeholder="טלפון לחזרה *" required />
-            <select aria-label="בחירת תחום פרויקט" required>
+            <input type="text" id="cfName" aria-label="שם מלא" placeholder="שם מלא *" required />
+            <input type="tel" id="cfPhone" dir="rtl" aria-label="טלפון לחזרה" placeholder="טלפון לחזרה *" required />
+            <select id="cfService" aria-label="בחירת תחום פרויקט" required>
               <option value="">בחר תחום פרויקט...</option>
-              <option>בניה</option>
-              <option>שיקום מבנים</option>
-              <option>שיפוצים וגמר</option>
-              <option>יזמות</option>
+              <option value="בניה">בניה</option>
+              <option value="שיקום מבנים">שיקום מבנים</option>
+              <option value="שיפוצים וגמר">שיפוצים וגמר</option>
+              <option value="יזמות">יזמות</option>
             </select>
-            <textarea rows="3" aria-label="תיאור הפרויקט והמיקום"
+            <textarea id="cfNotes" rows="3" aria-label="תיאור הפרויקט והמיקום"
               placeholder="ספר לנו בקצרה על הפרויקט והמיקום..."></textarea>
-            <button type="submit" class="btn btn-primary">שליחת פנייה ←</button>
-            <div class="form-msg" id="formMsg" role="status" aria-live="polite">תודה! הפנייה נקלטה במוקאפ בהצלחה — בשלב
-              הבנייה נחבר אותה ישירות לוואטסאפ
-              ולמייל שלך.</div>
+            <button type="submit" class="btn btn-primary">שליחת פנייה ישירה ב-WhatsApp ←</button>
+            <div class="form-msg" id="formMsg" role="status" aria-live="polite">הפנייה הוכנה ונפתחה בוואטסאפ! נשמח לחזור אליך בהקדם.</div>
           </form>
         </div>
       </div>
@@ -1902,9 +2083,16 @@
       });
     });
 
-    // 6. Demo Contact Form
+    // 6. Direct WhatsApp Contact Form
+    const AM_WHATSAPP_NUMBER = '972525155598';
     document.getElementById('contactForm').addEventListener('submit', (e) => {
       e.preventDefault();
+      const name = (document.getElementById('cfName').value || '').trim();
+      const phone = (document.getElementById('cfPhone').value || '').trim();
+      const service = (document.getElementById('cfService').value || '').trim();
+      const notes = (document.getElementById('cfNotes').value || '').trim();
+      const msg = `היי, פנייה חדשה מאתר א.מ בניה בישראל:%0Aשם: ${encodeURIComponent(name)}%0Aטלפון: ${encodeURIComponent(phone)}%0Aתחום: ${encodeURIComponent(service)}${notes ? '%0Aפרטים: ' + encodeURIComponent(notes) : ''}`;
+      window.open(`https://wa.me/${AM_WHATSAPP_NUMBER}?text=${msg}`, '_blank', 'noopener,noreferrer');
       document.getElementById('formMsg').style.display = 'block';
     });
 
