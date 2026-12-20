@@ -975,11 +975,27 @@
       text-decoration: underline;
     }
 
-    html.a11y-font-lg { font-size: 112%; }
-    html.a11y-font-xl { font-size: 124%; }
-    html.a11y-readable-font body { font-family: Arial, Helvetica, sans-serif !important; }
-    html.a11y-links-underline a { text-decoration: underline !important; text-underline-offset: 3px; }
-    html.a11y-high-contrast { filter: contrast(1.22); }
+    html.a11y-font-lg {
+      font-size: 112%;
+    }
+
+    html.a11y-font-xl {
+      font-size: 124%;
+    }
+
+    html.a11y-readable-font body {
+      font-family: Arial, Helvetica, sans-serif !important;
+    }
+
+    html.a11y-links-underline a {
+      text-decoration: underline !important;
+      text-underline-offset: 3px;
+    }
+
+    html.a11y-high-contrast {
+      filter: contrast(1.22);
+    }
+
     html.a11y-stop-motion *,
     html.a11y-stop-motion *::before,
     html.a11y-stop-motion *::after {
@@ -988,12 +1004,14 @@
     }
 
     @media (prefers-reduced-motion: reduce) {
+
       *,
       *::before,
       *::after {
         animation-duration: 0.001ms !important;
         transition-duration: 0.001ms !important;
       }
+
       .reveal {
         opacity: 1;
         transform: none;
@@ -1097,8 +1115,47 @@
     .partners-stage {
       display: flex;
       width: 100%;
-      min-height: 430px;
+      min-height: 290px;
       direction: rtl;
+    }
+
+    .partners-smith-banner {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      max-height: 440px;
+      overflow: hidden;
+      background: #0F172A;
+      border-bottom: 2px solid rgba(255, 255, 255, 0.2);
+    }
+
+    .partners-smith-banner img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 20%;
+      display: block;
+    }
+
+    .smith-dim-left,
+    .smith-dim-right {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      width: 50%;
+      pointer-events: none;
+      transition: opacity 0.28s ease;
+      opacity: 0;
+    }
+
+    .smith-dim-left {
+      left: 0;
+      background: rgba(10, 15, 30, 0.68);
+    }
+
+    .smith-dim-right {
+      right: 0;
+      background: rgba(10, 15, 30, 0.68);
     }
 
     .partner-pane {
@@ -1277,6 +1334,7 @@
     }
 
     @media (max-width: 600px) {
+
       html,
       body {
         overflow-x: hidden;
@@ -1465,157 +1523,162 @@
 
   <main id="main-content">
 
-  <!-- Hero Section -->
-  <section class="hero" id="top">
-    <div class="hero-grid-bg"></div>
-    <div class="hero-glow"></div>
-    <div class="container hero-content">
-      <div>
-        <div class="motto-pill">AMAT VICTORIA CURAM • מצוינות בביצוע</div>
-        <h2>בונים, משקמים ויזמים <span>בסטנדרט מקצועי</span> ללא פשרות</h2>
-        <p>
-          א.מ בניה בישראל מובילה פרויקטים של בניה חדשה, שיקום מבנים מורכב, שיפוצים ברמת גמר גבוהה ויזמות נדל"ן — עם
-          דיוק, בטיחות ועמידה מוחלטת בלוחות זמנים.
-        </p>
-        <div class="hero-actions">
-          <a href="#contact" class="btn btn-primary">תיאום פגישה באתר ←</a>
-          <a href="#projects" class="btn btn-outline">צפייה בפרויקטים</a>
-        </div>
-      </div>
-      <div class="hero-card">
-        <img src="assets/logo-full.png" alt="א.מ בניה בישראל - לוגו רשמי" />
-        <div class="hero-card-meta">
-          <strong>בניה • שיקום • שיפוצים • יזמות</strong>
-          שקיפות מלאה, עבודה מסודרת לפי תוכניות ופיקוח צמוד בשטח.
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Animated Stats Strip -->
-  <div class="stats-strip" id="about">
-    <div class="container stats-grid">
-      <div class="stat-item">
-        <div class="stat-num" data-target="15">0+</div>
-        <div class="stat-label">שנות ניסיון בשטח</div>
-      </div>
-      <div class="stat-item">
-        <div class="stat-num" data-target="120">0+</div>
-        <div class="stat-label">פרויקטים שהושלמו</div>
-      </div>
-      <div class="stat-item">
-        <div class="stat-num" data-target="45000">0</div>
-        <div class="stat-label">מ"ר בניה ושיקום</div>
-      </div>
-      <div class="stat-item">
-        <div class="stat-num" data-target="100">0%</div>
-        <div class="stat-label">עמידה בתקני בטיחות</div>
-      </div>
-    </div>
-  </div>
-
-  <!-- 4 Core Pillars -->
-  <section id="services">
-    <div class="container">
-      <div class="section-head reveal">
-        <span class="section-kicker">תחומי הפעילות שלנו</span>
-        <h3>ארבעה עמודי תווך תחת קורת גג אחת</h3>
-        <p>מבנה ברור ומסודר בסגנון חברות הביצוע המובילות — כל תחום עם צוות ייעודי, פיקוח ותכנון מוקדם.</p>
-      </div>
-      <div class="pillars-grid">
-        <div class="pillar-card reveal">
-          <span class="pillar-num">01 / CONSTRUCTION</span>
-          <h4>בניה</h4>
-          <p>בניית שלד וגמר למגורים, מבני ציבור ומסחר עם ניהול אתר קפדני ואיכות חומרים גבוהה.</p>
-          <a href="#contact" class="pillar-link">לפרטים וייעוץ ←</a>
-        </div>
-        <div class="pillar-card reveal">
-          <span class="pillar-num">02 / RESTORATION</span>
-          <h4>שיקום מבנים</h4>
-          <p>טיפול במבנים מסוכנים, שיקום בטון וברזל, חיזוקים מבניים, איטום וחידוש חזיתות.</p>
-          <a href="#contact" class="pillar-link">לפרטים וייעוץ ←</a>
-        </div>
-        <div class="pillar-card reveal">
-          <span class="pillar-num">03 / RENOVATION</span>
-          <h4>שיפוצים וגמר</h4>
-          <p>שיפוצים מקיפים לדירות, משרדים וחללים מסחריים עד מפתח, ברמת גימור מוקפדת.</p>
-          <a href="#contact" class="pillar-link">לפרטים וייעוץ ←</a>
-        </div>
-        <div class="pillar-card reveal">
-          <span class="pillar-num">04 / DEVELOPMENT</span>
-          <h4>יזמות</h4>
-          <p>ייזום, תכנון והשבחת נכסים ופרויקטים משלב הרעיון והרישוי ועד למסירה.</p>
-          <a href="#contact" class="pillar-link">לפרטים וייעוץ ←</a>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Interactive Before & After Section -->
-  <section class="section-alt" id="before-after">
-    <div class="container ba-wrapper">
-      <div class="reveal">
-        <span class="section-kicker">הוכחה ויזואלית בשטח</span>
-        <h3>גרור וראה את ההבדל: לפני ואחרי שיקום</h3>
-        <p style="color:var(--text-muted); margin-bottom:20px;">
-          רכיב אינטראקטיבי שהופך את תיק העבודות של שיקום המבנים והשיפוצים להוכחה מיידית בעיניים של הלקוח.
-        </p>
-        <a href="#contact" class="btn btn-primary">בקשת סקר מבנה והצעת מחיר ←</a>
-      </div>
-      <div class="ba-container reveal" id="baContainer" role="slider" tabindex="0" aria-label="סליידר השוואה לפני ואחרי שיפוץ — השתמש בחיצי ימין ושמאל להזזה" aria-valuemin="5" aria-valuemax="95" aria-valuenow="50">
-        <div class="ba-layer ba-after">
-          <span class="ba-badge">אחרי — חלל בית משופץ ברמת גמר פרימיום</span>
-        </div>
-        <div class="ba-layer ba-before" id="baBefore">
-          <span class="ba-badge">לפני — שלד חשוף ותשתיות בשיפוץ</span>
-        </div>
-        <div class="ba-handle" id="baHandle" aria-hidden="true">
-          <div class="ba-knob">↔</div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Filterable Projects Section (Walsh Style) -->
-  <section id="projects">
-    <div class="container">
-      <div class="section-head reveal">
-        <span class="section-kicker">תיק פרויקטים מהשטח</span>
-        <h3>פרויקטים נבחרים ברחבי הארץ</h3>
-        <p>סינון מהיר לפי תחום התמחות — בניה, שיקום מבנים ושיפוצי פנים בביצוע הצוות שלנו.</p>
-      </div>
-      <div class="filter-bar" role="group" aria-label="סינון פרויקטים לפי תחום">
-        <button type="button" class="filter-btn active" data-filter="all" aria-pressed="true">הכל</button>
-        <button type="button" class="filter-btn" data-filter="בניה" aria-pressed="false">בניה</button>
-        <button type="button" class="filter-btn" data-filter="שיקום" aria-pressed="false">שיקום מבנים</button>
-        <button type="button" class="filter-btn" data-filter="שיפוצים" aria-pressed="false">שיפוצים</button>
-        <button type="button" class="filter-btn" data-filter="יזמות" aria-pressed="false">יזמות</button>
-      </div>
-      <div class="projects-grid">
-        <div class="project-card reveal" data-cat="שיקום">
-          <div class="project-thumb" style="background-image: url('assets/project-team-shikum.jpg');"><span class="project-tag">שיקום מבנים</span></div>
-          <div class="project-body">
-            <h4>שיקום חזיתות וחיזוק בטון — מרכז הארץ</h4>
-            <p>הסרת צו מבנה מסוכן, שיקום עמודים ואיטום מעטפת מלא.</p>
+    <!-- Hero Section -->
+    <section class="hero" id="top">
+      <div class="hero-grid-bg"></div>
+      <div class="hero-glow"></div>
+      <div class="container hero-content">
+        <div>
+          <div class="motto-pill">AMAT VICTORIA CURAM • מצוינות בביצוע</div>
+          <h2>בונים, משקמים ויזמים <span>בסטנדרט מקצועי</span> ללא פשרות</h2>
+          <p>
+            א.מ בניה בישראל מובילה פרויקטים של בניה חדשה, שיקום מבנים מורכב, שיפוצים ברמת גמר גבוהה ויזמות נדל"ן — עם
+            דיוק, בטיחות ועמידה מוחלטת בלוחות זמנים.
+          </p>
+          <div class="hero-actions">
+            <a href="#contact" class="btn btn-primary">תיאום פגישה באתר ←</a>
+            <a href="#projects" class="btn btn-outline">צפייה בפרויקטים</a>
           </div>
         </div>
-        <div class="project-card reveal" data-cat="בניה">
-          <div class="project-thumb" style="background-image: url('assets/project-team-bniya.jpg');"><span class="project-tag">בניה</span></div>
-          <div class="project-body">
-            <h4>בניית מבנה מגורים מרובה קומות</h4>
-            <p>ביצוע שלד, מערכות וגמר מלא בעמידה מלאה בלוחות זמנים.</p>
-          </div>
-        </div>
-        <div class="project-card reveal" data-cat="שיפוצים">
-          <div class="project-thumb" style="background-image: url('assets/project-team-shiputzim.jpg');"><span class="project-tag">שיפוצים</span></div>
-          <div class="project-body">
-            <h4>שיפוץ מקיף ועבודות גמר — מתחם מגורים</h4>
-            <p>תכנון מחדש, תשתיות, גבס, תאורת לד נסתרת וחיפויים ברמת פרימיום.</p>
+        <div class="hero-card">
+          <img src="assets/logo-full.png" alt="א.מ בניה בישראל - לוגו רשמי" />
+          <div class="hero-card-meta">
+            <strong>בניה • שיקום • שיפוצים • יזמות</strong>
+            שקיפות מלאה, עבודה מסודרת לפי תוכניות ופיקוח צמוד בשטח.
           </div>
         </div>
       </div>
+    </section>
+
+    <!-- Animated Stats Strip -->
+    <div class="stats-strip" id="about">
+      <div class="container stats-grid">
+        <div class="stat-item">
+          <div class="stat-num" data-target="15">0+</div>
+          <div class="stat-label">שנות ניסיון בשטח</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-num" data-target="120">0+</div>
+          <div class="stat-label">פרויקטים שהושלמו</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-num" data-target="45000">0</div>
+          <div class="stat-label">מ"ר בניה ושיקום</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-num" data-target="100">0%</div>
+          <div class="stat-label">עמידה בתקני בטיחות</div>
+        </div>
+      </div>
     </div>
-  </section>
+
+    <!-- 4 Core Pillars -->
+    <section id="services">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="section-kicker">תחומי הפעילות שלנו</span>
+          <h3>ארבעה עמודי תווך תחת קורת גג אחת</h3>
+          <p>מבנה ברור ומסודר בסגנון חברות הביצוע המובילות — כל תחום עם צוות ייעודי, פיקוח ותכנון מוקדם.</p>
+        </div>
+        <div class="pillars-grid">
+          <div class="pillar-card reveal">
+            <span class="pillar-num">01 / CONSTRUCTION</span>
+            <h4>בניה</h4>
+            <p>בניית שלד וגמר למגורים, מבני ציבור ומסחר עם ניהול אתר קפדני ואיכות חומרים גבוהה.</p>
+            <a href="#contact" class="pillar-link">לפרטים וייעוץ ←</a>
+          </div>
+          <div class="pillar-card reveal">
+            <span class="pillar-num">02 / RESTORATION</span>
+            <h4>שיקום מבנים</h4>
+            <p>טיפול במבנים מסוכנים, שיקום בטון וברזל, חיזוקים מבניים, איטום וחידוש חזיתות.</p>
+            <a href="#contact" class="pillar-link">לפרטים וייעוץ ←</a>
+          </div>
+          <div class="pillar-card reveal">
+            <span class="pillar-num">03 / RENOVATION</span>
+            <h4>שיפוצים וגמר</h4>
+            <p>שיפוצים מקיפים לדירות, משרדים וחללים מסחריים עד מפתח, ברמת גימור מוקפדת.</p>
+            <a href="#contact" class="pillar-link">לפרטים וייעוץ ←</a>
+          </div>
+          <div class="pillar-card reveal">
+            <span class="pillar-num">04 / DEVELOPMENT</span>
+            <h4>יזמות</h4>
+            <p>ייזום, תכנון והשבחת נכסים ופרויקטים משלב הרעיון והרישוי ועד למסירה.</p>
+            <a href="#contact" class="pillar-link">לפרטים וייעוץ ←</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Interactive Before & After Section -->
+    <section class="section-alt" id="before-after">
+      <div class="container ba-wrapper">
+        <div class="reveal">
+          <span class="section-kicker">הוכחה ויזואלית בשטח</span>
+          <h3>גרור וראה את ההבדל: לפני ואחרי שיקום</h3>
+          <p style="color:var(--text-muted); margin-bottom:20px;">
+            רכיב אינטראקטיבי שהופך את תיק העבודות של שיקום המבנים והשיפוצים להוכחה מיידית בעיניים של הלקוח.
+          </p>
+          <a href="#contact" class="btn btn-primary">בקשת סקר מבנה והצעת מחיר ←</a>
+        </div>
+        <div class="ba-container reveal" id="baContainer" role="slider" tabindex="0"
+          aria-label="סליידר השוואה לפני ואחרי שיפוץ — השתמש בחיצי ימין ושמאל להזזה" aria-valuemin="5"
+          aria-valuemax="95" aria-valuenow="50">
+          <div class="ba-layer ba-after">
+            <span class="ba-badge">אחרי — חלל בית משופץ ברמת גמר פרימיום</span>
+          </div>
+          <div class="ba-layer ba-before" id="baBefore">
+            <span class="ba-badge">לפני — שלד חשוף ותשתיות בשיפוץ</span>
+          </div>
+          <div class="ba-handle" id="baHandle" aria-hidden="true">
+            <div class="ba-knob">↔</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Filterable Projects Section (Walsh Style) -->
+    <section id="projects">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="section-kicker">תיק פרויקטים מהשטח</span>
+          <h3>פרויקטים נבחרים ברחבי הארץ</h3>
+          <p>סינון מהיר לפי תחום התמחות — בניה, שיקום מבנים ושיפוצי פנים בביצוע הצוות שלנו.</p>
+        </div>
+        <div class="filter-bar" role="group" aria-label="סינון פרויקטים לפי תחום">
+          <button type="button" class="filter-btn active" data-filter="all" aria-pressed="true">הכל</button>
+          <button type="button" class="filter-btn" data-filter="בניה" aria-pressed="false">בניה</button>
+          <button type="button" class="filter-btn" data-filter="שיקום" aria-pressed="false">שיקום מבנים</button>
+          <button type="button" class="filter-btn" data-filter="שיפוצים" aria-pressed="false">שיפוצים</button>
+          <button type="button" class="filter-btn" data-filter="יזמות" aria-pressed="false">יזמות</button>
+        </div>
+        <div class="projects-grid">
+          <div class="project-card reveal" data-cat="שיקום">
+            <div class="project-thumb" style="background-image: url('assets/project-team-shikum.jpg');"><span
+                class="project-tag">שיקום מבנים</span></div>
+            <div class="project-body">
+              <h4>שיקום חזיתות וחיזוק בטון — מרכז הארץ</h4>
+              <p>הסרת צו מבנה מסוכן, שיקום עמודים ואיטום מעטפת מלא.</p>
+            </div>
+          </div>
+          <div class="project-card reveal" data-cat="בניה">
+            <div class="project-thumb" style="background-image: url('assets/project-team-bniya.jpg');"><span
+                class="project-tag">בניה</span></div>
+            <div class="project-body">
+              <h4>בניית מבנה מגורים מרובה קומות</h4>
+              <p>ביצוע שלד, מערכות וגמר מלא בעמידה מלאה בלוחות זמנים.</p>
+            </div>
+          </div>
+          <div class="project-card reveal" data-cat="שיפוצים">
+            <div class="project-thumb" style="background-image: url('assets/project-team-shiputzim.jpg');"><span
+                class="project-tag">שיפוצים</span></div>
+            <div class="project-body">
+              <h4>שיפוץ מקיף ועבודות גמר — מתחם מגורים</h4>
+              <p>תכנון מחדש, תשתיות, גבס, תאורת לד נסתרת וחיפויים ברמת פרימיום.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
 
   <!-- Interactive Partners Section (Igor Red vs Aviran Blue) -->
   <section class="section-alt" id="partners">
@@ -1636,12 +1699,17 @@
           <button type="button" class="partner-tab-btn is-aviran" data-partner="aviran" aria-pressed="false">אבירן (כחול)</button>
         </div>
 
+        <div class="partners-smith-banner">
+          <img src="assets/partners-smith.jpg" alt="איגור גורלקין ואבירן לב — עומדים גב אל גב בסגנון משפחת סמית" />
+          <div class="smith-dim-left" id="smithDimLeft"></div>
+          <div class="smith-dim-right" id="smithDimRight"></div>
+        </div>
+
         <div class="partners-stage" id="partnersStage">
           <!-- Right Side (RTL first): Igor - Red -->
           <div class="partner-pane partner-igor" id="paneIgor">
             <div class="partner-inner">
               <div class="partner-top">
-                <img src="assets/partner-igor.jpg" alt="איגור גורלקין — שותף ומנהל פרויקטים" class="partner-avatar" />
                 <div>
                   <span class="partner-role">מייסד ושותף • ניהול, אסטרטגיה ושיווק</span>
                   <h4>איגור גורלקין</h4>
@@ -1662,7 +1730,6 @@
           <div class="partner-pane partner-aviran" id="paneAviran">
             <div class="partner-inner">
               <div class="partner-top">
-                <img src="assets/partner-aviran.jpg" alt="אבירן לב — שותף ומנהל ביצוע בשטח" class="partner-avatar" />
                 <div>
                   <span class="partner-role">שותף ומנהל ביצוע • שטח, שיקום וגמר</span>
                   <h4>אבירן לב</h4>
@@ -1683,46 +1750,51 @@
     </div>
   </section>
 
-  <!-- Contact Section -->
-  <section id="contact">
-    <div class="container">
-      <div class="contact-box reveal">
-        <div>
-          <span class="section-kicker" style="color:var(--secondary)">יוצאים לדרך</span>
-          <h3 style="font-size:32px; margin-bottom:14px;">מתכננים בניה, שיפוץ או שיקום מבנה?</h3>
-          <p style="color:var(--text-on-dark-muted); margin-bottom:24px;">
-            השאירו פרטים ונחזור אליכם לתיאום סיור מקצועי בשטח והצעת מחיר מסודרת.
-          </p>
-          <p style="font-weight:700; color:var(--secondary);">Amat Victoria Curam — א.מ בניה בישראל</p>
+    <!-- Contact Section -->
+    <section id="contact">
+      <div class="container">
+        <div class="contact-box reveal">
+          <div>
+            <span class="section-kicker" style="color:var(--secondary)">יוצאים לדרך</span>
+            <h3 style="font-size:32px; margin-bottom:14px;">מתכננים בניה, שיפוץ או שיקום מבנה?</h3>
+            <p style="color:var(--text-on-dark-muted); margin-bottom:24px;">
+              השאירו פרטים ונחזור אליכם לתיאום סיור מקצועי בשטח והצעת מחיר מסודרת.
+            </p>
+            <p style="font-weight:700; color:var(--secondary);">Amat Victoria Curam — א.מ בניה בישראל</p>
+          </div>
+          <form class="contact-form" id="contactForm">
+            <input type="text" aria-label="שם מלא" placeholder="שם מלא *" required />
+            <input type="tel" dir="rtl" aria-label="טלפון לחזרה" placeholder="טלפון לחזרה *" required />
+            <select aria-label="בחירת תחום פרויקט" required>
+              <option value="">בחר תחום פרויקט...</option>
+              <option>בניה</option>
+              <option>שיקום מבנים</option>
+              <option>שיפוצים וגמר</option>
+              <option>יזמות</option>
+            </select>
+            <textarea rows="3" aria-label="תיאור הפרויקט והמיקום"
+              placeholder="ספר לנו בקצרה על הפרויקט והמיקום..."></textarea>
+            <button type="submit" class="btn btn-primary">שליחת פנייה ←</button>
+            <div class="form-msg" id="formMsg" role="status" aria-live="polite">תודה! הפנייה נקלטה במוקאפ בהצלחה — בשלב
+              הבנייה נחבר אותה ישירות לוואטסאפ
+              ולמייל שלך.</div>
+          </form>
         </div>
-        <form class="contact-form" id="contactForm">
-          <input type="text" aria-label="שם מלא" placeholder="שם מלא *" required />
-          <input type="tel" dir="rtl" aria-label="טלפון לחזרה" placeholder="טלפון לחזרה *" required />
-          <select aria-label="בחירת תחום פרויקט" required>
-            <option value="">בחר תחום פרויקט...</option>
-            <option>בניה</option>
-            <option>שיקום מבנים</option>
-            <option>שיפוצים וגמר</option>
-            <option>יזמות</option>
-          </select>
-          <textarea rows="3" aria-label="תיאור הפרויקט והמיקום" placeholder="ספר לנו בקצרה על הפרויקט והמיקום..."></textarea>
-          <button type="submit" class="btn btn-primary">שליחת פנייה ←</button>
-          <div class="form-msg" id="formMsg" role="status" aria-live="polite">תודה! הפנייה נקלטה במוקאפ בהצלחה — בשלב הבנייה נחבר אותה ישירות לוואטסאפ
-            ולמייל שלך.</div>
-        </form>
       </div>
-    </div>
-  </section>
+    </section>
   </main>
 
   <footer>
     <div class="container">
-      <div style="margin-bottom:8px;">© 2026 א.מ בניה בישראל — בניה • שיקום • שיפוצים • יזמות | Amat Victoria Curam</div>
-      <div><a href="accessibility.html" style="color:#38BDF8; font-weight:700; text-decoration:underline;">הצהרת נגישות (תקן ישראלי 5568 / WCAG 2.1 AA)</a></div>
+      <div style="margin-bottom:8px;">© 2026 א.מ בניה בישראל — בניה • שיקום • שיפוצים • יזמות | Amat Victoria Curam
+      </div>
+      <div><a href="accessibility.html" style="color:#38BDF8; font-weight:700; text-decoration:underline;">הצהרת נגישות
+          (תקן ישראלי 5568 / WCAG 2.1 AA)</a></div>
     </div>
   </footer>
 
-  <button type="button" class="a11y-fab" id="a11yFab" aria-label="פתיחת תפריט נגישות" aria-expanded="false" aria-controls="a11yPanel" title="תפריט נגישות">♿</button>
+  <button type="button" class="a11y-fab" id="a11yFab" aria-label="פתיחת תפריט נגישות" aria-expanded="false"
+    aria-controls="a11yPanel" title="תפריט נגישות">♿</button>
   <div class="a11y-panel" id="a11yPanel" role="dialog" aria-label="אפשרויות נגישות">
     <div class="a11y-panel-head">
       <h3>תפריט נגישות</h3>
@@ -1880,6 +1952,8 @@
     const partnersRange = document.getElementById('partnersRange');
     const paneIgor = document.getElementById('paneIgor');
     const paneAviran = document.getElementById('paneAviran');
+    const smithDimLeft = document.getElementById('smithDimLeft');
+    const smithDimRight = document.getElementById('smithDimRight');
     const partnerBtns = document.querySelectorAll('.partner-tab-btn');
 
     function setPartnersSplit(val) {
@@ -1890,15 +1964,21 @@
         paneIgor.style.flexBasis = '100%';
         paneIgor.classList.remove('partner-collapsed');
         paneAviran.classList.add('partner-collapsed');
+        if (smithDimLeft) smithDimLeft.style.opacity = '1';
+        if (smithDimRight) smithDimRight.style.opacity = '0';
       } else if (v <= 15) {
         paneAviran.style.flexBasis = '100%';
         paneAviran.classList.remove('partner-collapsed');
         paneIgor.classList.add('partner-collapsed');
+        if (smithDimLeft) smithDimLeft.style.opacity = '0';
+        if (smithDimRight) smithDimRight.style.opacity = '1';
       } else {
         paneIgor.classList.remove('partner-collapsed');
         paneAviran.classList.remove('partner-collapsed');
         paneIgor.style.flexBasis = `${v}%`;
         paneAviran.style.flexBasis = `${100 - v}%`;
+        if (smithDimLeft) smithDimLeft.style.opacity = v > 55 ? String((v - 55) / 40) : '0';
+        if (smithDimRight) smithDimRight.style.opacity = v < 45 ? String((45 - v) / 40) : '0';
       }
       partnerBtns.forEach(b => {
         const mode = b.getAttribute('data-partner');
