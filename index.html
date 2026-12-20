@@ -1000,6 +1000,239 @@
       }
     }
 
+    /* Partners Interactive Red/Blue Split & Switch Card */
+    .partners-box {
+      border-radius: 16px;
+      overflow: hidden;
+      border: 2px solid var(--border-color);
+      box-shadow: 0 20px 50px rgba(15, 23, 42, 0.16);
+      background: #0F172A;
+    }
+
+    .partners-switch-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 16px 24px;
+      background: #0F172A;
+      color: #FFFFFF;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+      flex-wrap: wrap;
+    }
+
+    .partner-tab-btn {
+      background: rgba(255, 255, 255, 0.08);
+      color: #F8FAFC;
+      border: 1.5px solid rgba(255, 255, 255, 0.22);
+      padding: 9px 18px;
+      border-radius: 999px;
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 800;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      min-height: 42px;
+    }
+
+    .partner-tab-btn.is-igor.active {
+      background: #B91C1C;
+      border-color: #FCA5A5;
+      box-shadow: 0 0 18px rgba(239, 68, 68, 0.45);
+    }
+
+    .partner-tab-btn.is-both.active {
+      background: linear-gradient(135deg, #B91C1C, #1D4ED8);
+      border-color: #FFFFFF;
+    }
+
+    .partner-tab-btn.is-aviran.active {
+      background: #1D4ED8;
+      border-color: #93C5FD;
+      box-shadow: 0 0 18px rgba(59, 130, 246, 0.45);
+    }
+
+    .partners-range-wrap {
+      flex: 1;
+      min-width: 180px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .partners-range {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 100%;
+      height: 12px;
+      border-radius: 999px;
+      background: linear-gradient(to left, #DC2626 0%, #334155 50%, #2563EB 100%);
+      outline: none;
+      cursor: pointer;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+    }
+
+    .partners-range::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: #FFFFFF;
+      border: 3px solid #F59E0B;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.45);
+      cursor: grab;
+    }
+
+    .partners-range::-moz-range-thumb {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: #FFFFFF;
+      border: 3px solid #F59E0B;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.45);
+      cursor: grab;
+    }
+
+    .partners-stage {
+      display: flex;
+      width: 100%;
+      min-height: 430px;
+      direction: rtl;
+    }
+
+    .partner-pane {
+      overflow: hidden;
+      transition: flex-basis 0.28s ease, opacity 0.25s ease, padding 0.28s ease;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #FFFFFF;
+      position: relative;
+    }
+
+    .partner-igor {
+      flex: 0 0 50%;
+      background: linear-gradient(145deg, #7F1D1D 0%, #B91C1C 55%, #450A0A 100%);
+      border-left: 2px solid rgba(255, 255, 255, 0.2);
+    }
+
+    .partner-aviran {
+      flex: 0 0 50%;
+      background: linear-gradient(145deg, #1E3A8A 0%, #1D4ED8 55%, #0F172A 100%);
+    }
+
+    .partner-inner {
+      width: 100%;
+      max-width: 520px;
+      padding: 34px 28px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .partner-top {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .partner-avatar {
+      width: 96px;
+      height: 96px;
+      border-radius: 14px;
+      object-fit: cover;
+      object-position: center top;
+      border: 3px solid rgba(255, 255, 255, 0.85);
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.38);
+      flex-shrink: 0;
+    }
+
+    .partner-role {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 800;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.16);
+      border: 1px solid rgba(255, 255, 255, 0.32);
+      margin-bottom: 6px;
+    }
+
+    .partner-top h4 {
+      font-family: 'Rubik', 'Heebo', sans-serif;
+      font-size: 24px;
+      font-weight: 800;
+      line-height: 1.15;
+    }
+
+    .partner-cv {
+      list-style: none;
+      display: grid;
+      gap: 8px;
+      font-size: 14.5px;
+      line-height: 1.55;
+      color: rgba(255, 255, 255, 0.94);
+    }
+
+    .partner-cv li {
+      padding-right: 18px;
+      position: relative;
+    }
+
+    .partner-cv li::before {
+      content: "▪";
+      position: absolute;
+      right: 0;
+      color: #FCD34D;
+    }
+
+    .partner-collapsed {
+      flex-basis: 0% !important;
+      padding: 0 !important;
+      opacity: 0;
+      pointer-events: none;
+      border: none !important;
+    }
+
+    @media (max-width: 780px) {
+      .partners-switch-bar {
+        padding: 14px 16px;
+        gap: 10px;
+      }
+
+      .partners-range-wrap {
+        order: 3;
+        flex: 1 0 100%;
+      }
+
+      .partners-stage {
+        flex-direction: column;
+        min-height: auto;
+      }
+
+      .partner-igor,
+      .partner-aviran {
+        flex: 1 1 auto !important;
+        width: 100%;
+        border-left: none;
+        border-bottom: 2px solid rgba(255, 255, 255, 0.2);
+      }
+
+      .partner-collapsed {
+        display: none !important;
+      }
+
+      .partner-inner {
+        padding: 24px 18px;
+      }
+
+      .partner-avatar {
+        width: 78px;
+        height: 78px;
+      }
+    }
+
     footer {
       background: var(--bg-dark);
       color: var(--text-on-dark-muted);
@@ -1223,6 +1456,7 @@
         <a href="#services">תחומי פעילות</a>
         <a href="#before-after">לפני ואחרי</a>
         <a href="#projects">פרויקטים</a>
+        <a href="#partners">השותפים</a>
         <a href="#contact">צור קשר</a>
       </nav>
       <a href="#contact" class="btn btn-primary">קבלת הצעת מחיר ←</a>
@@ -1377,6 +1611,72 @@
           <div class="project-body">
             <h4>שיפוץ מקיף ועבודות גמר — מתחם מגורים</h4>
             <p>תכנון מחדש, תשתיות, גבס, תאורת לד נסתרת וחיפויים ברמת פרימיום.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Interactive Partners Section (Igor Red vs Aviran Blue) -->
+  <section class="section-alt" id="partners">
+    <div class="container">
+      <div class="section-head reveal">
+        <span class="section-kicker">האנשים מאחורי הביצוע</span>
+        <h3>הכירו את השותפים — איגור ואבירן</h3>
+        <p>הזיזו את המתג מימין לשמאל כדי לעבור בין הצד האדום של איגור לצד הכחול של אבירן, או להציג את שנינו יחד.</p>
+      </div>
+
+      <div class="partners-box reveal">
+        <div class="partners-switch-bar">
+          <button type="button" class="partner-tab-btn is-igor" data-partner="igor" aria-pressed="false">איגור (אדום)</button>
+          <div class="partners-range-wrap">
+            <input type="range" id="partnersRange" class="partners-range" min="0" max="100" value="50" aria-label="מתג מעבר בין איגור לאבירן" />
+          </div>
+          <button type="button" class="partner-tab-btn is-both active" data-partner="both" aria-pressed="true">50 / 50</button>
+          <button type="button" class="partner-tab-btn is-aviran" data-partner="aviran" aria-pressed="false">אבירן (כחול)</button>
+        </div>
+
+        <div class="partners-stage" id="partnersStage">
+          <!-- Right Side (RTL first): Igor - Red -->
+          <div class="partner-pane partner-igor" id="paneIgor">
+            <div class="partner-inner">
+              <div class="partner-top">
+                <img src="assets/partner-igor.jpg" alt="איגור גורלקין — שותף ומנהל פרויקטים" class="partner-avatar" />
+                <div>
+                  <span class="partner-role">מייסד ושותף • ניהול, אסטרטגיה ושיווק</span>
+                  <h4>איגור גורלקין</h4>
+                </div>
+              </div>
+              <p style="font-size:15px; color:rgba(255,255,255,0.92);">
+                מוביל את הצד העסקי, תכנון העבודה, השקיפות מול הלקוח והמערכות הדיגיטליות של א.מ בניה בישראל.
+              </p>
+              <ul class="partner-cv">
+                <li><strong>ניסיון:</strong> מעל 17 שנה בניהול, שיווק דיגיטלי, אוטומציה ומערכות CRM מתקדמות.</li>
+                <li><strong>תפקיד בפרויקט:</strong> בניית הצעות מחיר מסודרות, לוחות זמנים, בקרת איכות וליווי לקוח.</li>
+                <li><strong>הבטחה אישית:</strong> אפס הפתעות, תקשורת ישירה ושקיפות מלאה מהפגישה הראשונה ועד המסירה.</li>
+              </ul>
+            </div>
+          </div>
+
+          <!-- Left Side (RTL second): Aviran - Blue -->
+          <div class="partner-pane partner-aviran" id="paneAviran">
+            <div class="partner-inner">
+              <div class="partner-top">
+                <img src="assets/partner-aviran.jpg" alt="אבירן לב — שותף ומנהל ביצוע בשטח" class="partner-avatar" />
+                <div>
+                  <span class="partner-role">שותף ומנהל ביצוע • שטח, שיקום וגמר</span>
+                  <h4>אבירן לב</h4>
+                </div>
+              </div>
+              <p style="font-size:15px; color:rgba(255,255,255,0.92);">
+                מוביל את עבודות השטח, השיקום והשיפוצים בפועל — עם ידיים מקצועיות, דיוק ופתרון כל אתגר באתר.
+              </p>
+              <ul class="partner-cv">
+                <li><strong>התמחות:</strong> שיקום מבנים, שיפוצי פנים, גבס, תשתיות, הנדימן מתקדם וגמר ברמה גבוהה.</li>
+                <li><strong>תפקיד בפרויקט:</strong> פיקוח צמוד בשטח, ניהול צוותים, בטיחות וביצוע לפי תוכניות.</li>
+                <li><strong>הבטחה אישית:</strong> עבודה נקייה, מדויקת ובטוחה כאילו זה הבית שלנו.</li>
+              </ul>
+            </div>
           </div>
         </div>
       </div>
@@ -1575,6 +1875,50 @@
         }
       });
     });
+
+    // 8. Partners Red/Blue Switch (Igor vs Aviran)
+    const partnersRange = document.getElementById('partnersRange');
+    const paneIgor = document.getElementById('paneIgor');
+    const paneAviran = document.getElementById('paneAviran');
+    const partnerBtns = document.querySelectorAll('.partner-tab-btn');
+
+    function setPartnersSplit(val) {
+      const v = Math.max(0, Math.min(100, Number(val)));
+      partnersRange.value = v;
+      // RTL: 100 = Igor (Right, Red) full, 0 = Aviran (Left, Blue) full, 50 = 50/50
+      if (v >= 85) {
+        paneIgor.style.flexBasis = '100%';
+        paneIgor.classList.remove('partner-collapsed');
+        paneAviran.classList.add('partner-collapsed');
+      } else if (v <= 15) {
+        paneAviran.style.flexBasis = '100%';
+        paneAviran.classList.remove('partner-collapsed');
+        paneIgor.classList.add('partner-collapsed');
+      } else {
+        paneIgor.classList.remove('partner-collapsed');
+        paneAviran.classList.remove('partner-collapsed');
+        paneIgor.style.flexBasis = `${v}%`;
+        paneAviran.style.flexBasis = `${100 - v}%`;
+      }
+      partnerBtns.forEach(b => {
+        const mode = b.getAttribute('data-partner');
+        const active = (mode === 'igor' && v >= 85) || (mode === 'aviran' && v <= 15) || (mode === 'both' && v > 15 && v < 85);
+        b.classList.toggle('active', active);
+        b.setAttribute('aria-pressed', active ? 'true' : 'false');
+      });
+    }
+
+    if (partnersRange) {
+      partnersRange.addEventListener('input', (e) => setPartnersSplit(e.target.value));
+      partnerBtns.forEach(btn => {
+        btn.addEventListener('click', () => {
+          const mode = btn.getAttribute('data-partner');
+          if (mode === 'igor') setPartnersSplit(100);
+          else if (mode === 'aviran') setPartnersSplit(0);
+          else setPartnersSplit(50);
+        });
+      });
+    }
   </script>
 </body>
 
