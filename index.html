@@ -1057,211 +1057,98 @@
       }
     }
 
-    /* Partners Interactive Red/Blue Split & Switch Card */
-    .partners-box {
-      border-radius: 16px;
+    /* Partners Golden Curtain Reveal (Mockup B) */
+    .curtain-box {
+      position: relative;
+      height: 430px;
+      border-radius: 18px;
       overflow: hidden;
       border: 2px solid var(--border-color);
-      box-shadow: 0 20px 50px rgba(15, 23, 42, 0.16);
+      box-shadow: 0 20px 50px rgba(15, 23, 42, 0.22);
+      user-select: none;
+      touch-action: none;
+      cursor: ew-resize;
       background: #0F172A;
-      max-width: 100%;
-      margin: 0 auto;
-      transition: max-width 0.3s ease;
     }
 
-    .partners-box.is-single {
-      max-width: 780px;
-    }
-
-    .partners-box.is-single .partners-stage {
-      min-height: 250px;
-      max-height: 300px;
-    }
-
-    .partners-box.is-single .partner-photo-col {
-      flex: 0 0 240px;
-    }
-
-    .partners-box.is-single .partner-inner {
-      padding: 20px 22px;
-      gap: 8px;
-    }
-
-    .partners-switch-bar {
-      display: flex;
+    .curtain-pane {
+      position: absolute;
+      inset: 0;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
       align-items: center;
-      justify-content: space-between;
-      gap: 16px;
-      padding: 16px 24px;
-      background: #0F172A;
       color: #FFFFFF;
-      border-bottom: 1px solid rgba(255, 255, 255, 0.14);
-      flex-wrap: wrap;
     }
 
-    .partner-tab-btn {
-      background: rgba(255, 255, 255, 0.08);
-      color: #F8FAFC;
-      border: 1.5px solid rgba(255, 255, 255, 0.22);
-      padding: 9px 18px;
-      border-radius: 999px;
-      font-family: inherit;
-      font-size: 14px;
-      font-weight: 800;
-      cursor: pointer;
-      transition: all 0.2s ease;
-      min-height: 42px;
-    }
-
-    .partner-tab-btn.is-igor.active {
-      background: #B91C1C;
-      border-color: #FCA5A5;
-      box-shadow: 0 0 18px rgba(239, 68, 68, 0.45);
-    }
-
-    .partner-tab-btn.is-both.active {
-      background: linear-gradient(135deg, #B91C1C, #1D4ED8);
-      border-color: #FFFFFF;
-    }
-
-    .partner-tab-btn.is-aviran.active {
-      background: #1D4ED8;
-      border-color: #93C5FD;
-      box-shadow: 0 0 18px rgba(59, 130, 246, 0.45);
-    }
-
-    .partners-range-wrap {
-      flex: 1;
-      min-width: 180px;
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
-
-    .partners-range {
-      -webkit-appearance: none;
-      appearance: none;
-      width: 100%;
-      height: 12px;
-      border-radius: 999px;
-      background: linear-gradient(to left, #DC2626 0%, #334155 50%, #2563EB 100%);
-      outline: none;
-      cursor: pointer;
-      border: 1px solid rgba(255, 255, 255, 0.25);
-    }
-
-    .partners-range::-webkit-slider-thumb {
-      -webkit-appearance: none;
-      appearance: none;
-      width: 28px;
-      height: 28px;
-      border-radius: 50%;
-      background: #FFFFFF;
-      border: 3px solid #F59E0B;
-      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.45);
-      cursor: grab;
-    }
-
-    .partners-range::-moz-range-thumb {
-      width: 28px;
-      height: 28px;
-      border-radius: 50%;
-      background: #FFFFFF;
-      border: 3px solid #F59E0B;
-      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.45);
-      cursor: grab;
-    }
-
-    .partners-stage {
-      display: flex;
-      width: 100%;
-      min-height: 360px;
-      direction: rtl;
-    }
-
-    .partner-pane {
-      overflow: hidden;
-      transition: flex-basis 0.3s ease, opacity 0.25s ease;
-      display: flex;
-      align-items: stretch;
-      color: #FFFFFF;
-      position: relative;
-    }
-
-    .partner-igor {
-      flex: 0 0 50%;
-      background: #6B1218;
-      border-left: 2px solid rgba(255, 255, 255, 0.25);
-    }
-
-    .partner-aviran {
-      flex: 0 0 50%;
-      background: #132B52;
-    }
-
-    .partner-inner {
-      flex: 1 1 56%;
-      padding: 28px 24px;
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-      gap: 12px;
-      min-width: 0;
-    }
-
-    .partner-photo-col {
-      flex: 0 0 44%;
-      min-width: 180px;
-      position: relative;
-      overflow: hidden;
-    }
-
-    .partner-photo-col img {
+    .curtain-pane img {
       width: 100%;
       height: 100%;
       object-fit: cover;
+      object-position: center 15%;
       display: block;
     }
 
-    .partner-igor .partner-photo-col img {
-      object-position: left 18%;
+    .curtain-pane .curtain-txt {
+      padding: 36px 34px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
     }
 
-    .partner-aviran .partner-photo-col img {
-      object-position: right 18%;
+    .curtain-igor {
+      background: #6B1218;
     }
 
-    .partner-top {
+    .curtain-aviran {
+      background: #132B52;
+      clip-path: inset(0 50% 0 0);
+    }
+
+    .curtain-line {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: 50%;
+      width: 4px;
+      background: #FBBF24;
+      z-index: 10;
+      pointer-events: none;
+      box-shadow: 0 0 14px rgba(251, 191, 36, 0.7);
+    }
+
+    .curtain-knob {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      background: #FBBF24;
+      color: #0F172A;
+      font-weight: 900;
+      font-size: 18px;
       display: flex;
       align-items: center;
-      gap: 16px;
-    }
-
-    .partner-avatar {
-      width: 96px;
-      height: 96px;
-      border-radius: 14px;
-      object-fit: cover;
-      object-position: center top;
-      border: 3px solid rgba(255, 255, 255, 0.85);
-      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.38);
-      flex-shrink: 0;
+      justify-content: center;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.45);
+      border: 3px solid #FFFFFF;
     }
 
     .partner-role {
       display: inline-block;
+      width: fit-content;
       font-size: 12px;
       font-weight: 800;
       padding: 4px 10px;
       border-radius: 999px;
       background: rgba(255, 255, 255, 0.16);
       border: 1px solid rgba(255, 255, 255, 0.32);
-      margin-bottom: 6px;
     }
 
-    .partner-top h4 {
+    .curtain-txt h4 {
       font-family: 'Rubik', 'Heebo', sans-serif;
-      font-size: 24px;
+      font-size: 26px;
       font-weight: 800;
       line-height: 1.15;
     }
@@ -1287,52 +1174,28 @@
       color: #FCD34D;
     }
 
-    .partner-collapsed {
-      flex-basis: 0% !important;
-      padding: 0 !important;
-      opacity: 0;
-      pointer-events: none;
-      border: none !important;
-    }
-
     @media (max-width: 900px) {
-      .partners-switch-bar {
-        padding: 14px 16px;
-        gap: 10px;
+      .curtain-box {
+        height: 520px;
       }
 
-      .partners-range-wrap {
-        order: 3;
-        flex: 1 0 100%;
+      .curtain-pane {
+        grid-template-columns: 1fr;
+        grid-template-rows: 230px 1fr;
       }
 
-      .partners-stage {
-        flex-direction: column;
-        min-height: auto;
+      .curtain-pane .curtain-txt {
+        padding: 18px 18px;
+        gap: 8px;
       }
 
-      .partner-igor,
-      .partner-aviran {
-        flex: 1 1 auto !important;
-        width: 100%;
-        flex-direction: column;
-        border-left: none;
-        border-bottom: 2px solid rgba(255, 255, 255, 0.2);
+      .curtain-txt h4 {
+        font-size: 21px;
       }
 
-      .partner-photo-col {
-        flex: 0 0 auto;
-        width: 100%;
-        height: 280px;
-        order: -1;
-      }
-
-      .partner-collapsed {
-        display: none !important;
-      }
-
-      .partner-inner {
-        padding: 20px 18px;
+      .partner-cv {
+        font-size: 13.5px;
+        gap: 5px;
       }
     }
 
@@ -1997,67 +1860,35 @@
       </div>
     </section>
 
-    <!-- Interactive Partners Section (Igor Red vs Aviran Blue) -->
+    <!-- Interactive Partners Section (Mockup B: Golden Curtain Reveal) -->
     <section class="section-alt" id="partners">
       <div class="container">
         <div class="section-head reveal">
           <span class="section-kicker">האנשים מאחורי הביצוע</span>
           <h3>הכירו את השותפים — איגור ואבירן</h3>
-          <p>הזיזו את המתג מימין לשמאל כדי לעבור בין הצד האדום של איגור לצד הכחול של אבירן, או להציג את שנינו יחד.</p>
+          <p>גררו את הווילון הזהב שמאלה וימינה כדי לחשוף את הכרטיס המלא של איגור (אדום) או אבירן (כחול).</p>
         </div>
 
-        <div class="partners-box reveal">
-          <div class="partners-switch-bar">
-            <button type="button" class="partner-tab-btn is-igor" data-partner="igor" aria-pressed="false">איגור
-              (אדום)</button>
-            <div class="partners-range-wrap">
-              <input type="range" id="partnersRange" class="partners-range" min="0" max="100" value="50"
-                aria-label="מתג מעבר בין איגור לאבירן" />
-            </div>
-            <button type="button" class="partner-tab-btn is-both active" data-partner="both" aria-pressed="true">50 /
-              50</button>
-            <button type="button" class="partner-tab-btn is-aviran" data-partner="aviran" aria-pressed="false">אבירן
-              (כחול)</button>
-          </div>
-
-        <div class="partners-stage" id="partnersStage">
-          <!-- Right Side (RTL first): Igor Text on Right + Igor Photo touching center -->
-          <div class="partner-pane partner-igor" id="paneIgor">
-            <div class="partner-inner">
-              <div class="partner-top">
-                <div>
-                  <span class="partner-role">שותף מייסד • שיפוצים, שיקום וגמר אסתטי</span>
-                  <h4>איגור גור</h4>
-                </div>
-              </div>
-              <p style="font-size:14.5px; color:rgba(255,255,255,0.92);">
-                עוסק בעולמות השיפוצים והגמרים מעל ל־22 שנה, עם דגש על דיוק, שיקום איכותי ורמת גמר גבוהה.
-              </p>
+        <div class="curtain-box reveal" id="curtainBox" role="slider" tabindex="0"
+          aria-label="וילון חשיפה בין איגור גור לאבירן לב — השתמש בחיצי ימין ושמאל" aria-valuemin="8"
+          aria-valuemax="92" aria-valuenow="50">
+          <div class="curtain-pane curtain-igor">
+            <div class="curtain-txt">
+              <span class="partner-role">שותף מייסד • שיפוצים, שיקום וגמר אסתטי</span>
+              <h4>איגור גור</h4>
               <ul class="partner-cv">
                 <li><strong>ניסיון בשטח:</strong> מעל 22 שנות ניסיון מעשי בשיפוצים, שיקום ועבודות גמר.</li>
                 <li><strong>התמחות בעשור האחרון:</strong> עבודה עם חברת הנדסה בתחום בדק הבית ואיתור נזילות.</li>
                 <li><strong>האני מאמין:</strong> אהבה אמיתית לעבודות גמר אסתטיות ואיכות ביצוע ללא פשרות.</li>
               </ul>
-            <div class="partner-photo-col">
-              <img src="assets/smith-igor.jpg?v=3" alt="איגור גור בחולצה כחולה עם סמל א.מ בניה בישראל" loading="lazy" decoding="async" />
             </div>
+            <img src="assets/smith-igor.jpg?v=3" alt="איגור גור בחולצה כחולה על רקע אדום" loading="lazy" decoding="async" />
           </div>
-
-          <!-- Left Side (RTL second): Aviran Photo touching center + Aviran Text on Left -->
-          <div class="partner-pane partner-aviran" id="paneAviran">
-            <div class="partner-photo-col">
-              <img src="assets/smith-aviran.jpg?v=3" alt="אבירן לב בחולצה אדומה וקסדה עם סמל א.מ בניה בישראל" loading="lazy" decoding="async" />
-            </div>
-            <div class="partner-inner">
-              <div class="partner-top">
-                <div>
-                  <span class="partner-role">שותף ומנהל ביצוע • שטח, שיקום וגמר</span>
-                  <h4>אבירן לב</h4>
-                </div>
-              </div>
-              <p style="font-size:14.5px; color:rgba(255,255,255,0.92);">
-                מוביל את עבודות השטח, השיקום והשיפוצים בפועל — עם ידיים מקצועיות, דיוק ופתרון כל אתגר באתר.
-              </p>
+          <div class="curtain-pane curtain-aviran" id="curtainAviran">
+            <img src="assets/smith-aviran.jpg?v=4" alt="אבירן לב בחולצה אדומה על רקע כחול" loading="lazy" decoding="async" />
+            <div class="curtain-txt">
+              <span class="partner-role">שותף ומנהל ביצוע • שטח, שיקום וגמר</span>
+              <h4>אבירן לב</h4>
               <ul class="partner-cv">
                 <li><strong>התמחות:</strong> שיקום מבנים, שיפוצי פנים, גבס, תשתיות, הנדימן מתקדם וגמר ברמה גבוהה.</li>
                 <li><strong>תפקיד בפרויקט:</strong> פיקוח צמוד בשטח, ניהול צוותים, בטיחות וביצוע לפי תוכניות.</li>
@@ -2065,6 +1896,9 @@
               </ul>
             </div>
           </div>
+          <div class="curtain-line" id="curtainLine" aria-hidden="true"><div class="curtain-knob">↔</div></div>
+        </div>
+      </div>
     </section>
 
     <!-- 4-Step Work Process -->
@@ -2366,53 +2200,34 @@
       });
     });
 
-    // 8. Partners Red/Blue Switch (Igor vs Aviran)
-    const partnersRange = document.getElementById('partnersRange');
-    const paneIgor = document.getElementById('paneIgor');
-    const paneAviran = document.getElementById('paneAviran');
-    const smithDimLeft = document.getElementById('smithDimLeft');
-    const smithDimRight = document.getElementById('smithDimRight');
-    const partnersBox = document.querySelector('.partners-box');
-    const partnerBtns = document.querySelectorAll('.partner-tab-btn');
+    // 8. Partners Golden Curtain Reveal (Mockup B)
+    const cBox = document.getElementById('curtainBox');
+    const cAv = document.getElementById('curtainAviran');
+    const cLn = document.getElementById('curtainLine');
+    let cDrag = false;
+    let cPct = 50;
 
-    function setPartnersSplit(val) {
-      const v = Math.max(0, Math.min(100, Number(val)));
-      partnersRange.value = v;
-      // RTL: 100 = Igor (Right, Red) full, 0 = Aviran (Left, Blue) full, 50 = 50/50
-      if (v >= 85) {
-        if (partnersBox) partnersBox.classList.add('is-single');
-        paneIgor.style.flexBasis = '100%';
-        paneIgor.classList.remove('partner-collapsed');
-        paneAviran.classList.add('partner-collapsed');
-      } else if (v <= 15) {
-        if (partnersBox) partnersBox.classList.add('is-single');
-        paneAviran.style.flexBasis = '100%';
-        paneAviran.classList.remove('partner-collapsed');
-        paneIgor.classList.add('partner-collapsed');
-      } else {
-        if (partnersBox) partnersBox.classList.remove('is-single');
-        paneIgor.classList.remove('partner-collapsed');
-        paneAviran.classList.remove('partner-collapsed');
-        paneIgor.style.flexBasis = `${v}%`;
-        paneAviran.style.flexBasis = `${100 - v}%`;
-      }
-      partnerBtns.forEach(b => {
-        const mode = b.getAttribute('data-partner');
-        const active = (mode === 'igor' && v >= 85) || (mode === 'aviran' && v <= 15) || (mode === 'both' && v > 15 && v < 85);
-        b.classList.toggle('active', active);
-        b.setAttribute('aria-pressed', active ? 'true' : 'false');
-      });
+    function setCurtainPct(p) {
+      cPct = Math.max(8, Math.min(92, Math.round(p)));
+      cAv.style.clipPath = `inset(0 ${100 - cPct}% 0 0)`;
+      cLn.style.left = cPct + '%';
+      cBox.setAttribute('aria-valuenow', String(cPct));
     }
 
-    if (partnersRange) {
-      partnersRange.addEventListener('input', (e) => setPartnersSplit(e.target.value));
-      partnerBtns.forEach(btn => {
-        btn.addEventListener('click', () => {
-          const mode = btn.getAttribute('data-partner');
-          if (mode === 'igor') setPartnersSplit(100);
-          else if (mode === 'aviran') setPartnersSplit(0);
-          else setPartnersSplit(50);
-        });
+    if (cBox) {
+      const moveC = (x) => {
+        const r = cBox.getBoundingClientRect();
+        setCurtainPct(((x - r.left) / r.width) * 100);
+      };
+      cBox.addEventListener('mousedown', e => { cDrag = true; moveC(e.clientX); });
+      window.addEventListener('mousemove', e => { if (cDrag) moveC(e.clientX); });
+      window.addEventListener('mouseup', () => cDrag = false);
+      cBox.addEventListener('touchstart', e => { cDrag = true; moveC(e.touches[0].clientX); }, { passive: true });
+      window.addEventListener('touchmove', e => { if (cDrag) moveC(e.touches[0].clientX); }, { passive: true });
+      window.addEventListener('touchend', () => cDrag = false);
+      cBox.addEventListener('keydown', e => {
+        if (e.key === 'ArrowLeft') { e.preventDefault(); setCurtainPct(cPct - 6); }
+        else if (e.key === 'ArrowRight') { e.preventDefault(); setCurtainPct(cPct + 6); }
       });
     }
     // 9. Option 3 Side Dock & Slide-Out Consultation Drawer
