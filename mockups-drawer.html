@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>בחירת מוקאפ — רובריקת תשאול ומגש נפתח | א.מ בניה בישראל</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;600;700;800;900&display=swap" rel="stylesheet" />
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Heebo', system-ui, sans-serif;
+      background: #F1F5F9;
+      color: #0F172A;
+      direction: rtl;
+      min-height: 100vh;
+    }
+    .switcher-bar {
+      position: sticky; top: 0; z-index: 1000;
+      background: #0F172A; color: #fff;
+      padding: 14px 20px;
+      display: flex; align-items: center; justify-content: center; gap: 10px; flex-wrap: wrap;
+      border-bottom: 3px solid #C2410C;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.2);
+    }
+    .switcher-bar h1 { font-size: 15px; font-weight: 800; margin-left: 12px; color: #FBBF24; }
+    .mode-btn {
+      background: rgba(255,255,255,0.1); color: #E2E8F0;
+      border: 1.5px solid rgba(255,255,255,0.22);
+      padding: 8px 16px; border-radius: 999px; font: inherit; font-size: 13.5px; font-weight: 700;
+      cursor: pointer; transition: 0.2s;
+    }
+    .mode-btn.active {
+      background: #C2410C; border-color: #FBBF24; color: #fff;
+      box-shadow: 0 4px 14px rgba(194,65,12,0.45);
+    }
+    .demo-canvas {
+      max-width: 960px; margin: 40px auto; padding: 0 20px;
+    }
+    .demo-hero {
+      background: #1E293B; color: #fff; border-radius: 16px; padding: 48px 36px;
+      text-align: center; box-shadow: 0 14px 34px rgba(15,23,42,0.15);
+    }
+    .demo-hero h2 { font-size: 28px; margin-bottom: 12px; }
+    .demo-hero p { color: #CBD5E1; font-size: 16px; max-width: 600px; margin: 0 auto 20px; }
+    .hint-box {
+      display: inline-block; background: rgba(234,179,8,0.16); border: 1px solid #EAB308;
+      color: #FDE047; padding: 10px 18px; border-radius: 10px; font-weight: 700; font-size: 14px;
+    }
+
+    /* COMMON DRAWER */
+    .drawer-backdrop {
+      position: fixed; inset: 0; background: rgba(15,23,42,0.55);
+      z-index: 9000; opacity: 0; pointer-events: none; transition: opacity 0.25s ease;
+    }
+    .drawer-backdrop.open { opacity: 1; pointer-events: auto; }
+    .drawer {
+      position: fixed; top: 0; bottom: 0; right: 0; z-index: 9001;
+      width: min(94vw, 460px); background: #F8FAFC;
+      box-shadow: -12px 0 40px rgba(0,0,0,0.35);
+      transform: translateX(105%); transition: transform 0.3s cubic-bezier(.22,1,.36,1);
+      display: flex; flex-direction: column;
+    }
+    .drawer.open { transform: translateX(0); }
+    .drawer.glass {
+      background: rgba(248,250,252,0.92);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+    }
+    .drawer-head {
+      background: #1E293B; color: #fff; padding: 16px 20px;
+      display: flex; align-items: center; justify-content: space-between;
+      border-bottom: 3px solid #C2410C;
+    }
+    .drawer-head.partners-split {
+      background: linear-gradient(110deg, #132B52 0%, #132B52 48%, #6B1218 52%, #6B1218 100%);
+      border-bottom-color: #FBBF24;
+    }
+    .drawer-close {
+      background: rgba(255,255,255,0.16); color: #fff; border: none;
+      width: 34px; height: 34px; border-radius: 50%; font-size: 16px; font-weight: 800; cursor: pointer;
+    }
+    .drawer-body { flex: 1; overflow-y: auto; }
+    .drawer-body iframe { width: 100%; height: 100%; min-height: 540px; border: 0; display: block; }
+
+    /* OPTION 1: Architectural Side Tab */
+    .dock-1 {
+      position: fixed; right: 0; top: 50%; transform: translateY(-50%); z-index: 8000;
+      background: #1E293B; color: #fff; border: 2px solid #C2410C; border-right: none;
+      border-radius: 14px 0 0 14px; padding: 18px 12px; cursor: pointer;
+      writing-mode: vertical-rl; text-orientation: mixed;
+      font-family: inherit; font-weight: 800; font-size: 15px; letter-spacing: 0.4px;
+      box-shadow: -6px 8px 24px rgba(0,0,0,0.28);
+      display: flex; align-items: center; gap: 10px;
+    }
+    .dock-1:hover { background: #C2410C; }
+
+    /* OPTION 2: Live Diagnostic Dock */
+    .dock-2 {
+      position: fixed; right: 18px; bottom: 20px; z-index: 8000;
+      width: 248px; background: #1E293B; color: #fff;
+      border: 2px solid #C2410C; border-radius: 16px; padding: 16px;
+      box-shadow: 0 16px 38px rgba(0,0,0,0.35);
+    }
+    .dock-2 .tag { font-size: 11px; font-weight: 800; color: #FBBF24; margin-bottom: 4px; }
+    .dock-2 h3 { font-size: 15.5px; font-weight: 800; margin-bottom: 10px; line-height: 1.3; }
+    .dock-2-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin-bottom: 10px; }
+    .dock-2-mini {
+      background: rgba(255,255,255,0.09); border: 1px solid rgba(255,255,255,0.18);
+      color: #fff; border-radius: 8px; padding: 7px 4px; font: inherit; font-size: 12px; font-weight: 700; cursor: pointer;
+    }
+    .dock-2-mini:hover { background: #C2410C; }
+    .dock-2-cta {
+      width: 100%; background: #C2410C; color: #fff; border: none; border-radius: 10px;
+      padding: 10px; font: inherit; font-size: 13.5px; font-weight: 800; cursor: pointer;
+    }
+
+    /* OPTION 3: Partners Red/Blue Dock */
+    .dock-3 {
+      position: fixed; right: 18px; top: 50%; transform: translateY(-50%); z-index: 8000;
+      background: linear-gradient(160deg, #6B1218 0%, #1E293B 50%, #132B52 100%);
+      color: #fff; border: 2px solid #FBBF24; border-radius: 16px; padding: 14px 16px;
+      width: 170px; text-align: center; cursor: pointer;
+      box-shadow: 0 14px 32px rgba(0,0,0,0.35);
+    }
+    .dock-3 .avatars { display: flex; justify-content: center; gap: 6px; margin-bottom: 8px; }
+    .dock-3 .avatars span {
+      width: 34px; height: 34px; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center;
+      font-weight: 800; font-size: 13px; border: 2px solid #fff;
+    }
+    .dock-3 strong { display: block; font-size: 13.5px; margin-bottom: 4px; }
+    .dock-3 small { font-size: 11.5px; color: #FDE047; font-weight: 700; }
+
+    /* OPTION 4: Glass Command Rail */
+    .dock-4 {
+      position: fixed; right: 14px; top: 50%; transform: translateY(-50%); z-index: 8000;
+      background: rgba(15,23,42,0.88); backdrop-filter: blur(12px);
+      border: 1.5px solid rgba(56,189,248,0.45); border-radius: 16px;
+      padding: 8px; display: flex; flex-direction: column; gap: 8px;
+      box-shadow: 0 12px 30px rgba(0,0,0,0.32);
+    }
+    .dock-4-btn {
+      width: 46px; height: 46px; border-radius: 12px; border: none;
+      background: rgba(255,255,255,0.08); color: #fff; font-size: 20px;
+      cursor: pointer; display: flex; align-items: center; justify-content: center;
+      text-decoration: none; transition: 0.2s;
+    }
+    .dock-4-btn.primary { background: #C2410C; }
+    .dock-4-btn:hover { transform: scale(1.08); }
+
+    .hidden { display: none !important; }
+  </style>
+</head>
+<body>
+
+  <div class="switcher-bar">
+    <h1>בחר מוקאפ לרובריקת התשאול:</h1>
+    <button type="button" class="mode-btn active" onclick="setMode(1, this)">אופציה 1: לשונית אדריכלית</button>
+    <button type="button" class="mode-btn" onclick="setMode(2, this)">אופציה 2: כרטיס אבחון מהיר</button>
+    <button type="button" class="mode-btn" onclick="setMode(3, this)">אופציה 3: פאנל השותפים אדום/כחול</button>
+    <button type="button" class="mode-btn" onclick="setMode(4, this)">אופציה 4: סרגל זכוכית + קיצורים</button>
+  </div>
+
+  <div class="demo-canvas">
+    <div class="demo-hero">
+      <h2>תצוגה חיה — רובריקה סטטית בצד + מגש תשאול נפתח</h2>
+      <p>החלף בין 4 האופציות בסרגל למעלה, ותסתכל על הרובריקה הקבועה בצד ימין של המסך. לחיצה עליה תפתח את מגש התשאול המלא!</p>
+      <div class="hint-box" id="modeDesc">אופציה 1: לשונית אנכית קבועה בצד ימין ("תשאול וייעוץ חינם • 60 שניות")</div>
+    </div>
+  </div>
+
+  <!-- 4 DOCK VARIATIONS -->
+  <button type="button" class="dock-1" id="dock1" onclick="openDrawer('default')">
+    📋 תשאול וייעוץ חינם • 60 שניות
+  </button>
+
+  <div class="dock-2 hidden" id="dock2">
+    <div class="tag">אבחון פרויקט • דוח PDF מיידי</div>
+    <h3>יש נזילה או מתכננים שיפוץ?</h3>
+    <div class="dock-2-grid">
+      <button type="button" class="dock-2-mini" onclick="openDrawer('default')">💧 נזילה</button>
+      <button type="button" class="dock-2-mini" onclick="openDrawer('default')">🧱 שיקום</button>
+      <button type="button" class="dock-2-mini" onclick="openDrawer('default')">🏠 שיפוץ</button>
+      <button type="button" class="dock-2-mini" onclick="openDrawer('default')">🏊 בריכה</button>
+    </div>
+    <button type="button" class="dock-2-cta" onclick="openDrawer('default')">התחל תשאול וייעוץ ←</button>
+  </div>
+
+  <div class="dock-3 hidden" id="dock3" onclick="openDrawer('partners')">
+    <div class="avatars">
+      <span style="background:#B91C1C;">איגור</span>
+      <span style="background:#1D4ED8;">אבירן</span>
+    </div>
+    <strong>תשאול וייעוץ אישי</strong>
+    <small>פתיחת מגש אבחון + PDF ←</small>
+  </div>
+
+  <div class="dock-4 hidden" id="dock4">
+    <button type="button" class="dock-4-btn primary" title="תשאול וייעוץ + PDF" onclick="openDrawer('glass')">📋</button>
+    <a class="dock-4-btn" title="וואטסאפ ישיר" href="https://wa.me/972525155598" target="_blank">💬</a>
+    <a class="dock-4-btn" title="חיוג ישיר" href="tel:0525155598">📞</a>
+  </div>
+
+  <!-- SLIDE-OUT DRAWER -->
+  <div class="drawer-backdrop" id="backdrop" onclick="closeDrawer()"></div>
+  <aside class="drawer" id="drawer" aria-label="מגש תשאול וייעוץ">
+    <div class="drawer-head" id="drawerHead">
+      <div>
+        <strong style="font-size:16px;">א.מ בניה בישראל — תשאול וייעוץ</strong>
+        <div style="font-size:12px; opacity:0.85;">אבחון מהיר + הפקת דוח PDF</div>
+      </div>
+      <button type="button" class="drawer-close" onclick="closeDrawer()" aria-label="סגור מגש">✕</button>
+    </div>
+    <div class="drawer-body">
+      <iframe src="twq-widget.html" title="שאלון תשאול"></iframe>
+    </div>
+  </aside>
+
+  <script>
+    const descs = {
+      1: 'אופציה 1: לשונית אנכית קבועה בצד ימין ("תשאול וייעוץ חינם • 60 שניות")',
+      2: 'אופציה 2: כרטיס אבחון קבוע בפינה עם כפתורי קיצור לפי תחום',
+      3: 'אופציה 3: פאנל השותפים אדום/כחול — איגור ואבירן עם מגש תואם',
+      4: 'אופציה 4: סרגל זכוכית צר וקבוע בצד עם קיצור תשאול, וואטסאפ וחיוג'
+    };
+    function setMode(n, btn) {
+      document.querySelectorAll('.mode-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      [1,2,3,4].forEach(i => document.getElementById('dock' + i).classList.toggle('hidden', i !== n));
+      document.getElementById('modeDesc').textContent = descs[n];
+      closeDrawer();
+    }
+    function openDrawer(style) {
+      const d = document.getElementById('drawer');
+      const h = document.getElementById('drawerHead');
+      d.classList.toggle('glass', style === 'glass');
+      h.classList.toggle('partners-split', style === 'partners');
+      d.classList.add('open');
+      document.getElementById('backdrop').classList.add('open');
+    }
+    function closeDrawer() {
+      document.getElementById('drawer').classList.remove('open');
+      document.getElementById('backdrop').classList.remove('open');
+    }
+  </script>
+</body>
+</html>
