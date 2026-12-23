@@ -13,11 +13,11 @@
   <meta property="og:description"
     content="בניה חדשה, שיקום מבנים מורכב, שיפוצים ברמת גמר גבוהה ויזמות נדל&quot;ן בישראל." />
   <meta property="og:url" content="https://igorgormarketing-cpu.github.io/am-bniya-preview/" />
-  <meta property="og:image" content="https://igorgormarketing-cpu.github.io/am-bniya-preview/assets/hero-construction.jpg" />
+  <meta property="og:image" content="https://igorgormarketing-cpu.github.io/am-bniya-preview/assets/team-4-icf-var2.jpg" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="א.מ בניה בישראל | בניה • שיקום • שיפוצים • יזמות" />
   <meta name="twitter:description" content="קבלנות בניה, שיקום מבנים, שיפוצים מתקדמים ויזמות בסטנדרט מקצועי." />
-  <meta name="twitter:image" content="https://igorgormarketing-cpu.github.io/am-bniya-preview/assets/hero-construction.jpg" />
+  <meta name="twitter:image" content="https://igorgormarketing-cpu.github.io/am-bniya-preview/assets/team-4-icf-var2.jpg" />
   <meta http-equiv="X-Content-Type-Options" content="nosniff" />
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://gormarketing.org https://gor-os.netlify.app https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob: https:; connect-src 'self' https://gormarketing.org https://gor-os.netlify.app https://*.supabase.co; frame-src 'self'; object-src 'none'; base-uri 'self';" />
   <meta name="robots" content="index, follow, max-image-preview:large" />
@@ -415,34 +415,95 @@
       color: #111418;
     }
 
-    /* Hero Section */
+    /* Hero Section — Full-bleed 4-partner ICF dramatic sunset with bottom chest-level strip (zero face overlap) */
     .hero {
       position: relative;
-      background: var(--bg-dark);
-      color: var(--text-on-dark);
-      padding: 96px 0 110px;
+      height: min(86vh, 690px);
+      min-height: 520px;
+      background-color: #0B1120;
+      background-image: url('assets/team-4-icf-var2.jpg');
+      background-size: cover;
+      background-position: center 22%;
+      color: #F8FAFC;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      padding: 0;
       overflow: hidden;
     }
 
-    .hero-grid-bg {
+    .hero-grad {
       position: absolute;
       inset: 0;
-      background-image:
-        linear-gradient(to left, rgba(255, 255, 255, 0.04) 1px, transparent 1px),
-        linear-gradient(to bottom, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
-      background-size: 48px 48px;
+      background: linear-gradient(
+        180deg,
+        rgba(11, 17, 32, 0.08) 0%,
+        rgba(11, 17, 32, 0.0) 52%,
+        rgba(11, 17, 32, 0.72) 80%,
+        rgba(11, 17, 32, 0.94) 100%
+      );
       pointer-events: none;
     }
 
-    .hero-glow {
-      position: absolute;
-      top: -120px;
-      left: -120px;
-      width: 480px;
-      height: 480px;
-      background: radial-gradient(circle, var(--accent) 0%, transparent 70%);
-      opacity: 0.16;
-      pointer-events: none;
+    .hero-bottom-strip {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      background: rgba(11, 17, 32, 0.62);
+      backdrop-filter: blur(12px);
+      border-top: 1px solid rgba(251, 191, 36, 0.35);
+      padding: 14px 24px;
+    }
+
+    .hero-strip-inner {
+      max-width: 1280px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    .hero-strip-text h2 {
+      font-size: clamp(1.15rem, 2.2vw, 1.65rem);
+      font-weight: 900;
+      line-height: 1.2;
+      margin: 0;
+      color: #F8FAFC;
+    }
+
+    .hero-strip-text h2 span {
+      color: #FBBF24;
+    }
+
+    .hero-strip-text p {
+      font-size: 0.88rem;
+      color: #CBD5E1;
+      margin: 4px 0 0;
+    }
+
+    .hero-actions {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      flex-shrink: 0;
+    }
+
+    .hero-actions .btn-outline {
+      color: #F8FAFC;
+      border-color: rgba(248, 250, 252, 0.55);
+    }
+
+    .hero-actions .btn-outline:hover {
+      background: rgba(248, 250, 252, 0.14);
+      color: #FFFFFF;
+    }
+
+    @media (max-width: 780px) {
+      .hero { height: auto; min-height: 460px; background-position: center top; }
+      .hero-bottom-strip { padding: 12px 14px; }
+      .hero-strip-inner { flex-direction: column; align-items: flex-start; }
     }
 
     .hero-content {
@@ -1832,45 +1893,21 @@
       }
 
       .hero {
-        padding: 40px 0 48px;
-      }
-
-      .hero-content {
-        gap: 28px;
-      }
-
-      .motto-pill {
-        font-size: 11px;
-        padding: 5px 10px;
-        margin-bottom: 14px;
-      }
-
-      .hero h2 {
-        font-size: 28px;
-        line-height: 1.2;
-        margin-bottom: 14px;
-      }
-
-      .hero p {
-        font-size: 15.5px;
-        line-height: 1.6;
-        margin-bottom: 22px;
+        padding: 0;
+        min-height: 440px;
       }
 
       .hero-actions {
-        gap: 10px;
+        gap: 8px;
+        width: 100%;
       }
 
       .hero-actions .btn {
-        width: 100%;
-        min-height: 46px;
-        padding: 12px 18px;
-      }
-
-      .hero-card img {
-        max-height: 240px;
-        width: 100%;
-        object-fit: contain;
+        flex: 1 1 auto;
+        min-height: 44px;
+        padding: 10px 14px;
+        font-size: 0.85rem;
+        text-align: center;
       }
 
       section {
@@ -1979,32 +2016,17 @@
   <main id="main-content">
 
     <!-- Hero Section -->
-    <section class="hero" id="top">
-      <div class="hero-grid-bg"></div>
-      <div class="hero-glow"></div>
-      <div class="container hero-content">
-        <div>
-          <div class="motto-pill">AMAT VICTORIA CURAM • מצוינות בביצוע</div>
-          <h2>בונים, משקמים ויזמים <span>בסטנדרט מקצועי</span> ללא פשרות</h2>
-          <p>
-            א.מ בניה בישראל מובילה פרויקטים של בניה חדשה, שיקום מבנים מורכב, שיפוצים ברמת גמר גבוהה ויזמות נדל"ן — עם
-            דיוק, בטיחות ועמידה מוחלטת בלוחות זמנים.
-          </p>
+    <section class="hero" id="top" aria-label="תמונת אווירה — שותפי א.מ בניה בישראל על רקע בניית ICF ובריכה">
+      <div class="hero-grad"></div>
+      <div class="hero-bottom-strip">
+        <div class="hero-strip-inner">
+          <div class="hero-strip-text">
+            <h2>בונים, משקמים ויזמים <span>בסטנדרט מקצועי</span> ללא פשרות</h2>
+            <p>א.מ בניה בישראל • בניית ICF מתקדמת, שיקום מבנים, שיפוצי גמר ויזמות נדל"ן</p>
+          </div>
           <div class="hero-actions">
             <a href="#contact" class="btn btn-primary">תיאום פגישה באתר ←</a>
             <a href="#projects" class="btn btn-outline">צפייה בפרויקטים</a>
-          </div>
-        </div>
-        <div class="hero-card">
-          <div class="hero-cube-3d" aria-hidden="true">
-            <div class="hero-cube-face hcf-1"><img src="assets/logo-icon.jpg" width="120" height="120" alt="" /></div>
-            <div class="hero-cube-face hcf-2"><img src="assets/logo-icon.jpg" width="120" height="120" alt="" /></div>
-            <div class="hero-cube-face hcf-3"><img src="assets/logo-icon.jpg" width="120" height="120" alt="" /></div>
-            <div class="hero-cube-face hcf-4"><img src="assets/logo-icon.jpg" width="120" height="120" alt="" /></div>
-          </div>
-          <div class="hero-card-meta">
-            <strong>בניה • שיקום • שיפוצים • יזמות</strong>
-            שקיפות מלאה, עבודה מסודרת לפי תוכניות ופיקוח צמוד בשטח.
           </div>
         </div>
       </div>
