@@ -3,7 +3,7 @@
 
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>א.מ בניה בישראל | בניה • שיקום • שיפוצים • יזמות</title>
   <meta name="description"
     content="א.מ בניה בישראל — קבלנות בניה, שיקום מבנים, שיפוצים מתקדמים ויזמות בסטנדרט מקצועי. Amat Victoria Curam." />
@@ -21,6 +21,10 @@
   <noscript>
     <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;700;800;900&family=Rubik:wght@600;700;800&display=swap" rel="stylesheet" />
   </noscript>
+  <style id="gor-adaptive-viewport">
+    body { overflow-x: hidden; padding-left: env(safe-area-inset-left, 0px); padding-right: env(safe-area-inset-right, 0px); }
+    @media (min-width: 1600px) { html { font-size: 17px; } }
+  </style>
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -337,7 +341,7 @@
     }
 
     .container {
-      max-width: 1240px;
+      max-width: 1280px;
       margin: 0 auto;
       padding: 0 24px;
     }
@@ -346,56 +350,73 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      height: 86px;
-      gap: 24px;
+      min-height: 80px;
+      padding: 10px 0;
+      gap: 18px;
     }
 
     .brand {
       display: flex;
       align-items: center;
-      gap: 14px;
+      gap: 12px;
       text-decoration: none;
       color: var(--text-on-dark);
+      flex-shrink: 0;
     }
 
     .brand-icon {
-      width: 56px;
-      height: 56px;
+      width: 52px;
+      height: 52px;
       border-radius: 8px;
       object-fit: cover;
       background: #FFFFFF;
       padding: 3px;
       border: 2px solid var(--accent);
+      flex-shrink: 0;
     }
 
     .brand-text h1 {
       font-family: 'Rubik', 'Heebo', sans-serif;
-      font-size: 20px;
+      font-size: 19px;
       font-weight: 800;
       line-height: 1.15;
+      white-space: nowrap;
     }
 
     .brand-text span {
-      font-size: 12px;
+      font-size: 11.5px;
       color: var(--secondary);
       font-weight: 600;
       letter-spacing: 0.3px;
+      white-space: nowrap;
+      display: block;
     }
 
     nav {
       display: flex;
       align-items: center;
-      gap: 28px;
+      justify-content: center;
+      gap: clamp(12px, 1.35vw, 22px);
+      flex-wrap: nowrap;
     }
 
     nav a {
       color: var(--text-on-dark-muted);
       text-decoration: none;
       font-weight: 600;
-      font-size: 15px;
+      font-size: clamp(13.5px, 1.05vw, 15px);
+      white-space: nowrap;
+      flex-shrink: 0;
       position: relative;
       padding: 6px 0;
       transition: color 0.2s ease;
+    }
+
+    header .btn-primary {
+      white-space: nowrap;
+      flex-shrink: 0;
+      padding: 11px 20px;
+      font-size: 14.5px;
     }
 
     nav a::after {
@@ -1344,62 +1365,43 @@
       }
     }
 
-    /* Option 3: Fixed Partners Dock + Slide-Out Consultation Drawer */
-    .twq-dock-3 {
+    /* Option 1: Architectural Narrow Side Tab + Slide-Out Consultation Drawer */
+    .twq-dock-1 {
       position: fixed;
-      right: 18px;
+      right: 0;
       top: 50%;
       transform: translateY(-50%);
       z-index: 8500;
-      background: linear-gradient(160deg, #6B1218 0%, #1E293B 50%, #132B52 100%);
+      background: #1E293B;
       color: #FFFFFF;
-      border: 2px solid #FBBF24;
-      border-radius: 16px;
-      padding: 13px 14px;
-      width: 158px;
-      text-align: center;
+      border: 2px solid #C2410C;
+      border-right: none;
+      border-radius: 14px 0 0 14px;
+      padding: 18px 11px;
       cursor: pointer;
-      box-shadow: 0 14px 32px rgba(0, 0, 0, 0.36);
+      writing-mode: vertical-rl;
+      text-orientation: mixed;
       font-family: inherit;
-      transition: transform 0.2s ease, box-shadow 0.2s ease;
-    }
-
-    .twq-dock-3:hover {
-      transform: translateY(-52%) scale(1.03);
-      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.45);
-    }
-
-    .twq-dock-avatars {
-      display: flex;
-      justify-content: center;
-      gap: 6px;
-      margin-bottom: 8px;
-    }
-
-    .twq-dock-avatars span {
-      width: 34px;
-      height: 34px;
-      border-radius: 50%;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
       font-weight: 800;
-      font-size: 11px;
-      border: 2px solid #FFFFFF;
-      color: #FFFFFF;
+      font-size: 14.5px;
+      letter-spacing: 0.4px;
+      box-shadow: -6px 8px 24px rgba(0, 0, 0, 0.3);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      transition: background 0.2s ease, padding-left 0.2s ease;
     }
 
-    .twq-dock-3 strong {
-      display: block;
-      font-size: 13.5px;
-      margin-bottom: 3px;
+    .twq-dock-1:hover {
+      background: #C2410C;
+      padding-left: 15px;
     }
 
-    .twq-dock-3 small {
-      display: block;
-      font-size: 11px;
-      color: #FDE047;
-      font-weight: 700;
+    @media (max-width: 768px) {
+      .twq-dock-1 {
+        padding: 14px 8px;
+        font-size: 13px;
+      }
     }
 
     .twq-backdrop {
@@ -1552,6 +1554,7 @@
       width: 100%;
       height: 100%;
       object-fit: cover;
+      object-position: center top;
       display: block;
     }
 
@@ -1822,6 +1825,12 @@
       padding-top: 12px;
     }
 
+    @media (max-width: 1060px) {
+      nav {
+        display: none;
+      }
+    }
+
     @media (max-width: 960px) {
       .process-grid {
         grid-template-columns: repeat(2, 1fr);
@@ -1840,10 +1849,6 @@
 
       .projects-grid {
         grid-template-columns: repeat(2, 1fr);
-      }
-
-      nav {
-        display: none;
       }
     }
 
@@ -2262,23 +2267,23 @@
         <div class="section-head reveal">
           <span class="section-kicker">מעטפת מומחים וקבלני משנה 360°</span>
           <h3>הנבחרת המקצועית שעובדת איתנו</h3>
-          <p>מומחים מובילים באיתור נזילות, בניית ISF, תביעות נזיקין ומימון — לשקט נפשי מלא בפרויקט שלכם.</p>
+          <p>מומחים מובילים באיתור נזילות, בניית ISF ותביעות נזיקין — לשקט נפשי מלא בפרויקט שלכם.</p>
         </div>
 
         <div class="spec-carousel-wrap reveal" id="specCarousel">
           <div class="spec-stage" id="specStage">
             <article class="spec-card is-active" data-sidx="0">
-              <div class="spec-media"><img src="assets/spec-kosta.jpg" alt="קוסטה טנסקי — מולטיטאן גרופ הנדסה" loading="lazy" decoding="async" /><span class="spec-badge">איתור נזילות והנדסה</span></div>
+              <div class="spec-media"><img src="assets/spec-kosta.jpg" alt="קוסטה טנסקי — מולטיטאן (Multi-Tan) איתור נזילות" loading="lazy" decoding="async" /><span class="spec-badge">לא מצאנו לא שילמת</span></div>
               <div class="spec-body">
-                <div><span class="spec-company">מולטיטאן גרופ הנדסה בע"מ</span><h4>קוסטה טנסקי</h4></div>
-                <p>איתור נזילות מורכבות ללא הרס, הכנת חוות דעת לבית משפט, בדיקות מעבדה ודוחות נזק.</p>
+                <div><span class="spec-company">Multi-Tan · מולטיטאן איתור נזילות</span><h4>קוסטה טנסקי — מולטיטאן</h4></div>
+                <p>מומחים לאיתור נזילות מים, בדק בית, בדיקת רטיבות וצילום ביוב עם ציוד מתקדם ושירות בכל הארץ.</p>
                 <ul class="spec-list">
-                  <li>בדיקות במצלמה תרמית, גז ואקוסטיקה</li>
-                  <li>חוות דעת הנדסיות קבילות לבית משפט</li>
-                  <li>דוחות נזק מפורטים לפני שיקום ואיטום</li>
+                  <li>בדיקות תרמיות, גז, אקוסטיקה וצילום קווי ביוב</li>
+                  <li>בדק בית ודוחות נזק מקצועיים לפני שיקום</li>
+                  <li>ייעוץ טלפוני: 073-3745778 · 052-3325540</li>
                 </ul>
                 <div class="spec-actions">
-                  <a href="#contact" class="spec-btn-site">לאתר מולטיטאן גרופ ↗</a>
+                  <a href="https://www.multitan.co.il/" target="_blank" rel="noopener" class="spec-btn-site">לאתר מולטיטאן ↗</a>
                   <a href="#contact" class="spec-btn-book">תיאום בדיקה ←</a>
                 </div>
               </div>
@@ -2302,35 +2307,18 @@
             </article>
 
             <article class="spec-card" data-sidx="2">
-              <div class="spec-media"><img src="assets/spec-eliav.jpg" alt="עו"ד אליאב רוימי — תביעות נזיקין" loading="lazy" decoding="async" /><span class="spec-badge">ליווי משפטי ונזיקין</span></div>
+              <div class="spec-media"><img src="assets/spec-eliav.png" style="object-position: center 8%;" alt="עו&quot;ד אליאב רוימי — עורך דין נזקי רכוש וביטוח" loading="lazy" decoding="async" /><span class="spec-badge">ייצוג מבוטחים בלבד</span></div>
               <div class="spec-body">
-                <div><span class="spec-company">משרד עורכי דין לתביעות נזיקין</span><h4>עו"ד אליאב רוימי</h4></div>
-                <p>ייצוג משפטי בתביעות נזיקין, נזקי מים, ליקויי בנייה והתנהלות מול חברות ביטוח.</p>
+                <div><span class="spec-company">משרד עו"ד ומגשר מוסמך · roimi-law.com</span><h4>אליאב רוימי, עו"ד</h4></div>
+                <p>עורך דין נזקי רכוש וביטוח — מייצג מבוטחים פרטיים ועסקיים בלבד מול חברות ביטוח בתביעות נזקי מים, צנרת, רטיבות, הצפות ושריפות.</p>
                 <ul class="spec-list">
-                  <li>תביעות נזקי רכוש, צנרת ורטיבות</li>
-                  <li>ליווי צמוד מול שמאים וחברות ביטוח</li>
-                  <li>שילוב ישיר עם דוחות הנזק ההנדסיים</li>
+                  <li>ייצוג מבוטחים בתביעות נזקי רכוש, צנרת, הצפות וליקויי בנייה</li>
+                  <li>היכרות מעמיקה עם עולם הביטוח והתנהלות מול שמאים וחברות ביטוח</li>
+                  <li>הרצל 16, קדימה-צורן (שירות ארצי) · טלפון: 077-231-2439</li>
                 </ul>
                 <div class="spec-actions">
-                  <a href="#contact" class="spec-btn-site">לאתר המשרד ↗</a>
+                  <a href="https://roimi-law.com/" target="_blank" rel="noopener" class="spec-btn-site">לאתר המשרד ↗</a>
                   <a href="#contact" class="spec-btn-book">תיאום ייעוץ ←</a>
-                </div>
-              </div>
-            </article>
-
-            <article class="spec-card" data-sidx="3">
-              <div class="spec-media"><img src="assets/spec-netanel.jpg" alt="נתנאל משכנתאות — מימון והלוואות" loading="lazy" decoding="async" /><span class="spec-badge">מימון ומשכנתאות</span></div>
-              <div class="spec-body">
-                <div><span class="spec-company">חבר מימון והלוואות לפרויקטים</span><h4>נתנאל משכנתאות</h4></div>
-                <p>ייעוץ משכנתאות ופתרונות מימון והלוואות חכמות לבנייה, שיפוצים והשבחת נכסים.</p>
-                <ul class="spec-list">
-                  <li>משכנתאות לבנייה עצמית ושיפוץ מקיף</li>
-                  <li>השוואת מסלולים מול הבנקים המובילים</li>
-                  <li>ליווי אישי מהאישור העקרוני ועד הביצוע</li>
-                </ul>
-                <div class="spec-actions">
-                  <a href="#contact" class="spec-btn-site">לאתר המימון ↗</a>
-                  <a href="#contact" class="spec-btn-book">בדיקת זכאות ←</a>
                 </div>
               </div>
             </article>
@@ -2339,10 +2327,9 @@
           <div class="spec-nav">
             <button type="button" class="spec-arrow" id="specPrev" aria-label="המומחה הקודם">‹</button>
             <div class="spec-dots" id="specDots" role="tablist" aria-label="בחירת מומחה">
-              <button type="button" class="spec-dot active" data-sdot="0" aria-label="קוסטה טנסקי"></button>
+              <button type="button" class="spec-dot active" data-sdot="0" aria-label="מולטיטאן — קוסטה טנסקי"></button>
               <button type="button" class="spec-dot" data-sdot="1" aria-label="מיכאל פרוס"></button>
-              <button type="button" class="spec-dot" data-sdot="2" aria-label="אליאב רוימי"></button>
-              <button type="button" class="spec-dot" data-sdot="3" aria-label="נתנאל משכנתאות"></button>
+              <button type="button" class="spec-dot" data-sdot="2" aria-label="עו&quot;ד אליאב רוימי"></button>
             </div>
             <button type="button" class="spec-arrow" id="specNext" aria-label="המומחה הבא">›</button>
           </div>
@@ -2462,15 +2449,8 @@
     </div>
   </footer>
 
-  <button type="button" class="twq-dock-3" id="twqDock" onclick="openTwqDrawer()" aria-label="פתיחת מגש תשאול וייעוץ אישי">
-    <div class="twq-dock-avatars" aria-hidden="true">
-      <span style="background:#B91C1C;">איגור</span>
-      <span style="background:#1D4ED8;">אבירן</span>
-    </div>
-    <div>
-      <strong>תשאול וייעוץ אישי</strong>
-      <small>פתיחת מגש אבחון + PDF ←</small>
-    </div>
+  <button type="button" class="twq-dock-1" id="twqDock" onclick="openTwqDrawer()" aria-label="פתיחת מגש תשאול וייעוץ אישי">
+    תשאול וייעוץ מהיר ◀
   </button>
 
   <div class="twq-backdrop" id="twqBackdrop" onclick="closeTwqDrawer()"></div>
