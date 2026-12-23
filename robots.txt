@@ -1,4 +1,7 @@
 User-agent: *
 Allow: /
+Disallow: /mockups-*.html
+Disallow: /twq-widget.html
+Disallow: /TODO.md
 
 Sitemap: https://igorgormarketing-cpu.github.io/am-bniya-preview/sitemap.xml

@@ -7,9 +7,19 @@
   <title>א.מ בניה בישראל | בניה • שיקום • שיפוצים • יזמות</title>
   <meta name="description"
     content="א.מ בניה בישראל — קבלנות בניה, שיקום מבנים, שיפוצים מתקדמים ויזמות בסטנדרט מקצועי. Amat Victoria Curam." />
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="he_IL" />
   <meta property="og:title" content="א.מ בניה בישראל | בניה • שיקום • שיפוצים • יזמות" />
   <meta property="og:description"
     content="בניה חדשה, שיקום מבנים מורכב, שיפוצים ברמת גמר גבוהה ויזמות נדל&quot;ן בישראל." />
+  <meta property="og:url" content="https://igorgormarketing-cpu.github.io/am-bniya-preview/" />
+  <meta property="og:image" content="https://igorgormarketing-cpu.github.io/am-bniya-preview/assets/hero-construction.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="א.מ בניה בישראל | בניה • שיקום • שיפוצים • יזמות" />
+  <meta name="twitter:description" content="קבלנות בניה, שיקום מבנים, שיפוצים מתקדמים ויזמות בסטנדרט מקצועי." />
+  <meta name="twitter:image" content="https://igorgormarketing-cpu.github.io/am-bniya-preview/assets/hero-construction.jpg" />
+  <meta http-equiv="X-Content-Type-Options" content="nosniff" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://gormarketing.org https://gor-os.netlify.app https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob: https:; connect-src 'self' https://gormarketing.org https://gor-os.netlify.app https://*.supabase.co; frame-src 'self'; object-src 'none'; base-uri 'self';" />
   <meta name="robots" content="index, follow, max-image-preview:large" />
   <meta name="referrer" content="strict-origin-when-cross-origin" />
   <link rel="canonical" href="https://igorgormarketing-cpu.github.io/am-bniya-preview/" />
@@ -33,6 +43,8 @@
     "@context": "https://schema.org",
     "@type": "HomeAndConstructionBusiness",
     "name": "א.מ בניה בישראל",
+    "url": "https://igorgormarketing-cpu.github.io/am-bniya-preview/",
+    "image": "https://igorgormarketing-cpu.github.io/am-bniya-preview/assets/logo-full.png",
     "description": "קבלנות בניה, שיקום מבנים, שיפוצים מתקדמים ועבודות גמר אסתטיות בישראל. בהובלת איגור גור ואבירן לב.",
     "telephone": "+972-52-515-5598",
     "email": "gmarketingsupp@gmail.com",
@@ -42,89 +54,6 @@
       { "@type": "Person", "name": "אבירן לב" }
     ]
   }
-    // 9. Option 3 Side Dock & Slide-Out Consultation Drawer
-    function openTwqDrawer() {
-      const frame = document.getElementById('twqFrame');
-      if (frame && !frame.getAttribute('src')) {
-        frame.setAttribute('src', frame.getAttribute('data-src'));
-      }
-      document.getElementById('twqDrawer').classList.add('open');
-      document.getElementById('twqBackdrop').classList.add('open');
-    }
-    function closeTwqDrawer() {
-      document.getElementById('twqDrawer').classList.remove('open');
-      document.getElementById('twqBackdrop').classList.remove('open');
-    }
-    document.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape' && document.getElementById('twqDrawer').classList.contains('open')) {
-        closeTwqDrawer();
-      }
-    });
-    // 10. 3D Coverflow Specialists Carousel
-    (function() {
-      const cards = Array.from(document.querySelectorAll('.spec-card'));
-      const dots = Array.from(document.querySelectorAll('.spec-dot'));
-      const stage = document.getElementById('specStage');
-      if (!cards.length || !stage) return;
-
-      let active = 0;
-      const total = cards.length;
-      const reducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-      function renderCarousel() {
-        const isMob = window.innerWidth < 680;
-        const spread = isMob ? 230 : 320;
-        cards.forEach((card, i) => {
-          let diff = i - active;
-          if (diff > total / 2) diff -= total;
-          if (diff < -total / 2) diff += total;
-
-          const abs = Math.abs(diff);
-          const isCur = diff === 0;
-          const tx = diff * spread;
-          const tz = isCur ? 0 : -140 * abs;
-          const ry = diff * (isMob ? -14 : -22);
-          const sc = isCur ? 1 : Math.max(0.74, 1 - abs * 0.16);
-          const op = abs > 1 ? (isMob ? 0 : 0.45) : (isCur ? 1 : 0.72);
-
-          card.style.transform = `translate3d(calc(-50% + ${tx}px), 0, ${tz}px) rotateY(${ry}deg) scale(${sc})`;
-          card.style.opacity = String(op);
-          card.style.zIndex = String(20 - abs);
-          card.style.pointerEvents = abs > 1 ? 'none' : 'auto';
-          card.classList.toggle('is-active', isCur);
-        });
-        dots.forEach((d, i) => d.classList.toggle('active', i === active));
-      }
-
-      function go(idx) {
-        active = (idx + total) % total;
-        renderCarousel();
-      }
-
-      cards.forEach((c, i) => c.addEventListener('click', (e) => {
-        if (i !== active) { e.preventDefault(); go(i); }
-      }));
-      dots.forEach((d, i) => d.addEventListener('click', () => go(i)));
-      document.getElementById('specPrev').addEventListener('click', () => go(active - 1));
-      document.getElementById('specNext').addEventListener('click', () => go(active + 1));
-
-      let sx = 0;
-      stage.addEventListener('touchstart', (e) => { sx = e.touches[0].clientX; }, { passive: true });
-      stage.addEventListener('touchend', (e) => {
-        const dx = e.changedTouches[0].clientX - sx;
-        if (Math.abs(dx) > 40) go(active + (dx < 0 ? 1 : -1));
-      }, { passive: true });
-
-      window.addEventListener('resize', renderCarousel, { passive: true });
-      renderCarousel();
-
-      if (!reducedMotion) {
-        let timer = setInterval(() => go(active + 1), 5500);
-        const wrap = document.getElementById('specCarousel');
-        wrap.addEventListener('mouseenter', () => clearInterval(timer));
-        wrap.addEventListener('mouseleave', () => { timer = setInterval(() => go(active + 1), 5500); });
-      }
-    })();
   </script>
   <style>
     :root {
@@ -2017,7 +1946,7 @@
       }
     }
   </style>
-  <script defer src="https://gor-os.netlify.app/gor-pixel.js" data-site="ambniya"></script>
+  <script defer src="https://gormarketing.org/gor-pixel.js" data-site="ambniya"></script>
 </head>
 
 <body>
@@ -2436,6 +2365,9 @@
             </select>
             <textarea id="cfNotes" rows="3" aria-label="תיאור הפרויקט והמיקום"
               placeholder="ספר לנו בקצרה על הפרויקט והמיקום..."></textarea>
+            <div style="font-size:12px; color:var(--text-on-dark-muted); line-height:1.5;">
+              בשליחת הפנייה הינך מאשר/ת את <a href="privacy.html" style="color:#38BDF8; text-decoration:underline;">מדיניות הפרטיות ותנאי השימוש</a>.
+            </div>
             <button type="submit" class="btn btn-primary">שליחת פנייה ישירה ב-WhatsApp ←</button>
             <div class="form-msg" id="formMsg" role="status" aria-live="polite">הפנייה הוכנה ונפתחה בוואטסאפ! נשמח לחזור אליך בהקדם.</div>
           </form>
@@ -2448,8 +2380,12 @@
     <div class="container">
       <div style="margin-bottom:8px;">© 2026 א.מ בניה בישראל — בניה • שיקום • שיפוצים • יזמות | Amat Victoria Curam
       </div>
-      <div><a href="accessibility.html" style="color:#38BDF8; font-weight:700; text-decoration:underline;">הצהרת נגישות
-          (תקן ישראלי 5568 / WCAG 2.1 AA)</a></div>
+      <div>
+        <a href="accessibility.html" style="color:#38BDF8; font-weight:700; text-decoration:underline;">הצהרת נגישות
+          (תקן ישראלי 5568 / WCAG 2.1 AA)</a>
+        <span style="margin:0 8px; opacity:0.5;">|</span>
+        <a href="privacy.html" style="color:#38BDF8; font-weight:700; text-decoration:underline;">מדיניות פרטיות ותנאי שימוש</a>
+      </div>
     </div>
   </footer>
 
