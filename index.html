@@ -415,44 +415,27 @@
       color: #111418;
     }
 
-    /* Hero Section — Full-bleed 4-partner ICF dramatic sunset with bottom chest-level strip (zero face overlap) */
+    /* Hero Section — 100% pure unobstructed 4-partner ICF photo */
     .hero {
       position: relative;
-      height: min(86vh, 690px);
-      min-height: 520px;
+      height: min(78vh, 640px);
+      min-height: 440px;
       background-color: #0B1120;
       background-image: url('assets/team-4-icf-var2.jpg');
       background-size: cover;
-      background-position: center 22%;
-      color: #F8FAFC;
-      display: flex;
-      flex-direction: column;
-      justify-content: flex-end;
-      padding: 0;
+      background-position: center 20%;
       overflow: hidden;
     }
 
-    .hero-grad {
-      position: absolute;
-      inset: 0;
-      background: linear-gradient(
-        180deg,
-        rgba(11, 17, 32, 0.08) 0%,
-        rgba(11, 17, 32, 0.0) 52%,
-        rgba(11, 17, 32, 0.72) 80%,
-        rgba(11, 17, 32, 0.94) 100%
-      );
-      pointer-events: none;
-    }
-
+    /* Standalone bar directly below hero photo (between photo & white content) */
     .hero-bottom-strip {
       position: relative;
-      z-index: 2;
       width: 100%;
-      background: rgba(11, 17, 32, 0.62);
-      backdrop-filter: blur(12px);
-      border-top: 1px solid rgba(251, 191, 36, 0.35);
-      padding: 14px 24px;
+      background: linear-gradient(135deg, #0B1120 0%, #131C31 100%);
+      border-top: 3px solid #FBBF24;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+      padding: 18px 24px;
+      color: #F8FAFC;
     }
 
     .hero-strip-inner {
@@ -501,8 +484,8 @@
     }
 
     @media (max-width: 780px) {
-      .hero { height: auto; min-height: 460px; background-position: center top; }
-      .hero-bottom-strip { padding: 12px 14px; }
+      .hero { height: 52vw; min-height: 260px; background-position: center 15%; }
+      .hero-bottom-strip { padding: 14px 16px; }
       .hero-strip-inner { flex-direction: column; align-items: flex-start; }
     }
 
@@ -1894,7 +1877,8 @@
 
       .hero {
         padding: 0;
-        min-height: 440px;
+        height: 58vw;
+        min-height: 240px;
       }
 
       .hero-actions {
@@ -2015,19 +1999,19 @@
 
   <main id="main-content">
 
-    <!-- Hero Section -->
-    <section class="hero" id="top" aria-label="תמונת אווירה — שותפי א.מ בניה בישראל על רקע בניית ICF ובריכה">
-      <div class="hero-grad"></div>
-      <div class="hero-bottom-strip">
-        <div class="hero-strip-inner">
-          <div class="hero-strip-text">
-            <h2>בונים, משקמים ויזמים <span>בסטנדרט מקצועי</span> ללא פשרות</h2>
-            <p>א.מ בניה בישראל • בניית ICF מתקדמת, שיקום מבנים, שיפוצי גמר ויזמות נדל"ן</p>
-          </div>
-          <div class="hero-actions">
-            <a href="#contact" class="btn btn-primary">תיאום פגישה באתר ←</a>
-            <a href="#projects" class="btn btn-outline">צפייה בפרויקטים</a>
-          </div>
+    <!-- Hero Section — Pure Unobstructed Photo -->
+    <section class="hero" id="top" role="img" aria-label="תמונת אווירה — שותפי א.מ בניה בישראל על רקע בניית ICF ובריכה"></section>
+
+    <!-- Standalone Hero Bar Below Photo -->
+    <section class="hero-bottom-strip" aria-label="כותרת ראשית והנעה לפעולה">
+      <div class="hero-strip-inner">
+        <div class="hero-strip-text">
+          <h2>בונים, משקמים ויזמים <span>בסטנדרט מקצועי</span> ללא פשרות</h2>
+          <p>א.מ בניה בישראל • בניית ICF מתקדמת, שיקום מבנים, שיפוצי גמר ויזמות נדל"ן</p>
+        </div>
+        <div class="hero-actions">
+          <a href="#contact" class="btn btn-primary">תיאום פגישה באתר ←</a>
+          <a href="#projects" class="btn btn-outline">צפייה בפרויקטים</a>
         </div>
       </div>
     </section>
