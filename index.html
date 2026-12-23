@@ -1163,83 +1163,120 @@
       }
     }
 
-    /* Partners Golden Curtain Reveal (Mockup B) */
+    /* 4-Partner Smart Curtain Reveal (Igor & Aviran <-> Misha & Volodya) */
     .curtain-box {
       position: relative;
-      width: 75vw;
-      min-width: min(94vw, 860px);
-      max-width: 100%;
+      width: 100%;
+      max-width: 1120px;
       margin: 0 auto;
-      height: 400px;
-      border-radius: 18px;
+      height: clamp(260px, 31vw, 360px);
+      min-height: 240px;
+      border-radius: 20px;
       overflow: hidden;
       border: 2px solid var(--border-color);
-      box-shadow: 0 20px 50px rgba(15, 23, 42, 0.22);
+      box-shadow: 0 22px 54px rgba(15, 23, 42, 0.24);
       user-select: none;
       touch-action: none;
       cursor: ew-resize;
       background: #0F172A;
     }
 
-    .curtain-pane {
+    .curtain-layer-right,
+    .curtain-layer-left {
       position: absolute;
       inset: 0;
-      height: 100%;
-      display: grid;
-      grid-template-rows: 100%;
-      align-items: center;
-      color: #FFFFFF;
+      background-repeat: no-repeat;
     }
 
-    .curtain-igor {
-      background: #51121B;
-      grid-template-columns: 1.15fr 0.85fr;
+    .curtain-layer-right {
+      background-color: #E8B6BE;
+      background-image: url('assets/curtain-misha-volodya.jpg');
+      background-size: auto 100%;
+      background-position: right center;
+      clip-path: inset(0 0 0 50%);
     }
 
-    .curtain-aviran {
-      background: #07213A;
-      grid-template-columns: 0.85fr 1.15fr;
+    .curtain-layer-left {
+      background-color: #93BFD4;
+      background-image: url('assets/curtain-igor-aviran.jpg');
+      background-size: auto 100%;
+      background-position: left center;
       clip-path: inset(0 50% 0 0);
     }
 
-    .curtain-pane img {
-      width: 100%;
-      height: 100%;
-      min-height: 0;
-      max-height: 100%;
-      object-fit: contain;
-      display: block;
+    .curtain-bio-left,
+    .curtain-bio-right {
+      position: absolute;
+      top: 50%;
+      transform: translate(-50%, -50%);
+      width: min(310px, 35%);
+      padding: 18px 16px;
+      border-radius: 16px;
+      backdrop-filter: blur(14px);
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.42);
+      color: #F8FAFC;
+      opacity: 0;
+      transition: opacity 0.2s ease;
+      pointer-events: none;
     }
 
-    .curtain-igor img {
-      object-position: right bottom;
+    .curtain-bio-left {
+      left: 72%;
+      background: rgba(12, 74, 110, 0.90);
+      border: 1.5px solid #38BDF8;
     }
 
-    .curtain-aviran img {
-      object-position: left bottom;
+    .curtain-bio-right {
+      left: 28%;
+      background: rgba(88, 28, 135, 0.90);
+      border: 1.5px solid #E879F9;
     }
 
-    .curtain-pane .curtain-txt {
-      height: 100%;
-      padding: 24px 28px;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      text-align: center;
-      gap: 10px;
+    .curtain-bio-left h4,
+    .curtain-bio-right h4 {
+      font-family: 'Rubik', 'Heebo', sans-serif;
+      font-size: 20px;
+      font-weight: 800;
+      margin: 6px 0 6px;
+      color: #FFFFFF;
     }
 
-    .curtain-txt .partner-cv {
-      text-align: center;
+    .curtain-bio-left p,
+    .curtain-bio-right p {
+      font-size: 13.5px;
+      line-height: 1.5;
+      color: #E2E8F0;
+      margin: 0;
     }
 
-    .curtain-txt .partner-cv li {
-      padding-right: 0;
+    .curtain-tag {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 800;
+      padding: 3px 9px;
+      border-radius: 999px;
+      color: #FFFFFF;
     }
 
-    .curtain-txt .partner-cv li::before {
-      display: none;
+    .curtain-tag-orange { background: #FF6200; }
+    .curtain-tag-purple { background: #9333EA; }
+
+    .curtain-hint {
+      position: absolute;
+      bottom: 12px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: rgba(11, 17, 32, 0.84);
+      border: 1px solid rgba(251, 191, 36, 0.45);
+      color: #FBBF24;
+      padding: 5px 14px;
+      border-radius: 999px;
+      font-size: 12.5px;
+      font-weight: 800;
+      white-space: nowrap;
+      backdrop-filter: blur(8px);
+      z-index: 8;
+      pointer-events: none;
     }
 
     .curtain-line {
@@ -1248,10 +1285,11 @@
       bottom: 0;
       left: 50%;
       width: 4px;
-      background: #FBBF24;
+      background: #FFFFFF;
       z-index: 10;
       pointer-events: none;
-      box-shadow: 0 0 14px rgba(251, 191, 36, 0.7);
+      box-shadow: 0 0 18px rgba(0, 0, 0, 0.65);
+      transform: translateX(-50%);
     }
 
     .curtain-knob {
@@ -1259,10 +1297,10 @@
       top: 50%;
       left: 50%;
       transform: translate(-50%, -50%);
-      width: 48px;
-      height: 48px;
+      width: 46px;
+      height: 46px;
       border-radius: 50%;
-      background: #FBBF24;
+      background: #FFFFFF;
       color: #0F172A;
       font-weight: 900;
       font-size: 18px;
@@ -1270,74 +1308,34 @@
       align-items: center;
       justify-content: center;
       box-shadow: 0 6px 20px rgba(0, 0, 0, 0.45);
-      border: 3px solid #FFFFFF;
+      border: 3px solid #FF6200;
     }
 
-    .partner-role {
-      display: inline-block;
-      width: fit-content;
-      font-size: 12px;
-      font-weight: 800;
-      padding: 4px 10px;
-      border-radius: 999px;
-      background: rgba(255, 255, 255, 0.16);
-      border: 1px solid rgba(255, 255, 255, 0.32);
-    }
-
-    .curtain-txt h4 {
-      font-family: 'Rubik', 'Heebo', sans-serif;
-      font-size: 26px;
-      font-weight: 800;
-      line-height: 1.15;
-    }
-
-    .partner-cv {
-      list-style: none;
-      display: grid;
-      gap: 8px;
-      font-size: 14.5px;
-      line-height: 1.55;
-      color: rgba(255, 255, 255, 0.94);
-    }
-
-    .partner-cv li {
-      padding-right: 18px;
-      position: relative;
-    }
-
-    .partner-cv li::before {
-      content: "▪";
-      position: absolute;
-      right: 0;
-      color: #FCD34D;
-    }
-
-    @media (max-width: 900px) {
+    @media (max-width: 780px) {
       .curtain-box {
-        width: 100%;
-        min-width: 0;
-        height: 520px;
+        height: 220px;
+        min-height: 210px;
       }
 
-      .curtain-pane,
-      .curtain-igor,
-      .curtain-aviran {
-        grid-template-columns: 1fr;
-        grid-template-rows: 230px 1fr;
+      .curtain-bio-left,
+      .curtain-bio-right {
+        width: 155px;
+        padding: 10px 10px;
       }
 
-      .curtain-pane .curtain-txt {
-        padding: 18px 18px;
-        gap: 8px;
+      .curtain-bio-left h4,
+      .curtain-bio-right h4 {
+        font-size: 15px;
       }
 
-      .curtain-txt h4 {
-        font-size: 21px;
+      .curtain-bio-left p,
+      .curtain-bio-right p {
+        font-size: 11.5px;
       }
 
-      .partner-cv {
-        font-size: 13.5px;
-        gap: 5px;
+      .curtain-hint {
+        font-size: 10.5px;
+        padding: 4px 10px;
       }
     }
 
@@ -2159,42 +2157,33 @@
       </div>
     </section>
 
-    <!-- Interactive Partners Section (Mockup B: Golden Curtain Reveal) -->
+    <!-- Interactive 4-Partner Smart Curtain Section -->
     <section class="section-alt" id="partners">
       <div class="container">
         <div class="section-head reveal">
           <span class="section-kicker">האנשים מאחורי הביצוע</span>
-          <h3>הכירו את השותפים — איגור ואבירן</h3>
-          <p>גררו את הווילון הזהב שמאלה וימינה כדי לחשוף את הכרטיס המלא של איגור (אדום) או אבירן (כחול).</p>
+          <h3>הכירו את השותפים — איגור, אבירן, מישה וולודיה</h3>
+          <p>במצב פתוח רואים את ארבעתנו. גררו ימינה לפרטים על איגור ואבירן (תכלת), או שמאלה לפרטים על מישה וולודיה (ורוד).</p>
         </div>
 
         <div class="curtain-box reveal" id="curtainBox" role="slider" tabindex="0"
-          aria-label="וילון חשיפה בין איגור גור לאבירן לב — השתמש בחיצי ימין ושמאל" aria-valuemin="8"
+          aria-label="וילון שותפים אינטראקטיבי — גררו ימינה לפרטים על איגור ואבירן ושמאלה לפרטים על מישה וולודיה" aria-valuemin="8"
           aria-valuemax="92" aria-valuenow="50">
-          <div class="curtain-pane curtain-igor">
-            <div class="curtain-txt">
-              <span class="partner-role">שותף מייסד • שיפוצים, שיקום וגמר אסתטי</span>
-              <h4>איגור גור</h4>
-              <ul class="partner-cv">
-                <li><strong>ניסיון בשטח:</strong> מעל 22 שנות ניסיון מעשי בשיפוצים, שיקום ועבודות גמר.</li>
-                <li><strong>התמחות בעשור האחרון:</strong> עבודה עם חברת הנדסה בתחום בדק הבית ואיתור נזילות.</li>
-                <li><strong>האני מאמין:</strong> אהבה אמיתית לעבודות גמר אסתטיות ואיכות ביצוע ללא פשרות.</li>
-              </ul>
-            </div>
-            <img src="assets/smith-igor.jpg?v=3" width="672" height="756" alt="איגור גור בחולצה כחולה על רקע אדום" loading="lazy" decoding="async" />
-          </div>
-          <div class="curtain-pane curtain-aviran" id="curtainAviran">
-            <img src="assets/smith-aviran.jpg?v=4" width="1024" height="1024" alt="אבירן לב בחולצה אדומה על רקע כחול" loading="lazy" decoding="async" />
-            <div class="curtain-txt">
-              <span class="partner-role">שותף ומנהל ביצוע • שטח, שיקום וגמר</span>
-              <h4>אבירן לב</h4>
-              <ul class="partner-cv">
-                <li><strong>התמחות:</strong> שיקום מבנים, שיפוצי פנים, גבס, תשתיות, הנדימן מתקדם וגמר ברמה גבוהה.</li>
-                <li><strong>תפקיד בפרויקט:</strong> פיקוח צמוד בשטח, ניהול צוותים, בטיחות וביצוע לפי תוכניות.</li>
-                <li><strong>הבטחה אישית:</strong> עבודה נקייה, מדויקת ובטוחה כאילו זה הבית שלנו.</li>
-              </ul>
+          <div class="curtain-layer-right" id="curtainRight">
+            <div class="curtain-bio-right" id="curtainBioRight">
+              <span class="curtain-tag curtain-tag-purple">שלד ובניית ICF</span>
+              <h4>מישה &amp; וולודיה</h4>
+              <p>קבלני שלד ובניית ICF מבודדת בסטנדרט הגבוה בישראל — מדיוק היסודות ועד הגג.</p>
             </div>
           </div>
+          <div class="curtain-layer-left" id="curtainLeft">
+            <div class="curtain-bio-left" id="curtainBioLeft">
+              <span class="curtain-tag curtain-tag-orange">ניהול, שיקום וגמר</span>
+              <h4>איגור גור &amp; אבירן לב</h4>
+              <p>מעל 22 שנות ניסיון — תכנון, פיקוח צמוד בשטח, שיקום מבנים מורכב ועבודות גמר ברמה גבוהה.</p>
+            </div>
+          </div>
+          <div class="curtain-hint">↔ גרור ימינה לפרטים על איגור ואבירן · גרור שמאלה לפרטים על מישה וולודיה</div>
           <div class="curtain-line" id="curtainLine" aria-hidden="true"><div class="curtain-knob">↔</div></div>
         </div>
       </div>
@@ -2229,23 +2218,6 @@
             </article>
 
             <article class="spec-card" data-sidx="1">
-              <div class="spec-media"><img src="assets/spec-michael.jpg" width="1280" height="720" alt="מיכאל פרוס — מומחה בניית ISF" loading="lazy" decoding="async" /><span class="spec-badge">בניית ISF מתקדמת</span></div>
-              <div class="spec-body">
-                <div><span class="spec-company">אחד ממייסדי המוצר בישראל</span><h4>מיכאל פרוס</h4></div>
-                <p>מומחה מוביל לבניית ISF מתקדמת — שלד מבודד, מדויק ועמיד במיוחד ברמה גבוהה.</p>
-                <ul class="spec-list">
-                  <li>תכנון וביצוע שלד ISF מהיר ומדויק</li>
-                  <li>בידוד תרמי ואקוסטי יוצא דופן</li>
-                  <li>ליווי מקצועי מהתוכנית ועד הגמר</li>
-                </ul>
-                <div class="spec-actions">
-                  <a href="#contact" class="spec-btn-site">לאתר מומחה ISF ↗</a>
-                  <a href="#contact" class="spec-btn-book">ייעוץ ISF ←</a>
-                </div>
-              </div>
-            </article>
-
-            <article class="spec-card" data-sidx="2">
               <div class="spec-media"><img src="assets/spec-eliav.png" width="560" height="698" style="object-position: center 8%;" alt="עו&quot;ד אליאב רוימי — עורך דין נזקי רכוש וביטוח" loading="lazy" decoding="async" /><span class="spec-badge">ייצוג מבוטחים בלבד</span></div>
               <div class="spec-body">
                 <div><span class="spec-company">משרד עו"ד ומגשר מוסמך · roimi-law.com</span><h4>אליאב רוימי, עו"ד</h4></div>
@@ -2267,8 +2239,7 @@
             <button type="button" class="spec-arrow" id="specPrev" aria-label="המומחה הקודם">‹</button>
             <div class="spec-dots" id="specDots" role="tablist" aria-label="בחירת מומחה">
               <button type="button" class="spec-dot active" data-sdot="0" aria-label="מולטיטאן — קוסטה טנסקי"></button>
-              <button type="button" class="spec-dot" data-sdot="1" aria-label="מיכאל פרוס"></button>
-              <button type="button" class="spec-dot" data-sdot="2" aria-label="עו&quot;ד אליאב רוימי"></button>
+              <button type="button" class="spec-dot" data-sdot="1" aria-label="עו&quot;ד אליאב רוימי"></button>
             </div>
             <button type="button" class="spec-arrow" id="specNext" aria-label="המומחה הבא">›</button>
           </div>
@@ -2575,17 +2546,29 @@
       });
     });
 
-    // 8. Partners Golden Curtain Reveal (Mockup B)
+    // 8. 4-Partner Smart Curtain Reveal
     const cBox = document.getElementById('curtainBox');
-    const cAv = document.getElementById('curtainAviran');
+    const cLeft = document.getElementById('curtainLeft');
+    const cRight = document.getElementById('curtainRight');
+    const cBioL = document.getElementById('curtainBioLeft');
+    const cBioR = document.getElementById('curtainBioRight');
     const cLn = document.getElementById('curtainLine');
     let cDrag = false;
     let cPct = 50;
 
     function setCurtainPct(p) {
       cPct = Math.max(8, Math.min(92, Math.round(p)));
-      cAv.style.clipPath = `inset(0 ${100 - cPct}% 0 0)`;
-      cLn.style.left = cPct + '%';
+      if (cLeft) cLeft.style.clipPath = `inset(0 ${100 - cPct}% 0 0)`;
+      if (cRight) cRight.style.clipPath = `inset(0 0 0 ${cPct}%)`;
+      if (cLn) cLn.style.left = cPct + '%';
+      if (cBioL) {
+        cBioL.style.left = ((50 + cPct) / 2) + '%';
+        cBioL.style.opacity = cPct >= 60 ? '1' : '0';
+      }
+      if (cBioR) {
+        cBioR.style.left = ((cPct + 50) / 2) + '%';
+        cBioR.style.opacity = cPct <= 40 ? '1' : '0';
+      }
       cBox.setAttribute('aria-valuenow', String(cPct));
     }
 
